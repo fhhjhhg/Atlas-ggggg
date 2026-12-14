@@ -27,10 +27,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.TelemetryChartMetric
+import com.example.data.TelemetryChartWindow
 import com.example.data.TelemetryEvent
 import com.example.data.TelemetrySeverity
 import com.example.ui.DashboardUiState
-import com.example.ui.components.MetricDataStreamChart
+import com.example.ui.components.MultiDeviceTelemetryVicoChart
 import com.example.ui.theme.CyberBg
 import com.example.ui.theme.CyberSurfaceBorder
 import com.example.ui.theme.CyberSurfaceVariant
@@ -46,25 +48,13 @@ import com.example.ui.theme.TextSecondary
 @Composable
 fun LiveTelemetryWidget(
     state: DashboardUiState,
+    onSelectMetric: (TelemetryChartMetric) -> Unit = {},
+    onSelectWindow: (TelemetryChartWindow) -> Unit = {},
+    onToggleDeviceFilter: (String) -> Unit = {},
+    onToggleLive: () -> Unit = {},
+    onTriggerSampleTick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    // Dynamic stream calculation derived from telemetry events and refresh ticks
-    val throughputStream = remember(state.telemetryFeed, state.totalLiveEventsCount) {
-        if (state.telemetryFeed.isEmpty()) {
-            listOf(22.0, 26.0, 31.0, 28.0, 34.0, 42.0, 39.0, 47.0)
-        } else {
-            state.telemetryFeed.take(10).reversed().mapIndexed { idx, ev ->
-                val base = when (ev.severity) {
-                    TelemetrySeverity.YIELD -> 46.0
-                    TelemetrySeverity.AUDIT -> 35.0
-                    TelemetrySeverity.SYNC -> 28.0
-                    TelemetrySeverity.INFO -> 22.0
-                }
-                base + ((idx * 3) % 7) * 1.5
-            }
-        }
-    }
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -103,14 +93,19 @@ fun LiveTelemetryWidget(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Visual Data Stream Chart
-        MetricDataStreamChart(
-            title = "STREAM THROUGHPUT",
-            streamValues = throughputStream,
-            unit = "evt/s",
-            lineColor = NeonCyan,
-            metricLabel = "THROUGHPUT",
-            sampleRateMs = (state.refreshIntervalSeconds * 1000L) / 10
+        // Real-Time Multi-Device Vico Chart
+        MultiDeviceTelemetryVicoChart(
+            series = state.deviceTelemetrySeries,
+            selectedMetric = state.selectedTelemetryChartMetric,
+            selectedWindow = state.selectedTelemetryChartWindow,
+            selectedDeviceIds = state.selectedTelemetryDeviceIds,
+            isLive = state.isMultiDeviceTelemetryLive,
+            isCloudMultiDevice = state.syncedDeviceSessions.isNotEmpty(),
+            onSelectMetric = onSelectMetric,
+            onSelectWindow = onSelectWindow,
+            onToggleDeviceFilter = onToggleDeviceFilter,
+            onToggleLive = onToggleLive,
+            onTriggerSampleTick = onTriggerSampleTick
         )
 
         Spacer(modifier = Modifier.height(10.dp))

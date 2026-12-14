@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">NexusForce</string>
+    <string name="gemini_analyzer_settings_title">Gemini Telemetry Analyzer</string>
+    <string name="gemini_analyzer_settings_subtitle">System Prompt Weights, Safety Filters &amp; LLM Inference</string>
+    <string name="gemini_analyzer_navigate_back">Back to Dashboard</string>
+    <string name="gemini_analyzer_reset_defaults">Reset Defaults</string>
+    <string name="gemini_analyzer_save_apply">Save &amp; Apply</string>
+    <string name="gemini_analyzer_configure_action">Configure Gemini Analyzer</string>
+    <string name="gemini_analyzer_presets_header">Operational Presets</string>
+    <string name="gemini_analyzer_weights_header">System Prompt Weights &amp; Directive</string>
+    <string name="gemini_analyzer_safety_header">Safety Filters &amp; Privacy Guardrails</string>
+    <string name="gemini_analyzer_inference_header">LLM Inference Parameters</string>
+    <string name="gemini_analyzer_probe_header">Live Telemetry Probe</string>
 </resources>

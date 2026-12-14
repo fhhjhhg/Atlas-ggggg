@@ -106,6 +106,14 @@ data class DashboardUiState(
     val selectedHistoricalRange: com.example.data.HistoricalTimeRange = com.example.data.HistoricalTimeRange.RANGE_1H,
     val isHistoricalTrendLive: Boolean = true,
 
+    // Multi-Device Real-Time Vico Telemetry Chart State
+    val selectedTelemetryChartMetric: com.example.data.TelemetryChartMetric = com.example.data.TelemetryChartMetric.THROUGHPUT,
+    val selectedTelemetryChartWindow: com.example.data.TelemetryChartWindow = com.example.data.TelemetryChartWindow.LAST_20,
+    val selectedTelemetryDeviceIds: Set<String> = emptySet(),
+    val isMultiDeviceTelemetryLive: Boolean = true,
+    val deviceTelemetryHistory: Map<String, List<Double>> = emptyMap(),
+    val deviceTelemetrySeries: List<com.example.data.DeviceTelemetrySeries> = emptyList(),
+
     // User-Defined Performance Metrics (Room Local Storage)
     val userPerformanceMetrics: List<com.example.data.local.UserPerformanceMetric> = emptyList(),
     val isMetricEditorDialogOpen: Boolean = false,
@@ -251,9 +259,15 @@ data class DashboardUiState(
     val lastGeneratedPdf: com.example.data.GeneratedPdfReport? = null,
     val isGeneratingPdf: Boolean = false,
 
-    // Custom Gemini System Prompt & Testing Sandbox
+    // Custom Gemini System Prompt, Weights, Safety Filters & LLM Inference Settings
     val customGeminiSystemPrompt: String = "",
     val isGeminiPromptSettingsOpen: Boolean = false,
+    val geminiAnalyzerSettings: com.example.data.GeminiAnalyzerSettingsState = com.example.data.GeminiAnalyzerSettingsState(),
+    val isGeminiAnalyzerSettingsOpen: Boolean = false,
+
+    // Atlas Godmode Ecosystem Mindmap Canvas State
+    val mindmapGraph: com.example.data.MindmapGraphState = com.example.data.MindmapCanvasSeed.createInitialGraph(),
+    val isMindmapCanvasOpen: Boolean = false,
     val testScenarios: List<com.example.data.PromptTestScenario> = emptyList(),
     val selectedTestScenario: com.example.data.PromptTestScenario? = null,
     val lastPromptEvaluation: com.example.data.PromptTestEvaluation? = null,
@@ -395,7 +409,7 @@ class NexusDashboardViewModel(
         val initialEvoChem = repository.getEvoChemistryPaths()
 
         _uiState.update { state ->
-            state.copy(
+            val seededState = state.copy(
                 widgets = initialWidgets,
                 assets = initialAssets,
                 filteredAssets = initialAssets,
@@ -438,6 +452,9 @@ class NexusDashboardViewModel(
                 smartActions = repository.getInitialSmartActions(),
                 widgetRecommendations = repository.getInitialWidgetRecommendations(),
                 customGeminiSystemPrompt = repository.getDefaultGeminiSystemPrompt(),
+                geminiAnalyzerSettings = com.example.data.GeminiAnalyzerSettingsState(
+                    customSystemPrompt = repository.getDefaultGeminiSystemPrompt()
+                ),
                 testScenarios = repository.getPromptTestScenarios(),
                 selectedTestScenario = repository.getPromptTestScenarios().firstOrNull(),
                 thresholdRules = repository.getInitialThresholdRules(),
@@ -459,6 +476,7 @@ class NexusDashboardViewModel(
                     state.opexRatio
                 )
             )
+            updateMultiDeviceTelemetryState(seededState, appendSample = true, nowMs = now)
         }
 
         startCountdownTimer()
@@ -492,8 +510,8 @@ class NexusDashboardViewModel(
                 }
             }
         } else {
-            _uiState.update {
-                it.copy(
+            _uiState.update { state ->
+                val resetState = state.copy(
                     currentUserId = null,
                     currentUserEmail = null,
                     isCloudSyncEnabled = false,
@@ -503,6 +521,7 @@ class NexusDashboardViewModel(
                     syncedTelemetryEventsCount = 0,
                     lastTelemetryPushSource = null
                 )
+                updateMultiDeviceTelemetryState(resetState, appendSample = true)
             }
             firestoreObserveJob?.cancel()
             telemetrySessionsObserveJob?.cancel()
@@ -548,12 +567,13 @@ class NexusDashboardViewModel(
                     }
                 }
                 .collect { sessions ->
-                    _uiState.update {
-                        it.copy(
+                    _uiState.update { state ->
+                        val nextState = state.copy(
                             syncedDeviceSessions = sessions,
                             databaseSyncState = com.example.data.DatabaseSyncState.SYNCED,
                             cloudSyncStatus = "Firestore Synced"
                         )
+                        updateMultiDeviceTelemetryState(nextState, appendSample = true)
                     }
                 }
         }
@@ -586,13 +606,14 @@ class NexusDashboardViewModel(
                                     mergedById[ev.id] = ev
                                 }
                             }
-                        state.copy(
+                        val nextState = state.copy(
                             telemetryFeed = mergedById.values.take(30),
                             syncedTelemetryEventsCount = remoteEvents.size,
                             lastTelemetryPushSource = latestPushSource ?: state.lastTelemetryPushSource,
                             lastSyncTimestamp = System.currentTimeMillis(),
                             databaseSyncState = com.example.data.DatabaseSyncState.SYNCED
                         )
+                        updateMultiDeviceTelemetryState(nextState, appendSample = state.isMultiDeviceTelemetryLive)
                     }
                 }
         }
@@ -736,10 +757,11 @@ class NexusDashboardViewModel(
                     val newEvent = repository.generateLiveTelemetryEvent()
                     _uiState.update { state ->
                         val updated = (listOf(newEvent) + state.telemetryFeed).take(30)
-                        state.copy(
+                        val nextState = state.copy(
                             telemetryFeed = updated,
                             totalLiveEventsCount = state.totalLiveEventsCount + 1
                         )
+                        updateMultiDeviceTelemetryState(nextState, appendSample = state.isMultiDeviceTelemetryLive)
                     }
                     publishLiveTelemetryIfAuthenticated(newEvent)
                 }
@@ -797,7 +819,7 @@ class NexusDashboardViewModel(
                 (state.historicalTrendPoints + nextHist).takeLast(50)
             } else state.historicalTrendPoints
 
-            state.copy(
+            val nextState = state.copy(
                 isRefreshing = false,
                 lastRefreshedTimestamp = now,
                 grossAnnualRevenue = newGross,
@@ -806,6 +828,7 @@ class NexusDashboardViewModel(
                 totalLiveEventsCount = state.totalLiveEventsCount + 1,
                 liveSocketConnected = true
             )
+            updateMultiDeviceTelemetryState(nextState, appendSample = state.isMultiDeviceTelemetryLive, nowMs = now)
         }
         publishLiveTelemetryIfAuthenticated(newEvent)
     }
@@ -943,6 +966,89 @@ class NexusDashboardViewModel(
                 totalWeeklyHoursSaved = nextPoint.hoursSaved
             )
         }
+    }
+
+    // Real-Time Multi-Device Vico Telemetry Chart Controls
+    private fun updateMultiDeviceTelemetryState(
+        state: DashboardUiState,
+        appendSample: Boolean,
+        nowMs: Long = System.currentTimeMillis()
+    ): DashboardUiState {
+        val nextHistory = if (appendSample) {
+            com.example.data.MultiDeviceTelemetryAggregator.appendLiveSamples(
+                existingHistory = state.deviceTelemetryHistory,
+                localSessionId = state.localSessionId,
+                syncedDeviceSessions = state.syncedDeviceSessions,
+                telemetryFeed = state.telemetryFeed,
+                openInferenceSpans = state.openInferenceSpans,
+                maxWindow = 30,
+                nowMs = nowMs
+            )
+        } else {
+            state.deviceTelemetryHistory
+        }
+        val series = com.example.data.MultiDeviceTelemetryAggregator.buildSeriesList(
+            history = nextHistory,
+            localSessionId = state.localSessionId,
+            syncedDeviceSessions = state.syncedDeviceSessions,
+            telemetryFeed = state.telemetryFeed,
+            openInferenceSpans = state.openInferenceSpans,
+            metric = state.selectedTelemetryChartMetric,
+            window = state.selectedTelemetryChartWindow,
+            nowMs = nowMs
+        )
+        return state.copy(
+            deviceTelemetryHistory = nextHistory,
+            deviceTelemetrySeries = series
+        )
+    }
+
+    fun selectTelemetryChartMetric(metric: com.example.data.TelemetryChartMetric) {
+        _uiState.update { state ->
+            val updated = state.copy(selectedTelemetryChartMetric = metric)
+            updateMultiDeviceTelemetryState(updated, appendSample = false)
+        }
+        recordActivity("Switched multi-device telemetry chart metric to ${metric.label}", "CHART")
+    }
+
+    fun selectTelemetryChartWindow(window: com.example.data.TelemetryChartWindow) {
+        _uiState.update { state ->
+            val updated = state.copy(selectedTelemetryChartWindow = window)
+            updateMultiDeviceTelemetryState(updated, appendSample = false)
+        }
+        recordActivity("Set multi-device telemetry window to ${window.label}", "CHART")
+    }
+
+    fun toggleTelemetryDeviceFilter(deviceId: String) {
+        _uiState.update { state ->
+            val nextSelected = if (deviceId in state.selectedTelemetryDeviceIds) {
+                state.selectedTelemetryDeviceIds - deviceId
+            } else {
+                state.selectedTelemetryDeviceIds + deviceId
+            }
+            state.copy(selectedTelemetryDeviceIds = nextSelected)
+        }
+    }
+
+    fun toggleMultiDeviceTelemetryLive() {
+        val nextLive = !_uiState.value.isMultiDeviceTelemetryLive
+        _uiState.update { it.copy(isMultiDeviceTelemetryLive = nextLive) }
+        recordActivity("Multi-device telemetry live stream ${if (nextLive) "Resumed" else "Paused"}", "CHART")
+    }
+
+    fun triggerMultiDeviceTelemetrySampleTick() {
+        val newEvent = repository.generateLiveTelemetryEvent()
+        val now = System.currentTimeMillis()
+        _uiState.update { state ->
+            val updatedFeed = (listOf(newEvent) + state.telemetryFeed).take(30)
+            val nextState = state.copy(
+                telemetryFeed = updatedFeed,
+                totalLiveEventsCount = state.totalLiveEventsCount + 1
+            )
+            updateMultiDeviceTelemetryState(nextState, appendSample = true, nowMs = now)
+        }
+        publishLiveTelemetryIfAuthenticated(newEvent)
+        recordActivity("Sampled multi-device telemetry tick (+1 sample)", "CHART")
     }
 
     // User-Defined Performance Metrics (Room Persistence)
@@ -1987,9 +2093,97 @@ class NexusDashboardViewModel(
         recordActivity("Recommendation filter set to ${filter.label}", "SETTINGS")
     }
 
-    // Custom Gemini System Prompt & Testing Sandbox
+    // Custom Gemini System Prompt, Weights, Safety Filters & LLM Inference Settings
+    fun loadGeminiAnalyzerSettings(context: android.content.Context) {
+        val loaded = com.example.data.GeminiAnalyzerSettingsStore.load(
+            context = context,
+            fallbackPrompt = repository.getDefaultGeminiSystemPrompt()
+        )
+        com.example.ai.GeminiAiService.updateAnalyzerSettings(loaded)
+        _uiState.update {
+            it.copy(
+                geminiAnalyzerSettings = loaded,
+                customGeminiSystemPrompt = loaded.customSystemPrompt
+            )
+        }
+    }
+
+    fun openGeminiAnalyzerSettings() {
+        _uiState.update {
+            it.copy(
+                isGeminiAnalyzerSettingsOpen = true,
+                isGeminiPromptSettingsOpen = false
+            )
+        }
+        recordActivity("Opened Gemini telemetry analyzer settings", "SETTINGS")
+    }
+
+    fun dismissGeminiAnalyzerSettings() {
+        _uiState.update { it.copy(isGeminiAnalyzerSettingsOpen = false) }
+    }
+
+    fun updateGeminiAnalyzerSettings(settings: com.example.data.GeminiAnalyzerSettingsState) {
+        val coercedThinking = settings.inferenceParams.thinkingLevel.coerceFor(settings.inferenceParams.primaryModel)
+        val normalized = settings.copy(
+            inferenceParams = settings.inferenceParams.copy(thinkingLevel = coercedThinking)
+        )
+        com.example.ai.GeminiAiService.updateAnalyzerSettings(normalized)
+        _uiState.update {
+            it.copy(
+                geminiAnalyzerSettings = normalized,
+                customGeminiSystemPrompt = normalized.customSystemPrompt
+            )
+        }
+    }
+
+    fun applyAnalyzerPreset(preset: com.example.data.AnalyzerSettingsPreset) {
+        val current = _uiState.value.geminiAnalyzerSettings
+        val updated = current.copy(
+            weights = preset.weights,
+            safetyFilters = preset.safetyFilters,
+            inferenceParams = preset.inferenceParams,
+            activePresetName = preset.displayName
+        )
+        updateGeminiAnalyzerSettings(updated)
+        recordActivity("Applied Gemini preset: ${preset.displayName}", "AI")
+    }
+
+    fun saveGeminiAnalyzerSettings(context: android.content.Context) {
+        val current = _uiState.value.geminiAnalyzerSettings.copy(
+            lastSavedTimestamp = System.currentTimeMillis()
+        )
+        com.example.data.GeminiAnalyzerSettingsStore.save(context, current)
+        com.example.ai.GeminiAiService.updateAnalyzerSettings(current)
+        _uiState.update {
+            it.copy(
+                geminiAnalyzerSettings = current,
+                customGeminiSystemPrompt = current.customSystemPrompt,
+                isGeminiAnalyzerSettingsOpen = false,
+                reportSubmitSuccessBanner = "Gemini Analyzer saved (${current.inferenceParams.primaryModel.displayName}, Temp ${String.format(java.util.Locale.US, "%.2f", current.inferenceParams.temperature)})"
+            )
+        }
+        recordActivity("Saved Gemini telemetry analyzer configuration (${current.inferenceParams.primaryModel.modelId})", "AI")
+    }
+
+    fun resetGeminiAnalyzerSettings(context: android.content.Context) {
+        val defaultState = com.example.data.GeminiAnalyzerSettingsState(
+            customSystemPrompt = repository.getDefaultGeminiSystemPrompt(),
+            lastSavedTimestamp = System.currentTimeMillis()
+        )
+        com.example.data.GeminiAnalyzerSettingsStore.save(context, defaultState)
+        com.example.ai.GeminiAiService.updateAnalyzerSettings(defaultState)
+        _uiState.update {
+            it.copy(
+                geminiAnalyzerSettings = defaultState,
+                customGeminiSystemPrompt = defaultState.customSystemPrompt,
+                reportSubmitSuccessBanner = "Gemini Analyzer reset to Balanced SRE defaults"
+            )
+        }
+        recordActivity("Reset Gemini telemetry analyzer settings to defaults", "SETTINGS")
+    }
+
     fun openGeminiPromptSettings() {
-        _uiState.update { it.copy(isGeminiPromptSettingsOpen = true) }
+        openGeminiAnalyzerSettings()
     }
 
     fun dismissGeminiPromptSettings() {
@@ -1997,12 +2191,17 @@ class NexusDashboardViewModel(
     }
 
     fun updateCustomGeminiSystemPrompt(prompt: String) {
-        _uiState.update { it.copy(customGeminiSystemPrompt = prompt) }
+        val updated = _uiState.value.geminiAnalyzerSettings.copy(
+            customSystemPrompt = prompt,
+            activePresetName = "Custom"
+        )
+        updateGeminiAnalyzerSettings(updated)
     }
 
     fun resetGeminiSystemPromptToDefault() {
         val defaultPrompt = repository.getDefaultGeminiSystemPrompt()
-        _uiState.update { it.copy(customGeminiSystemPrompt = defaultPrompt) }
+        val updated = _uiState.value.geminiAnalyzerSettings.copy(customSystemPrompt = defaultPrompt)
+        updateGeminiAnalyzerSettings(updated)
     }
 
     fun selectTestScenario(scenario: com.example.data.PromptTestScenario) {
@@ -2012,14 +2211,14 @@ class NexusDashboardViewModel(
     fun runPromptTestSimulation() {
         val state = _uiState.value
         val scenario = state.selectedTestScenario ?: state.testScenarios.firstOrNull() ?: return
-        val prompt = state.customGeminiSystemPrompt.ifBlank { repository.getDefaultGeminiSystemPrompt() }
+        val activeConfig = state.geminiAnalyzerSettings
+        com.example.ai.GeminiAiService.updateAnalyzerSettings(activeConfig)
+        val prompt = activeConfig.buildWeightedSystemInstruction()
 
         _uiState.update { it.copy(isTestingPrompt = true) }
         viewModelScope.launch {
             val startTime = System.currentTimeMillis()
             val simulatedPromptText = """
-$prompt
-
 TEST SCENARIO: ${scenario.name}
 METRICS DATA: ${scenario.sampleMetricsSummary}
 ANOMALIES INJECTION: ${scenario.simulatedAnomaly ?: "None"}
@@ -2029,7 +2228,7 @@ ANOMALIES INJECTION: ${scenario.simulatedAnomaly ?: "None"}
             val latency = System.currentTimeMillis() - startTime
             val responseText = result.getOrNull()
             val errorMsg = result.exceptionOrNull()?.localizedMessage
-            val estimatedTokens = (simulatedPromptText.length + (responseText?.length ?: 0)) / 4
+            val estimatedTokens = (prompt.length + simulatedPromptText.length + (responseText?.length ?: 0)) / 4
 
             val evaluation = com.example.data.PromptTestEvaluation(
                 scenarioId = scenario.id,
@@ -2065,21 +2264,22 @@ ANOMALIES INJECTION: ${scenario.simulatedAnomaly ?: "None"}
                     isTestingPrompt = false,
                     lastPromptEvaluation = evaluation,
                     reportSubmitSuccessBanner = if (result.isSuccess) {
-                        "Prompt evaluation complete (${latency}ms, $estimatedTokens tokens)"
+                        "Probe complete (${activeConfig.inferenceParams.primaryModel.displayName} • ${latency}ms)"
                     } else {
                         "Prompt simulation failed: ${errorMsg ?: "Unknown error"}"
                     }
                 )
             }
-            recordActivity("Prompt simulation ${if (result.isSuccess) "tested" else "failed"} on ${scenario.name}", "AI")
+            recordActivity("Prompt probe ${if (result.isSuccess) "passed" else "failed"} on ${scenario.name} (${activeConfig.inferenceParams.primaryModel.modelId})", "AI")
         }
     }
 
     fun applyPromptToProduction() {
-        val state = _uiState.value
+        com.example.ai.GeminiAiService.updateAnalyzerSettings(_uiState.value.geminiAnalyzerSettings)
         _uiState.update {
             it.copy(
                 isGeminiPromptSettingsOpen = false,
+                isGeminiAnalyzerSettingsOpen = false,
                 reportSubmitSuccessBanner = "Custom Gemini system prompt applied to production dashboard!"
             )
         }
@@ -2902,8 +3102,14 @@ $baseSpec
 
     fun applySuperPromptAsSystemPrompt(promptText: String) {
         if (promptText.isBlank()) return
+        val updated = _uiState.value.geminiAnalyzerSettings.copy(
+            customSystemPrompt = promptText,
+            activePresetName = "Custom"
+        )
+        com.example.ai.GeminiAiService.updateAnalyzerSettings(updated)
         _uiState.update {
             it.copy(
+                geminiAnalyzerSettings = updated,
                 customGeminiSystemPrompt = promptText,
                 reportSubmitSuccessBanner = "SuperPrompter specification applied as active Gemini System Prompt"
             )
@@ -3001,6 +3207,186 @@ $baseSpec
             state.copy(selectedOasfSkillCategoryIds = updated)
         }
         recordActivity("Toggled OASF skill category $categoryId in HCS-14 record", "OASF")
+    }
+
+    // Interactive Ecosystem Mindmap Canvas Actions
+    fun openMindmapCanvas(initialCluster: com.example.data.MindmapCluster? = null) {
+        _uiState.update { state ->
+            val updatedGraph = if (initialCluster != null) {
+                state.mindmapGraph.copy(selectedCluster = initialCluster)
+            } else {
+                state.mindmapGraph
+            }
+            state.copy(
+                isMindmapCanvasOpen = true,
+                mindmapGraph = updatedGraph
+            )
+        }
+        recordActivity("Opened Atlas Godmode Mindmap Canvas", "MINDMAP")
+    }
+
+    fun dismissMindmapCanvas() {
+        _uiState.update { it.copy(isMindmapCanvasOpen = false) }
+    }
+
+    fun selectMindmapNode(nodeId: String) {
+        _uiState.update { state ->
+            state.copy(
+                mindmapGraph = state.mindmapGraph.copy(selectedNodeId = nodeId)
+            )
+        }
+    }
+
+    fun selectMindmapCluster(cluster: com.example.data.MindmapCluster) {
+        _uiState.update { state ->
+            state.copy(
+                mindmapGraph = state.mindmapGraph.copy(selectedCluster = cluster)
+            )
+        }
+    }
+
+    fun setMindmapLayoutMode(mode: com.example.data.MindmapLayoutMode) {
+        _uiState.update { state ->
+            state.copy(
+                mindmapGraph = state.mindmapGraph.copy(layoutMode = mode)
+            )
+        }
+        recordActivity("Switched Mindmap layout to ${mode.label}", "MINDMAP")
+    }
+
+    fun setMindmapSearchQuery(query: String) {
+        _uiState.update { state ->
+            state.copy(
+                mindmapGraph = state.mindmapGraph.copy(searchQuery = query)
+            )
+        }
+    }
+
+    fun moveMindmapNode(nodeId: String, deltaX: Float, deltaY: Float) {
+        _uiState.update { state ->
+            val updatedNodes = state.mindmapGraph.nodes.map { node ->
+                if (node.id == nodeId) {
+                    node.copy(
+                        x = (node.x + deltaX).coerceIn(180f, 2300f),
+                        y = (node.y + deltaY).coerceIn(80f, 1850f)
+                    )
+                } else {
+                    node
+                }
+            }
+            state.copy(
+                mindmapGraph = state.mindmapGraph.copy(nodes = updatedNodes)
+            )
+        }
+    }
+
+    fun addMindmapNode(
+        title: String,
+        subtitle: String,
+        cluster: com.example.data.MindmapCluster,
+        tierBadge: String,
+        endpointUrl: String,
+        parentId: String,
+        relationLabel: String
+    ) {
+        val cleanTitle = title.trim().takeIf { it.isNotEmpty() } ?: return
+        val parent = _uiState.value.mindmapGraph.nodes.find { it.id == parentId }
+            ?: _uiState.value.mindmapGraph.nodes.firstOrNull()
+        val angleRad = (_uiState.value.mindmapGraph.nodes.size % 8) * (Math.PI / 4.0)
+        val spawnX = ((parent?.x ?: 1200f) + (kotlin.math.cos(angleRad) * 230.0).toFloat()).coerceIn(220f, 2200f)
+        val spawnY = ((parent?.y ?: 900f) + (kotlin.math.sin(angleRad) * 200.0).toFloat()).coerceIn(120f, 1750f)
+        val newId = "node_${java.util.UUID.randomUUID().toString().take(8)}"
+
+        val newNode = com.example.data.MindmapNode(
+            id = newId,
+            title = cleanTitle,
+            subtitle = subtitle.trim().ifBlank { "Connected Atlas Node" },
+            cluster = if (cluster == com.example.data.MindmapCluster.ALL) com.example.data.MindmapCluster.AGENTS_PERSONAS else cluster,
+            x = spawnX,
+            y = spawnY,
+            tierBadge = tierBadge.trim().ifBlank { "A2A" }.uppercase(Locale.US),
+            endpointUrl = endpointUrl.trim().ifBlank { "https://atlas.evobio.local/$newId" },
+            operationalLayer = "_action (L1)",
+            masteryLevel = "L2: PATTERN",
+            formulaOrSpec = "User-linked node integrated into ${parent?.title ?: "Atlas Godmode Hub"} via ${relationLabel.ifBlank { "MCP / A2A" }}.",
+            tags = listOf(cleanTitle.lowercase(Locale.US), "custom", "a2a"),
+            isUserCreated = true
+        )
+
+        _uiState.update { state ->
+            val newEdges = if (parent != null) {
+                state.mindmapGraph.edges + com.example.data.MindmapEdge(
+                    id = "edge_${java.util.UUID.randomUUID().toString().take(8)}",
+                    fromId = parent.id,
+                    toId = newId,
+                    relationLabel = relationLabel.trim().ifBlank { "MCP / A2A" }
+                )
+            } else {
+                state.mindmapGraph.edges
+            }
+            state.copy(
+                mindmapGraph = state.mindmapGraph.copy(
+                    nodes = state.mindmapGraph.nodes + newNode,
+                    edges = newEdges,
+                    selectedNodeId = newId
+                ),
+                reportSubmitSuccessBanner = "Added Mindmap node '${newNode.title}' connected to ${parent?.title ?: "Core"}"
+            )
+        }
+        recordActivity("Added Mindmap node: ${newNode.title}", "MINDMAP")
+    }
+
+    fun connectMindmapNodes(fromId: String, toId: String, relationLabel: String) {
+        if (fromId == toId) return
+        val existing = _uiState.value.mindmapGraph.edges.any {
+            (it.fromId == fromId && it.toId == toId) || (it.fromId == toId && it.toId == fromId)
+        }
+        if (existing) return
+
+        val label = relationLabel.trim().ifBlank { "A2A Link" }
+        _uiState.update { state ->
+            val nextEdges = state.mindmapGraph.edges + com.example.data.MindmapEdge(
+                id = "edge_${java.util.UUID.randomUUID().toString().take(8)}",
+                fromId = fromId,
+                toId = toId,
+                relationLabel = label
+            )
+            state.copy(
+                mindmapGraph = state.mindmapGraph.copy(edges = nextEdges),
+                reportSubmitSuccessBanner = "Linked Mindmap nodes via '$label'"
+            )
+        }
+        recordActivity("Connected Mindmap nodes ($fromId -> $toId)", "MINDMAP")
+    }
+
+    fun emitTelemetryFromMindmapNode(node: com.example.data.MindmapNode) {
+        val now = System.currentTimeMillis()
+        val event = TelemetryEvent(
+            id = "mindmap_${java.util.UUID.randomUUID().toString().take(8)}",
+            timestamp = now,
+            timeLabel = timeFormat.format(Date(now)),
+            pillarId = "P7",
+            nodeName = "${node.title} (${node.tierBadge})",
+            message = "A2A/MCP dispatch from Mindmap [${node.operationalLayer}]: ${node.subtitle}",
+            deltaImpact = "A2A OK",
+            severity = com.example.data.TelemetrySeverity.SYNC
+        )
+        _uiState.update { state ->
+            val updatedFeed = (listOf(event) + state.telemetryFeed).take(30)
+            val nextState = state.copy(
+                telemetryFeed = updatedFeed,
+                totalLiveEventsCount = state.totalLiveEventsCount + 1,
+                reportSubmitSuccessBanner = "A2A Ping emitted from ${node.title}"
+            )
+            updateMultiDeviceTelemetryState(nextState, appendSample = state.isMultiDeviceTelemetryLive, nowMs = now)
+        }
+        emitOpenInferenceSpan(
+            spanKind = com.example.data.OpenInferenceSpanKind.AGENT,
+            serviceName = node.title,
+            modelName = "${node.tierBadge} • ${node.operationalLayer}",
+            costUsd = 0.0
+        )
+        publishLiveTelemetryIfAuthenticated(event)
     }
 
     fun stopTimersForTesting() {

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.SmartToy
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -82,6 +83,7 @@ import com.example.ui.theme.TextSecondary
 fun AiAssistantChatSheet(
     state: DashboardUiState,
     viewModel: NexusDashboardViewModel,
+    onOpenAnalyzerSettings: () -> Unit = {},
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -136,7 +138,7 @@ fun AiAssistantChatSheet(
                             Icon(Icons.Default.SmartToy, contentDescription = "AI", tint = NeonViolet, modifier = Modifier.size(20.dp))
                         }
                         Spacer(modifier = Modifier.width(10.dp))
-                        Column {
+                        Column(modifier = Modifier.weight(1f, fill = false)) {
                             Text(
                                 text = "PERSISTENT AI WORKSTATION ASSISTANT",
                                 fontSize = 12.sp,
@@ -145,18 +147,26 @@ fun AiAssistantChatSheet(
                                 letterSpacing = 0.5.sp
                             )
                             Text(
-                                text = "Powered by Firebase Gemini 3.8 Flash • Real-Time Metrics Context",
+                                text = "Powered by ${state.geminiAnalyzerSettings.inferenceParams.primaryModel.displayName} • Real-Time Metrics",
                                 fontSize = 9.5.sp,
                                 color = TextMuted
                             )
                         }
                     }
 
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.testTag("btn_close_ai_chat")
-                    ) {
-                        Icon(Icons.Default.Close, contentDescription = "Close", tint = TextMuted)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = onOpenAnalyzerSettings,
+                            modifier = Modifier.testTag("btn_ai_chat_settings")
+                        ) {
+                            Icon(Icons.Default.Tune, contentDescription = "Configure Gemini Analyzer", tint = NeonCyan)
+                        }
+                        IconButton(
+                            onClick = onDismiss,
+                            modifier = Modifier.testTag("btn_close_ai_chat")
+                        ) {
+                            Icon(Icons.Default.Close, contentDescription = "Close", tint = TextMuted)
+                        }
                     }
                 }
 

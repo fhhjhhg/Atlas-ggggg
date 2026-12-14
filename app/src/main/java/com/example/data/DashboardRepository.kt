@@ -205,6 +205,17 @@ class DashboardRepository {
                 widgetType = WidgetType.METRIC_FORECASTING,
                 isEnabled = true,
                 order = 17
+            ),
+            DashboardWidget(
+                id = "widget_ecosystem_mindmap",
+                title = "Atlas Godmode Mindmap & Stack Graph",
+                subtitle = "Hermes, OpenClaw, Docker, A2A/A2UI, Diffusers, VLMs, Colab, Zenodo & 10 Layers",
+                category = WidgetCategory.SIMULATOR,
+                widgetType = WidgetType.ECOSYSTEM_MINDMAP,
+                isEnabled = true,
+                order = 18,
+                tags = listOf("mindmap", "hermes", "openclaw", "a2a", "diffusers", "zenodo"),
+                colorHex = "#00F0FF"
             )
         )
     }

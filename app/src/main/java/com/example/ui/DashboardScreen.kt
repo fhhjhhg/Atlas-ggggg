@@ -118,6 +118,9 @@ import com.example.ui.widgets.ColivingDigitalTwinWidget
 import com.example.ui.components.BookMyColivingDialog
 import com.example.ui.widgets.BookMyColivingWidget
 import com.example.ui.components.EmergentResearchDialog
+import com.example.ui.components.MindmapCanvasScreen
+import com.example.ui.components.MultiDeviceTelemetryVicoChart
+import com.example.ui.widgets.EcosystemMindmapWidget
 import com.example.ui.widgets.EmergentResearchWidget
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Apartment
@@ -178,6 +181,10 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import com.example.ui.components.CoachMarkTourOverlay
 import com.example.ui.components.CreateFolderDialog
 import com.example.ui.components.FolderManagementBar
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import com.example.ui.screens.GeminiAnalyzerSettingsScreen
 import com.example.ui.widgets.AddKpiCardDialog
 import com.example.ui.widgets.GodmodeSynergyWidget
 import com.example.ui.widgets.KpiGridDashboardWidget
@@ -298,6 +305,7 @@ fun DashboardScreen(
     LaunchedEffect(Unit) {
         runCatching { focusRequester.requestFocus() }
         viewModel.loadBiometricPreferences(context)
+        viewModel.loadGeminiAnalyzerSettings(context)
         val hardwareStatus = BiometricAuthHelper.checkHardwareStatus(context)
         viewModel.updateBiometricHardwareStatus(hardwareStatus)
         hasCheckedBiometricsOnLaunch = true
@@ -451,6 +459,8 @@ fun DashboardScreen(
                 onOpenVoiceCommands = { viewModel.openVoiceRecordingDialog() },
                 onOpenPdfExport = { viewModel.openPdfExportDialog() },
                 onOpenAiAssistant = { viewModel.openAiAssistant() },
+                onOpenGeminiAnalyzerSettings = { viewModel.openGeminiAnalyzerSettings() },
+                onOpenMindmapCanvas = { viewModel.openMindmapCanvas() },
                 onOpenShortcutsCheatSheet = { viewModel.openKeyboardShortcutsCheatSheet() },
                 isDemoModeActive = state.isDemoModeActive,
                 onToggleDemoMode = { viewModel.toggleDemoMode() },
@@ -531,7 +541,13 @@ fun DashboardScreen(
                     viewModel = viewModel
                 )
                 4 -> FullTelemetryLogView(
-                    state = state
+                    state = state,
+                    onOpenAnalyzerSettings = { viewModel.openGeminiAnalyzerSettings() },
+                    onSelectTelemetryMetric = { viewModel.selectTelemetryChartMetric(it) },
+                    onSelectTelemetryWindow = { viewModel.selectTelemetryChartWindow(it) },
+                    onToggleTelemetryDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
+                    onToggleTelemetryLive = { viewModel.toggleMultiDeviceTelemetryLive() },
+                    onTriggerTelemetrySampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
                 )
             }
 
@@ -567,6 +583,10 @@ fun DashboardScreen(
                     analysis = state.activityLogAnalysis,
                     analysisError = state.activityLogAnalysisError,
                     onAnalyzeWithGemini = { viewModel.analyzeActivityLogWithGemini() },
+                    onOpenAnalyzerSettings = {
+                        viewModel.dismissActivityLog()
+                        viewModel.openGeminiAnalyzerSettings()
+                    },
                     onDismiss = { viewModel.dismissActivityLog() }
                 )
             }
@@ -795,6 +815,10 @@ fun DashboardScreen(
                 AiAssistantChatSheet(
                     state = state,
                     viewModel = viewModel,
+                    onOpenAnalyzerSettings = {
+                        viewModel.dismissAiAssistant()
+                        viewModel.openGeminiAnalyzerSettings()
+                    },
                     onDismiss = { viewModel.dismissAiAssistant() }
                 )
             }
@@ -913,7 +937,19 @@ fun DashboardScreen(
                             onToggleOasfSkillCategory = { viewModel.toggleOasfSkillCategory(it) }
                         )
                         WidgetType.METRIC_FORECASTING -> ForecastingWidget(state = state)
-                        WidgetType.LIVE_TELEMETRY -> LiveTelemetryWidget(state = state)
+                        WidgetType.ECOSYSTEM_MINDMAP -> EcosystemMindmapWidget(
+                            state = state,
+                            onOpenFullMindmap = { viewModel.openMindmapCanvas() },
+                            onSelectClusterAndOpen = { cluster -> viewModel.openMindmapCanvas(cluster) }
+                        )
+                        WidgetType.LIVE_TELEMETRY -> LiveTelemetryWidget(
+                            state = state,
+                            onSelectMetric = { viewModel.selectTelemetryChartMetric(it) },
+                            onSelectWindow = { viewModel.selectTelemetryChartWindow(it) },
+                            onToggleDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
+                            onToggleLive = { viewModel.toggleMultiDeviceTelemetryLive() },
+                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
+                        )
                         WidgetType.HISTORICAL_TREND_CHART -> HistoricalTrendChartWidget(
                             state = state,
                             onSelectMetric = { viewModel.setSelectedHistoricalMetric(it) },
@@ -931,7 +967,14 @@ fun DashboardScreen(
                             state = state,
                             onOpenMetricEditor = { viewModel.openMetricEditor() }
                         )
-                        else -> LiveTelemetryWidget(state = state)
+                        else -> LiveTelemetryWidget(
+                            state = state,
+                            onSelectMetric = { viewModel.selectTelemetryChartMetric(it) },
+                            onSelectWindow = { viewModel.selectTelemetryChartWindow(it) },
+                            onToggleDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
+                            onToggleLive = { viewModel.toggleMultiDeviceTelemetryLive() },
+                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
+                        )
                     }
                 }
             }
@@ -984,6 +1027,45 @@ fun DashboardScreen(
                 }
             )
         }
+    }
+
+    // Dedicated Full-Screen Gemini Telemetry Analyzer Settings Screen
+    if (state.isGeminiAnalyzerSettingsOpen) {
+        GeminiAnalyzerSettingsScreen(
+            settings = state.geminiAnalyzerSettings,
+            testScenarios = state.testScenarios,
+            selectedScenario = state.selectedTestScenario,
+            isTestingProbe = state.isTestingPrompt,
+            lastEvaluation = state.lastPromptEvaluation,
+            onUpdateSettings = { viewModel.updateGeminiAnalyzerSettings(it) },
+            onSelectPreset = { viewModel.applyAnalyzerPreset(it) },
+            onResetPromptText = { viewModel.resetGeminiSystemPromptToDefault() },
+            onSelectScenario = { viewModel.selectTestScenario(it) },
+            onRunProbe = { viewModel.runPromptTestSimulation() },
+            onResetDefaults = { viewModel.resetGeminiAnalyzerSettings(context) },
+            onSaveAndApply = { viewModel.saveGeminiAnalyzerSettings(context) },
+            onNavigateBack = { viewModel.dismissGeminiAnalyzerSettings() }
+        )
+    }
+
+    // Full-Screen Interactive Atlas Godmode Mindmap Canvas
+    if (state.isMindmapCanvasOpen) {
+        MindmapCanvasScreen(
+            graphState = state.mindmapGraph,
+            onSelectNode = { viewModel.selectMindmapNode(it) },
+            onSelectCluster = { viewModel.selectMindmapCluster(it) },
+            onSelectLayoutMode = { viewModel.setMindmapLayoutMode(it) },
+            onSearchQueryChange = { viewModel.setMindmapSearchQuery(it) },
+            onMoveNode = { nodeId, dx, dy -> viewModel.moveMindmapNode(nodeId, dx, dy) },
+            onAddNode = { title, subtitle, cluster, badge, url, parentId, rel ->
+                viewModel.addMindmapNode(title, subtitle, cluster, badge, url, parentId, rel)
+            },
+            onConnectNodes = { fromId, toId, rel ->
+                viewModel.connectMindmapNodes(fromId, toId, rel)
+            },
+            onEmitNodeTelemetry = { node -> viewModel.emitTelemetryFromMindmapNode(node) },
+            onNavigateBack = { viewModel.dismissMindmapCanvas() }
+        )
     }
 
     // Full-screen Biometric Security Gateway covering TopBar, NavigationBar, and all Dashboard tabs
@@ -1243,7 +1325,14 @@ private fun CustomizableWidgetsView(
                         isFirst = isFirst,
                         isLast = isLast
                     ) {
-                        LiveTelemetryWidget(state = state)
+                        LiveTelemetryWidget(
+                            state = state,
+                            onSelectMetric = { viewModel.selectTelemetryChartMetric(it) },
+                            onSelectWindow = { viewModel.selectTelemetryChartWindow(it) },
+                            onToggleDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
+                            onToggleLive = { viewModel.toggleMultiDeviceTelemetryLive() },
+                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
+                        )
                     }
                 }
                 WidgetType.COMPOUNDING_CHART -> {
@@ -1504,6 +1593,34 @@ private fun CustomizableWidgetsView(
                         isLast = isLast
                     ) {
                         ForecastingWidget(state = state)
+                    }
+                }
+                WidgetType.ECOSYSTEM_MINDMAP -> {
+                    WidgetContainer(
+                        widget = widget,
+                        icon = Icons.Default.Hub,
+                        accentColor = NeonEmerald,
+                        onMoveUp = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.moveWidgetUp(widget.id)
+                        },
+                        onMoveDown = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.moveWidgetDown(widget.id)
+                        },
+                        onHide = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.toggleWidget(widget.id)
+                        },
+                        onFocus = { viewModel.openWidgetFocus(widget) },
+                        isFirst = isFirst,
+                        isLast = isLast
+                    ) {
+                        EcosystemMindmapWidget(
+                            state = state,
+                            onOpenFullMindmap = { viewModel.openMindmapCanvas() },
+                            onSelectClusterAndOpen = { cluster -> viewModel.openMindmapCanvas(cluster) }
+                        )
                     }
                 }
             }
@@ -1778,7 +1895,16 @@ private fun InteractiveCompoundingView(
 }
 
 @Composable
-private fun FullTelemetryLogView(state: DashboardUiState) {
+private fun FullTelemetryLogView(
+    state: DashboardUiState,
+    onOpenAnalyzerSettings: () -> Unit = {},
+    onSelectTelemetryMetric: (com.example.data.TelemetryChartMetric) -> Unit = {},
+    onSelectTelemetryWindow: (com.example.data.TelemetryChartWindow) -> Unit = {},
+    onToggleTelemetryDeviceFilter: (String) -> Unit = {},
+    onToggleTelemetryLive: () -> Unit = {},
+    onTriggerTelemetrySampleTick: () -> Unit = {}
+) {
+    val analyzerSettings = state.geminiAnalyzerSettings
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -1800,23 +1926,75 @@ private fun FullTelemetryLogView(state: DashboardUiState) {
             )
             Spacer(modifier = Modifier.height(10.dp))
 
-            val streamValues = remember(state.telemetryFeed) {
-                if (state.telemetryFeed.isEmpty()) {
-                    listOf(20.0, 24.0, 28.0, 32.0, 36.0, 42.0)
-                } else {
-                    state.telemetryFeed.take(15).reversed().mapIndexed { i, ev ->
-                        30.0 + (i * 2.5) + (if (ev.severity == com.example.data.TelemetrySeverity.YIELD) 12.0 else 0.0)
+            // Gemini Telemetry Analyzer Configuration Banner
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("telemetry_analyzer_config_card"),
+                shape = RoundedCornerShape(12.dp),
+                color = CyberSurface,
+                border = BorderStroke(1.dp, NeonViolet.copy(alpha = 0.5f))
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "GEMINI TELEMETRY ANALYZER",
+                            color = NeonViolet,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Monospace
+                        )
+                        Text(
+                            text = "${analyzerSettings.inferenceParams.primaryModel.displayName} • " +
+                                "Weights ${analyzerSettings.weights.anomalyPct}/${analyzerSettings.weights.rootCausePct}/" +
+                                "${analyzerSettings.weights.financialPct}/${analyzerSettings.weights.remediationPct} • " +
+                                "Safety ${analyzerSettings.safetyFilters.activeFilterProfileLabel}",
+                            color = TextSecondary,
+                            fontSize = 11.sp
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Button(
+                        onClick = onOpenAnalyzerSettings,
+                        modifier = Modifier.testTag("btn_telemetry_open_ai_settings"),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = NeonViolet.copy(alpha = 0.22f),
+                            contentColor = NeonCyan
+                        ),
+                        border = BorderStroke(1.dp, NeonViolet),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Tune,
+                            contentDescription = "Configure Gemini Analyzer",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Tune AI", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
 
-            MetricDataStreamChart(
-                title = "TELEMETRY METRIC INGESTION STREAM",
-                streamValues = streamValues,
-                unit = "events/s",
-                lineColor = NeonEmerald,
-                metricLabel = "RATE",
-                sampleRateMs = (state.refreshIntervalSeconds * 1000L) / 10
+            Spacer(modifier = Modifier.height(10.dp))
+
+            MultiDeviceTelemetryVicoChart(
+                series = state.deviceTelemetrySeries,
+                selectedMetric = state.selectedTelemetryChartMetric,
+                selectedWindow = state.selectedTelemetryChartWindow,
+                selectedDeviceIds = state.selectedTelemetryDeviceIds,
+                isLive = state.isMultiDeviceTelemetryLive,
+                isCloudMultiDevice = state.syncedDeviceSessions.isNotEmpty(),
+                onSelectMetric = onSelectTelemetryMetric,
+                onSelectWindow = onSelectTelemetryWindow,
+                onToggleDeviceFilter = onToggleTelemetryDeviceFilter,
+                onToggleLive = onToggleTelemetryLive,
+                onTriggerSampleTick = onTriggerTelemetrySampleTick
             )
 
             Spacer(modifier = Modifier.height(12.dp))

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DashboardCustomize
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -45,6 +46,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.ViewQuilt
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -113,6 +115,8 @@ fun TopBarHeader(
     onOpenVoiceCommands: () -> Unit = {},
     onOpenPdfExport: () -> Unit = {},
     onOpenAiAssistant: () -> Unit = {},
+    onOpenGeminiAnalyzerSettings: () -> Unit = {},
+    onOpenMindmapCanvas: () -> Unit = {},
     onOpenShortcutsCheatSheet: () -> Unit = {},
     isDemoModeActive: Boolean = false,
     onToggleDemoMode: () -> Unit = {},
@@ -507,6 +511,44 @@ fun TopBarHeader(
                     Icon(Icons.Default.AutoAwesome, contentDescription = "AI", tint = NeonCyan, modifier = Modifier.size(13.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text("AI Chat", color = NeonCyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                }
+
+                // Gemini Telemetry Analyzer Settings Button
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(NeonViolet.copy(alpha = 0.16f))
+                        .border(1.dp, NeonViolet.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
+                        .clickable {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onOpenGeminiAnalyzerSettings()
+                        }
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("open_gemini_analyzer_settings_button")
+                ) {
+                    Icon(Icons.Default.Tune, contentDescription = "AI Config", tint = NeonViolet, modifier = Modifier.size(13.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("AI Config", color = NeonViolet, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                }
+
+                // Atlas Godmode Mindmap Canvas Button
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(NeonEmerald.copy(alpha = 0.16f))
+                        .border(1.dp, NeonEmerald.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
+                        .clickable {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onOpenMindmapCanvas()
+                        }
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("open_mindmap_canvas_button")
+                ) {
+                    Icon(Icons.Default.Hub, contentDescription = "Mindmap Canvas", tint = NeonEmerald, modifier = Modifier.size(13.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Mindmap", color = NeonEmerald, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
 
                 // Voice Commands Recorder Button

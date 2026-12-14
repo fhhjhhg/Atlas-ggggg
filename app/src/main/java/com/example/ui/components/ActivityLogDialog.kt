@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -76,6 +77,7 @@ fun ActivityLogDialog(
     analysis: ActivityLogAnalysis?,
     analysisError: String?,
     onAnalyzeWithGemini: () -> Unit,
+    onOpenAnalyzerSettings: () -> Unit = {},
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -203,7 +205,8 @@ fun ActivityLogDialog(
                     isAnalyzing = isAnalyzing,
                     analysis = analysis,
                     analysisError = analysisError,
-                    onAnalyze = onAnalyzeWithGemini
+                    onAnalyze = onAnalyzeWithGemini,
+                    onOpenSettings = onOpenAnalyzerSettings
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -350,6 +353,7 @@ private fun GeminiTroubleshooterCard(
     analysis: ActivityLogAnalysis?,
     analysisError: String?,
     onAnalyze: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -364,7 +368,10 @@ private fun GeminiTroubleshooterCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
                     Icon(
                         imageVector = Icons.Default.AutoAwesome,
                         contentDescription = "Gemini AI",
@@ -373,7 +380,7 @@ private fun GeminiTroubleshooterCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "GEMINI 3.8 FLASH DIAGNOSTICS",
+                        text = "GEMINI TELEMETRY DIAGNOSTICS",
                         color = NeonViolet,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -381,6 +388,21 @@ private fun GeminiTroubleshooterCard(
                     )
                 }
 
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = onOpenSettings,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .testTag("btn_activity_log_ai_settings")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Tune,
+                            contentDescription = "Configure Gemini Telemetry Analyzer",
+                            tint = NeonCyan,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(4.dp))
                 Button(
                     onClick = onAnalyze,
                     enabled = !isAnalyzing,
@@ -415,6 +437,7 @@ private fun GeminiTroubleshooterCard(
                             fontWeight = FontWeight.Bold
                         )
                     }
+                }
                 }
             }
 

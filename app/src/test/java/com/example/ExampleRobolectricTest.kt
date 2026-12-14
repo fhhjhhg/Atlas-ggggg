@@ -23,7 +23,7 @@ class ExampleRobolectricTest {
   fun `verify dashboard repository default widgets`() {
     val repo = com.example.data.DashboardRepository()
     val widgets = repo.getDefaultWidgets()
-    assertEquals(20, widgets.size)
+    assertEquals(21, widgets.size)
     org.junit.Assert.assertTrue(widgets.any { it.widgetType == com.example.data.WidgetType.KPI_GRID_DASHBOARD })
     org.junit.Assert.assertTrue(widgets.any { it.widgetType == com.example.data.WidgetType.GODMODE_SYNERGY_ATLAS })
     org.junit.Assert.assertTrue(widgets.any { it.widgetType == com.example.data.WidgetType.BIOSCIENCE_HUB })
@@ -32,5 +32,6 @@ class ExampleRobolectricTest {
     org.junit.Assert.assertTrue(widgets.any { it.widgetType == com.example.data.WidgetType.BOOK_MY_COLIVING })
     org.junit.Assert.assertTrue(widgets.any { it.widgetType == com.example.data.WidgetType.EMERGENT_RESEARCH_KNOWLEDGE })
     org.junit.Assert.assertTrue(widgets.any { it.widgetType == com.example.data.WidgetType.METRIC_FORECASTING })
+    org.junit.Assert.assertTrue(widgets.any { it.widgetType == com.example.data.WidgetType.ECOSYSTEM_MINDMAP })
   }
 }
