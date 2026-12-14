@@ -3,13 +3,12 @@ package com.example
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.AlertSeverity
-import com.example.data.DashboardRepository
 import com.example.data.DashboardTemplate
 import com.example.data.DatabaseSyncState
+import com.example.data.MetricHistoryPoint
 import com.example.data.MetricThresholdRule
 import com.example.data.ThresholdCondition
-import com.example.data.VoiceActionType
-import com.example.data.VoiceCommandRecord
+import com.example.data.TrendDirection
 import com.example.data.WidgetType
 import com.example.data.WorkspaceType
 import com.example.ui.NexusDashboardViewModel
@@ -32,63 +31,53 @@ class NexusPowerFeaturesTest {
 
     @Test
     fun testLinearRegressionCalculator() {
-        val historicalPoints = listOf(
-            10.0 to 100.0,
-            20.0 to 120.0,
-            30.0 to 140.0,
-            40.0 to 160.0,
-            50.0 to 180.0
-        ).mapIndexed { idx, pair ->
-            com.example.data.MetricHistoryPoint(
+        val now = System.currentTimeMillis()
+        val historicalPoints = (0 until 5).map { idx ->
+            MetricHistoryPoint(
                 index = idx,
-                xValue = pair.first,
-                yValue = pair.second,
-                timestamp = System.currentTimeMillis() + (idx * 60000L),
-                timeLabel = "T+$idx"
+                timestamp = now + (idx * 60000L),
+                timeLabel = "T+$idx",
+                metricValue = 100.0 + (idx * 20.0)
             )
         }
 
         val forecast = LinearRegressionCalculator.calculateForecast(
-            points = historicalPoints,
-            futureSteps = 5,
-            stepSize = 10.0,
             metricName = "Compounding Yield",
-            unit = "$"
+            historicalData = historicalPoints,
+            forecastStepsCount = 5
         )
 
-        // Perfect linear line y = 2x + 80, slope should be 2.0, intercept 80.0, R2 = 1.0
-        assertEquals(2.0, forecast.slope, 0.01)
-        assertEquals(80.0, forecast.intercept, 0.01)
+        // Points are (0,100), (1,120), (2,140), (3,160), (4,180) -> slope = 20.0, intercept = 100.0, R2 = 1.0
+        assertEquals(20.0, forecast.slope, 0.01)
+        assertEquals(100.0, forecast.intercept, 0.01)
         assertEquals(1.0, forecast.rSquared, 0.01)
-        assertEquals(com.example.data.TrendDirection.UPWARD, forecast.trendDirection)
-        assertEquals(5, forecast.projectedPoints.size)
+        assertEquals(TrendDirection.BULLISH, forecast.trendDirection)
+        assertEquals(5, forecast.forecastedPoints.size)
 
-        // For first projected point x = 60, projected y = 2*60 + 80 = 200
-        assertEquals(200.0, forecast.projectedPoints.first().projectedY, 0.1)
-        assertTrue(forecast.projectedPoints.first().upperConfidenceBound >= forecast.projectedPoints.first().projectedY)
-        assertTrue(forecast.projectedPoints.first().lowerConfidenceBound <= forecast.projectedPoints.first().projectedY)
+        // Step 1 forecast -> 100 + 20 * 5 = 200.0
+        val firstProjected = forecast.forecastedPoints.first()
+        assertEquals(200.0, firstProjected.predictedValue, 0.1)
+        assertTrue(firstProjected.upperConfidenceBound >= firstProjected.predictedValue)
+        assertTrue(firstProjected.lowerConfidenceBound <= firstProjected.predictedValue)
     }
 
     @Test
     fun testPdfReportGenerator() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val repo = DashboardRepository()
-        val widgets = repo.getDefaultWidgets()
+        val vm = NexusDashboardViewModel()
+        vm.stopTimersForTesting()
 
-        val report = PdfReportGenerator.generateDashboardPerformancePdf(
+        val reportResult = PdfReportGenerator.generateDashboardReport(
             context = context,
-            widgets = widgets,
-            grossAnnualRevenue = 348600.0,
-            netCashFlow = 175596.0,
-            weeklyHoursSaved = 2500.0,
-            arenaScore = 95.8f,
-            telemetryEventsCount = 142
+            state = vm.uiState.value
         )
 
+        assertTrue(reportResult.isSuccess)
+        val report = reportResult.getOrThrow()
         assertNotNull(report)
         assertTrue(report.fileSizeBytes > 0)
-        assertTrue(report.filePath.endsWith(".pdf"))
-        assertEquals("NEXUS_Performance_Report.pdf", report.fileName)
+        assertTrue(report.absoluteFilePath.endsWith(".pdf"))
+        assertTrue(report.fileName.endsWith(".pdf"))
     }
 
     @Test
@@ -164,13 +153,7 @@ class NexusPowerFeaturesTest {
         assertEquals(WorkspaceType.EXECUTIVE, vm.uiState.value.currentWorkspace)
 
         // Voice Command execution
-        val voiceCmd = VoiceCommandRecord(
-            id = "vc-test",
-            triggerPhrase = "open widget store",
-            actionType = VoiceActionType.OPEN_CUSTOMIZER,
-            description = "Opens the widget customizer"
-        )
-        vm.executeVoiceCommand(voiceCmd, context)
+        vm.executeVoiceCommand("open customize widgets", context)
         assertTrue(vm.uiState.value.isCustomizerOpen)
 
         // Demo Mode toggle
@@ -187,5 +170,61 @@ class NexusPowerFeaturesTest {
 
         assertEquals(DatabaseSyncState.SYNCED, vm.uiState.value.databaseSyncState)
         assertEquals(42, vm.uiState.value.roomRecordsCount)
+    }
+
+    @Test
+    fun testBiometricSecurityLifecycle() = runTest {
+        val vm = NexusDashboardViewModel()
+        vm.stopTimersForTesting()
+
+        // 1. Initial State: Protected by biometrics and initially locked
+        assertTrue(vm.uiState.value.biometricSecurity.isBiometricSecurityEnabled)
+        assertEquals(com.example.data.BiometricAuthState.LOCKED, vm.uiState.value.biometricSecurity.authState)
+        assertTrue(vm.uiState.value.isLockedByBiometrics)
+
+        // 2. Hardware Status Probe
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val hardwareStatus = com.example.util.BiometricAuthHelper.checkHardwareStatus(context)
+        vm.updateBiometricHardwareStatus(hardwareStatus)
+        assertNotNull(vm.uiState.value.biometricSecurity.hardwareStatus)
+
+        // 3. Biometric Prompt Success Callback
+        vm.onBiometricAuthSuccess("Fingerprint verified in automated test")
+        org.junit.Assert.assertFalse(vm.uiState.value.isLockedByBiometrics)
+        assertEquals(com.example.data.BiometricAuthState.AUTHENTICATED, vm.uiState.value.biometricSecurity.authState)
+        assertTrue(vm.uiState.value.biometricSecurity.biometricAuditLog.any { it.eventType == "BIOMETRIC_AUTH_SUCCESS" })
+
+        // 4. Lock Dashboard Now
+        vm.lockDashboardNow()
+        assertTrue(vm.uiState.value.isLockedByBiometrics)
+        assertEquals(com.example.data.BiometricAuthState.LOCKED, vm.uiState.value.biometricSecurity.authState)
+
+        // 5. Biometric Failure & Error Handling
+        vm.onBiometricAuthFailed()
+        assertEquals(1, vm.uiState.value.biometricSecurity.failedAttemptsCount)
+        assertNotNull(vm.uiState.value.biometricSecurity.lastAuthErrorMessage)
+
+        // 6. Workstation Fallback PIN Verification
+        val wrongPinSuccess = vm.unlockWithFallbackPin("9999")
+        org.junit.Assert.assertFalse(wrongPinSuccess)
+        assertTrue(vm.uiState.value.isLockedByBiometrics)
+
+        val correctPinSuccess = vm.unlockWithFallbackPin("2026")
+        assertTrue(correctPinSuccess)
+        org.junit.Assert.assertFalse(vm.uiState.value.isLockedByBiometrics)
+        assertEquals(com.example.data.BiometricAuthState.AUTHENTICATED, vm.uiState.value.biometricSecurity.authState)
+
+        // 7. Dialog and Configuration Toggles
+        vm.openBiometricSettingsDialog()
+        assertTrue(vm.uiState.value.isBiometricSettingsDialogOpen)
+        vm.dismissBiometricSettingsDialog()
+        org.junit.Assert.assertFalse(vm.uiState.value.isBiometricSettingsDialogOpen)
+
+        vm.toggleMaskFinancialsWhenLocked(false)
+        org.junit.Assert.assertFalse(vm.uiState.value.biometricSecurity.maskSensitiveFinancialsWhenLocked)
+
+        vm.toggleBiometricSecurityEnabled(false)
+        org.junit.Assert.assertFalse(vm.uiState.value.biometricSecurity.isBiometricSecurityEnabled)
+        org.junit.Assert.assertFalse(vm.uiState.value.isLockedByBiometrics)
     }
 }

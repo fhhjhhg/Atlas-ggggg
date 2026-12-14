@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "specification": "OpenInference Semantic Conventions + OpenTelemetry GenAI",
+  "service_defaults": {
+    "service.name": "dashmetric-nexusforce",
+    "openinference.spec.version": "1.0",
+    "otlp.http.traces_endpoint": "http://127.0.0.1:4318/v1/traces",
+    "otlp.grpc.traces_endpoint": "http://192.168.43.1:4317",
+    "arize.phoenix.ui": "http://127.0.0.1:6006",
+    "langfuse.otel.endpoint": "http://localhost:3000/api/otel/v1/traces"
+  },
+  "span_kinds": [
+    "LLM",
+    "AGENT",
+    "TOOL",
+    "RETRIEVER",
+    "RERANKER",
+    "EMBEDDING",
+    "GUARDRAIL",
+    "CHAIN"
+  ],
+  "semantic_attributes": {
+    "required": [
+      "openinference.span.kind",
+      "service.name"
+    ],
+    "llm": [
+      "llm.model_name",
+      "llm.provider",
+      "llm.token_count.prompt",
+      "llm.token_count.completion",
+      "llm.token_count.total",
+      "gen_ai.cost_usd"
+    ],
+    "retriever": [
+      "retrieval.documents",
+      "reranker.model_name",
+      "reranker.top_k"
+    ],
+    "embedding": [
+      "embedding.model_name",
+      "embedding.embeddings"
+    ],
+    "tool": [
+      "tool.name",
+      "tool.description",
+      "tool.parameters"
+    ],
+    "guardrail": [
+      "guardrail.rule_id",
+      "guardrail.passed",
+      "budget.daily_cap_usd"
+    ]
+  }
+}

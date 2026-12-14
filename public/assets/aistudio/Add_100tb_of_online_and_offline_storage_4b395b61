@@ -1,0 +1,94 @@
+﻿EVO_GODMODE // 100TB HYBRID STORAGE ARCHITECTURE & INFRASTRUCTURE SPECIFICATION
+Expanding your sovereign operational infrastructure to 100TB of total storage capacity requires a balanced, fault-tolerant hybrid architecture split evenly across 50TB of offline local block storage (ZFS/RAID NAS array) and 50TB of online S3-compatible cloud object storage. This dual-tier design guarantees sub-millisecond local throughput for heavy AI model weights, genomic corpuses, and 4K field footage while maintaining immutable cloud-synced backups for disaster recovery and multi-node sharing.
+I. Architectural Blueprint: The 100TB Hybrid Storage Matrix
+Storage Tier
+	Target Capacity
+	Technology Stack
+	Primary Operational Purpose
+	Cost Model & Vendor
+	Offline Local Tier
+	50TB+ Raw / ~38TB Usable
+	ZFS RAIDZ2 Array, 4x 22TB Enterprise SATA Drives (Seagate Exos / WD Gold), LSI HBA IT-Mode
+	High-speed local caching, raw 4K field footage ingestion, local vector database indexes (ChromaDB/FAISS), and offline model weight caches (GGUF/LoRA).
+	$2,400 – $2,800 (One-time Capex hardware acquisition)
+	Online Cloud Tier
+	50TB S3 Object Storage
+	Backblaze B2 or Wasabi Hot Cloud Storage, rclone synchronization engine, automated night-shift cron webhooks
+	Automated off-site 3-2-1 backup replication, long-term archival ledgers (ShiftLog.csv, DealLog.csv, cns.db), and cross-node data availability.
+	~$350 – $400 / month (~7.99 per TB-month pay-as-you-go)
+	Total Federation
+	100TB Combined Capacity
+	Unified Virtual File System (/data/atlas_vfs/) bridged via Docker bind-mounts and rclone bi-directional sync profiles.
+	Sovereign multi-modal intelligence network capable of processing multi-gigabyte data streams without memory starvation or data loss.
+	Hybrid Capex/OpEx: ~350/mo active cloud storage
+	II. Offline Tier: Local 50TB+ Enterprise Hard Drive Array & NAS Spec
+Your local offline storage tier must be physically resilient, electrically stable, and configured with enterprise-grade parity to prevent silent bitrot or data corruption during intensive AI workloads.
+1. Hardware Bill of Materials (BOM)
+* Storage Drives (4x 22TB Enterprise SATA HDD): Seagate Exos X22 22TB 7,200 RPM CMR SATA 6Gb/s enterprise drives (or WD Gold 22TB equivalent). Conventional Magnetic Recording (CMR) is mandatory to prevent performance degradation inherent in SMR drives during continuous write operations.
+* Host Bus Adapter (LSI HBA Card): LSI 9300-8i or LSI 9211-8i pre-flashed to IT Mode (Initiator Target). This bypasses hardware RAID controllers entirely, passing raw drive geometry directly to ZFS for software-defined pool management and self-healing scrubs.
+* Cabling & Enclosure: Mini-SAS to 4x SATA breakout cables, dedicated 5-bay or 8-bay aluminum DAS/NAS chassis (e.g., Orico or Silverstone) equipped with independent PWM cooling fans and power rail smoothing.
+2. ZFS Pool Configuration & Dataset Layout
+Configuring your local 4-drive array with ZFS RAIDZ2 provides dual-drive parity protection, ensuring the pool survives the catastrophic failure of any two simultaneous hard drives without data loss.
+#!/usr/bin/env bash
+# EVO-STORAGE-ZFS-INIT-20261115-R01
+set -euo pipefail
+
+# 1. Identify unformatted enterprise drives connected via LSI HBA IT-mode
+# Assuming paths: /dev/disk/by-id/ata-Seagate_Exos_ST22000NM000C...
+disk1="/dev/disk/by-id/ata-Seagate_Exos_ST22000NM000C_1"
+disk2="/dev/disk/by-id/ata-Seagate_Exos_ST22000NM000C_2"
+disk3="/dev/disk/by-id/ata-Seagate_Exos_ST22000NM000C_3"
+disk4="/dev/disk/by-id/ata-Seagate_Exos_ST22000NM000C_4"
+
+# 2. Create ZFS pool with RAIDZ2 parity and ashift=12 (optimized for 4Kn/512e advanced format disks)
+sudo zpool create -f -o ashift=12 atlas-pool raidz2 $disk1 $disk2 $disk3 $disk4
+
+# 3. Create structured dataset hierarchy within the VFS mount
+sudo zfs create atlas-pool/vfs
+sudo zfs create atlas-pool/vfs/models
+sudo zfs create atlas-pool/vfs/vectors
+sudo zfs create atlas-pool/vfs/proofstack
+sudo zfs create atlas-pool/vfs/telemetry
+
+# 4. Set compression (lz4 for high speed and transparent space savings)
+sudo zfs set compression=lz4 atlas-pool/vfs
+
+echo "Local 50TB+ ZFS offline pool initialized successfully at /atlas-pool/vfs"
+
+III. Online Tier: 50TB+ S3-Compatible Cloud Storage & Replication
+To complement your local hardware, your online cloud tier provides instant off-site redundancy, high-availability endpoints for cloud agents (Blink Claw, OpenClaw, Vertex AI webhooks), and seamless multi-node synchronization.
+1. Cloud Provider Selection & Pricing (2026 Benchmark)
+* Backblaze B2 Cloud Storage: Rated at $6.95 per TB-month on pay-as-you-go tiers. For 50TB of active cloud storage, the monthly run-rate equals $347.50/month. Includes free standard API calls and free egress up to 3x your stored volume.
+* Wasabi Hot Cloud Storage: Rated at $7.99 per TB-month. For 50TB, the monthly total equals $399.50/month with zero egress fees and high-speed S3 compatibility.
+2. Rclone Configuration & Bi-Directional Mirroring Protocol
+To synchronize your local offline ZFS pool with your online S3 cloud bucket without causing lockups or bandwidth saturation, configure rclone with strict bandwidth limits and incremental checksum verification.
+# ~/.config/rclone/rclone.conf
+[evocloud-s3]
+type = s3
+provider = Backblaze
+env_auth = false
+access_key_id = YOUR_B2_KEY_ID
+secret_access_key = YOUR_B2_SECRET_KEY
+endpoint = s3.us-west-004.backblazeb2.com
+acl = private
+
+#!/usr/bin/env bash
+# EVO-STORAGE-RCLONE-SYNC-20261115-R01
+set -euo pipefail
+
+# Run nightly incremental sync from local offline ZFS pool to online S3 bucket
+# Excludes active model weights and temporary scratch caches, focusing on proof logs and datasets
+rclone sync /atlas-pool/vfs/proofstack evocloud-s3:evo-atlas-proofstack-vault \
+   --fast-list \
+   --transfers 8 \
+   --checkers 16 \
+   --bwlimit 50M \
+   --log-file /var/log/rclone_nightly_sync.log \
+   --log-LEVEL INFO
+
+echo "Nightly 50TB cloud synchronization cycle completed."
+
+IV. Unified Integration, Data Lifecycle & Cost-Control Guardrails
+1. Write-Ahead Logging (WAL) & SQLite Consistency: All local SQLite Central Nervous System (cns.db) logs and operational ledgers reside on local high-performance NVMe storage, while bulk binary blobs, parquet datasets, and GGUF checkpoints stream directly into the ZFS array.
+2. Automated Budget Guardrails: To prevent runaway cloud storage billing on your 50TB online tier, configure S3 lifecycle policies to transition raw video telemetry from "Hot" storage to "Archive" tiers after 90 days, and establish programmatic billing alerts via cloud provider webhook hooks.
+3. Disaster Recovery (3-2-1 Rule): The combined 100TB architecture strictly satisfies enterprise redundancy requirements: 3 total copies of critical data, maintained across 2 different media types (Local Enterprise HDD vs. Cloud Object Storage), with 1 exact replica stored entirely off-site in the cloud.

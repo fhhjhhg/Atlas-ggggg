@@ -2,18 +2,36 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isAuthenticated() {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
       return request.auth != null;
     }
 
     function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
     function isValidWidgetConfig(data) {
       return data.keys().hasAll(['widgetId', 'title', 'category', 'widgetType', 'isEnabled', 'order', 'userId'])
         && data.widgetId is string && data.widgetId.size() > 0 && data.widgetId.size() <= 100
         && data.title is string && data.title.size() > 0 && data.title.size() <= 100
+        && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 300))
         && data.category is string && data.category.size() > 0 && data.category.size() <= 100
         && data.widgetType is string && data.widgetType.size() > 0 && data.widgetType.size() <= 100
         && data.isEnabled is bool
@@ -21,11 +39,103 @@ service cloud.firestore {
         && data.userId is string && data.userId == request.auth.uid;
     }
 
+    function isValidDeviceSession(data) {
+      return data.keys().hasAll(['sessionId', 'userId', 'deviceName', 'platform', 'status', 'appVersion', 'lastHeartbeatAt', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['sessionId', 'userId', 'deviceName', 'platform', 'status', 'appVersion', 'lastHeartbeatAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.sessionId)
+        && data.userId is string && data.userId == request.auth.uid
+        && data.deviceName is string && data.deviceName.size() > 0 && data.deviceName.size() <= 100
+        && data.platform is string && data.platform.size() > 0 && data.platform.size() <= 40
+        && data.status is string && data.status in ['ONLINE', 'BACKGROUND', 'OFFLINE']
+        && data.appVersion is string && data.appVersion.size() > 0 && data.appVersion.size() <= 32
+        && data.lastHeartbeatAt is timestamp && data.lastHeartbeatAt <= request.time
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTelemetryEvent(data) {
+      return data.keys().hasAll(['eventId', 'userId', 'sourceSessionId', 'deviceLabel', 'pillarId', 'nodeName', 'message', 'deltaImpact', 'severity', 'clientTimestampMs', 'timeLabel', 'syncedAt', 'createdAt'])
+        && data.keys().hasOnly(['eventId', 'userId', 'sourceSessionId', 'deviceLabel', 'pillarId', 'nodeName', 'message', 'deltaImpact', 'severity', 'clientTimestampMs', 'timeLabel', 'syncedAt', 'createdAt'])
+        && isValidId(data.eventId)
+        && data.userId is string && data.userId == request.auth.uid
+        && isValidId(data.sourceSessionId)
+        && data.deviceLabel is string && data.deviceLabel.size() > 0 && data.deviceLabel.size() <= 100
+        && data.pillarId is string && data.pillarId.size() > 0 && data.pillarId.size() <= 64
+        && data.nodeName is string && data.nodeName.size() > 0 && data.nodeName.size() <= 100
+        && data.message is string && data.message.size() > 0 && data.message.size() <= 500
+        && data.deltaImpact is string && data.deltaImpact.size() > 0 && data.deltaImpact.size() <= 120
+        && data.severity is string && data.severity in ['INFO', 'YIELD', 'SYNC', 'AUDIT']
+        && data.clientTimestampMs is int && data.clientTimestampMs >= 0
+        && data.timeLabel is string && data.timeLabel.size() <= 32
+        && data.syncedAt is timestamp && data.syncedAt <= request.time
+        && data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidTelemetrySnapshot(data) {
+      return data.keys().hasAll(['snapshotId', 'userId', 'sourceSessionId', 'grossRevenue', 'hoursSaved', 'swarmThroughput', 'arenaScore', 'activeWidgetsCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['snapshotId', 'userId', 'sourceSessionId', 'grossRevenue', 'hoursSaved', 'swarmThroughput', 'arenaScore', 'activeWidgetsCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.snapshotId)
+        && data.userId is string && data.userId == request.auth.uid
+        && isValidId(data.sourceSessionId)
+        && (data.grossRevenue is float || data.grossRevenue is int) && data.grossRevenue >= 0
+        && (data.hoursSaved is float || data.hoursSaved is int) && data.hoursSaved >= 0
+        && (data.swarmThroughput is float || data.swarmThroughput is int) && data.swarmThroughput >= 0
+        && (data.arenaScore is float || data.arenaScore is int) && data.arenaScore >= 0 && data.arenaScore <= 100
+        && data.activeWidgetsCount is int && data.activeWidgetsCount >= 0 && data.activeWidgetsCount <= 500
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
     match /users/{userId}/widgetConfigs/{widgetId} {
       allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && isValidWidgetConfig(request.resource.data);
-      allow update: if isOwner(userId) && isValidWidgetConfig(request.resource.data);
+      allow create: if isOwner(userId) && isValidWidgetConfig(incoming());
+      allow update: if isOwner(userId) && isValidWidgetConfig(incoming());
       allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/deviceSessions/{sessionId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(sessionId);
+      allow create: if isOwner(userId)
+        && isValidId(sessionId)
+        && incoming().sessionId == sessionId
+        && isValidDeviceSession(incoming());
+      allow update: if isOwner(userId)
+        && isValidId(sessionId)
+        && isValidDeviceSession(incoming())
+        && incoming().userId == existing().userId
+        && incoming().sessionId == existing().sessionId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['deviceName', 'platform', 'status', 'appVersion', 'lastHeartbeatAt', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(sessionId);
+    }
+
+    match /users/{userId}/telemetryEvents/{eventId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(eventId);
+      allow create: if isOwner(userId)
+        && isValidId(eventId)
+        && incoming().eventId == eventId
+        && isValidTelemetryEvent(incoming());
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(eventId);
+    }
+
+    match /users/{userId}/telemetrySnapshots/{snapshotId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(snapshotId);
+      allow create: if isOwner(userId)
+        && isValidId(snapshotId)
+        && incoming().snapshotId == snapshotId
+        && isValidTelemetrySnapshot(incoming());
+      allow update: if isOwner(userId)
+        && isValidId(snapshotId)
+        && isValidTelemetrySnapshot(incoming())
+        && incoming().userId == existing().userId
+        && incoming().snapshotId == existing().snapshotId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['sourceSessionId', 'grossRevenue', 'hoursSaved', 'swarmThroughput', 'arenaScore', 'activeWidgetsCount', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(snapshotId);
     }
   }
 }

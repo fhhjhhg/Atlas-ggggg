@@ -21,7 +21,37 @@ class DashboardRepository {
                 category = WidgetCategory.SUMMARY_CARDS,
                 widgetType = WidgetType.EXECUTIVE_METRICS,
                 isEnabled = true,
-                order = 0
+                order = 0,
+                tags = listOf("executive", "roi", "hours-saved"),
+                colorHex = "#00F0FF",
+                operationalCostUsd = 0.0,
+                estimatedSavingsUsd = 14500.0
+            ),
+            DashboardWidget(
+                id = "widget_kpi_grid",
+                title = "KPI Summary Matrix Grid",
+                subtitle = "Interactive M3 Cards • Drag/Reorder • Tags, Costs & Links",
+                category = WidgetCategory.SUMMARY_CARDS,
+                widgetType = WidgetType.KPI_GRID_DASHBOARD,
+                isEnabled = true,
+                order = 1,
+                tags = listOf("kpi-grid", "lazy-vertical-grid", "material3"),
+                colorHex = "#00FFA3",
+                operationalCostUsd = 0.0,
+                estimatedSavingsUsd = 4200.0
+            ),
+            DashboardWidget(
+                id = "widget_godmode_synergy",
+                title = "Digital Twin • Evo Bio • OpenInference Hub",
+                subtitle = "SKU Atlas, $30/d Elastic Stack, OTLP :4318 Spans, RE:SELF & Tasks",
+                category = WidgetCategory.SIMULATOR,
+                widgetType = WidgetType.GODMODE_SYNERGY_ATLAS,
+                isEnabled = true,
+                order = 2,
+                tags = listOf("digital-twin", "evo-bio", "openinference", "synergy"),
+                colorHex = "#BD00FF",
+                operationalCostUsd = 39.98,
+                estimatedSavingsUsd = 278.40
             ),
             DashboardWidget(
                 id = "widget_arena_score",
@@ -30,7 +60,7 @@ class DashboardRepository {
                 category = WidgetCategory.SUMMARY_CARDS,
                 widgetType = WidgetType.ARENA_SCORE,
                 isEnabled = true,
-                order = 1
+                order = 3
             ),
             DashboardWidget(
                 id = "widget_live_telemetry",

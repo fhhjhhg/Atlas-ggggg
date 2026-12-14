@@ -80,7 +80,12 @@ fun ThresholdAlertsDialog(
     alerts: List<TriggeredThresholdAlert>,
     onToggleRule: (String) -> Unit,
     onTriggerTestFcm: (MetricThresholdRule) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    localNotificationsEnabled: Boolean = true,
+    hasNotificationPermission: Boolean = true,
+    onRequestNotificationPermission: () -> Unit = {},
+    onToggleLocalNotifications: (Boolean) -> Unit = {},
+    onScanAllKpisNow: () -> Unit = {}
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
     val haptic = LocalHapticFeedback.current
@@ -144,7 +149,9 @@ fun ThresholdAlertsDialog(
 
                     IconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.testTag("close_threshold_alerts_button")
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("close_threshold_alerts_button")
                     ) {
                         Icon(Icons.Default.Close, contentDescription = "Close", tint = TextMuted)
                     }
@@ -199,6 +206,96 @@ fun ThresholdAlertsDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 if (selectedTab == 0) {
+                    // NotificationManagerCompat System Banner & Controls
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = CyberSurface,
+                        border = BorderStroke(
+                            1.dp,
+                            if (hasNotificationPermission) NeonEmerald.copy(alpha = 0.45f) else NeonAmber.copy(alpha = 0.65f)
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("local_notification_control_card")
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "LOCAL SYSTEM ALERTS (NotificationManagerCompat)",
+                                        color = if (hasNotificationPermission) NeonEmerald else NeonAmber,
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Black,
+                                        fontFamily = FontFamily.Monospace
+                                    )
+                                    Text(
+                                        text = if (hasNotificationPermission) {
+                                            "Channels ready • OS permission granted"
+                                        } else {
+                                            "Android 13+ POST_NOTIFICATIONS permission required"
+                                        },
+                                        color = TextSecondary,
+                                        fontSize = 11.sp
+                                    )
+                                }
+                                Switch(
+                                    checked = localNotificationsEnabled,
+                                    onCheckedChange = onToggleLocalNotifications,
+                                    colors = SwitchDefaults.colors(
+                                        checkedThumbColor = NeonEmerald,
+                                        checkedTrackColor = CyberSurfaceVariant,
+                                        uncheckedThumbColor = TextMuted,
+                                        uncheckedTrackColor = CyberBg
+                                    ),
+                                    modifier = Modifier.testTag("switch_local_notifications")
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                if (!hasNotificationPermission) {
+                                    Button(
+                                        onClick = onRequestNotificationPermission,
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = NeonAmber,
+                                            contentColor = Color.Black
+                                        ),
+                                        shape = RoundedCornerShape(8.dp),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .testTag("btn_request_notification_permission")
+                                    ) {
+                                        Text("Enable Alerts", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                                Button(
+                                    onClick = onScanAllKpisNow,
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = NeonCyan,
+                                        contentColor = Color.Black
+                                    ),
+                                    shape = RoundedCornerShape(8.dp),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .testTag("btn_scan_kpi_thresholds")
+                                ) {
+                                    Text("Scan All Live KPIs", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
                     // Rules List
                     LazyColumn(
                         modifier = Modifier.weight(1f),
@@ -345,11 +442,11 @@ private fun RuleCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.Send,
-                    contentDescription = "Test FCM",
+                    contentDescription = "Simulate Breach & Notify",
                     modifier = Modifier.size(14.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Test Excursion & Dispatch FCM Push", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("Simulate Breach & Notify Locally", fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

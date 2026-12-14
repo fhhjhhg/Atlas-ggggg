@@ -1,0 +1,138 @@
+﻿Unified Godmode Architecture: Edge-to-Cloud Topology
+Your expanded stack bridges your TCL 50 XL NXTPAPER 5G mobile cockpit (6 GB physical RAM, 128 GB internal storage, no SD card required yet) and your $20/mo Google AI Pro plan (Gemini Pro + NotebookLM + 2 TB Drive) with heavy desktop/cloud compute engines. To prevent mobile Out-of-Memory (OOM) crashes, workload placement splits cleanly across three tiers:
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ TIER 1: MOBILE EDGE COCKPIT (TCL 50 XL NXTPAPER 5G — 6 GB Physical RAM)          │
+│ • Interfaces: Horus (Claude Code / Codex / OpenCode), Kai 9000, Hermes Mobile,   │
+│   PocketClaw, SDAI (Diffusers client), Gemini Pro App, NotebookLM, Acode, GitFox │
+│ • Local Edge Weights: ≤3B quantized models (Gemma 3/4, PaliGemma, whisper.cpp)    │
+│ • Field Telemetry: Whizz Storm 1 e-bike logs, ShiftLog/FieldLog, OTel WAL queue  │
+└─────────────────────────────────────────┬────────────────────────────────────────┘
+                                         │ MCP (JSON-RPC) / A2A / OTLP (:4318)
+                                         ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ TIER 2: SOVEREIGN ORCHESTRATION & MEMORY MESH (Desktop / Mac Mini / Cloud VPS)   │
+│ • Agent Runtimes: OpenClaw (SOUL.md/HEARTBEAT.md), OpenLobster (30MB Go daemon), │
+│   GhostWork (L1–L4 memory compiler), OpenShell (YAML sandbox), OpenHands         │
+│ • Local Model Hubs: Ollama, LM Studio (GGUF quantizer), OpenWebUI (evo-openwebui)│
+│ • Knowledge & Twin: BioMultimodul Binder OS, LightRAG/ChromaDB, DigitalTwinBuilder│
+└─────────────────────────────────────────┬────────────────────────────────────────┘
+                                         │ A2C Cloud Bursting / API Routing
+                                         ▼
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ TIER 3: HEAVY COMPUTE, DIFFUSION & BIO-SCIENCE ARMORY (Colab / RunPod / Vertex)  │
+│ • Frontier & Routing: Claude Code/Cowork, ChatGPT/Codex, Kimi K2/Dev, OpenRouter │
+│ • Generative & Visual: Hugging Face Hub/Spaces, Gradio, Stable Diffusion / FLUX, │
+│   ComfyUI + ControlNet, SpatialAvatar-0 (4D Gaussian splatting)                  │
+│ • Bio/Chem/Math & Proof: Evo 1.5 / Evo 2, BioNeMo NIM, BioWolfram, Zenodo / OSF  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+(Architectural synthesis derived from.)
+1. AI Coders, Agent Runtimes & ClawHub Skills
+These engines replace brittle legacy scripts with autonomous planning, LSP diagnostics, and sandboxed multi-agent execution:
+Tool / Engine
+	EVO Lane & SKU Prefix
+	Where It Runs
+	Core Function & Integration Role
+	Claude Code / Cowork
+	evocoding / evoagents
+	Horus (Mobile) + Desktop/Cloud
+	Spins up concurrent sub-agents for parallel directory edits, document assembly, and terminal execution.
+	OpenCode
+	evoterminal / evocode
+	Horus (Mobile) + Desktop
+	MIT-licensed Go/Bubble Tea TUI coding agent supporting 75+ providers, Language Server Protocol (LSP) diagnostics, Plan/Build modes, and MCP hands.
+	Kimi (Kimi K2 & Kimi-Dev)
+	evollm / evorouting
+	Cloud API (Moonshot / OpenRouter)
+	Kimi K2 (1T-parameter MoE, 32B active parameters) acts as a high-speed agentic router, while Kimi-Dev supplies SWE-Bench trajectory mid-training for repository debugging.
+	ChatGPT / OpenAI Codex
+	evollm / evocoding
+	Web / API / Horus
+	High-capacity reasoning and multi-turn autonomous code refactoring endpoints paired with your Gemini Pro subscription.
+	OpenClaw + ClawHub Skills
+	evoopenclaw / evoskills
+	Desktop / VPS (20/mo)
+	Local-first, messaging-native gateway bridging 20+ channels (Telegram, WhatsApp, Discord) with SOUL.md identity, MEMORY.md, HEARTBEAT.md cron turns, and >49,000 modular SKILL.md workflows on ClawHub.
+	OpenLobster
+	evoagents / evogateway
+	Desktop / VPS / Linux Sandbox
+	Hardened Go fork of OpenClaw featuring 200ms startup, a 30 MB RAM footprint (90% RAM reduction vs. Python), real scheduler, Neo4j memory, GraphQL API, and MCP + OAuth.
+	GhostWork
+	evoidentity / evoghost
+	Desktop Host
+	Ambient intelligence layer (#1 ranked 9.7) capturing Working (10s OCR), Episodic (2m ingest), Semantic (nightly rules), and Procedural memory to compile SKILL.md files and inject behaviour.md into SOUL.md.
+	OpenShell
+	evosandbox / evosecurity
+	Docker / Host Runtime
+	NVIDIA security runtime enforcing YAML policies, sandboxed skill execution, and structured audit logs.
+	OpenHands
+	evodev / evodebug
+	Cloud / Docker Sandbox
+	Autonomous software engineering agent resolving up to 87% of repository bug tickets same-day inside isolated containers.
+	2. Local & Cloud Model Hubs, Visual Diffusion & Bio-Multimodal OS
+Component
+	EVO Lane
+	Deployment Target
+	Operational Role & Hardware Fit
+	Ollama
+	evoinference / evolocal
+	Desktop / VPS Docker
+	Zero-cost local LLM inference server providing offline privacy and automatic fallback during network outages.
+	LM Studio
+	evohardware / evoml
+	Desktop Workstation
+	Loads, benchmarks, and quantizes GGUF weights so compact 1.5B–3B models fit cleanly inside your phone's 6 GB physical RAM.
+	OpenWebUI (evo-openwebui)
+	evo-openwebui / evorouting
+	Self-Hosted Docker
+	Unified multi-model command cockpit supporting @ model invocations, response merging, and bridging cloud APIs (Gemini, Claude, Kimi) with Ollama/LM Studio.
+	Hugging Face (Hub + Spaces)
+	evomodels / evodemos
+	Cloud + Mobile Browser
+	Primary registry for open weights (Gemma 3, Qwen3-Coder, Qwen2.5-VL, Evo-1), datasets, and ZeroGPU Spaces.
+	Gradio
+	evoui / evogradio
+	Hugging Face Spaces / Colab
+	Wraps Python pipelines, vision models, and biometric calculators into interactive web UIs in under 15 minutes.
+	Stable Diffusion / FLUX / Diffusers
+	evodiffusion / evoimages
+	Colab / RunPod (Triggered via SDAI APK)
+	Executes Latent Diffusion (SDXL), Rectified Flow (FLUX.1), DiffusionGemma, and ComfyUI + ControlNet workflows on cloud GPUs while your phone's SDAI client previews outputs.
+	BioMultimodul Binder OS
+	evobinder / evodocx
+	Cloud + Mobile Sync
+	Bridges Feishu-docx / Drive documents with proactive digital twin agents via PARA + Zettelkasten Markdown graphs, eliminating context loss across sessions.
+	3. Evo Bio, Chem, Math, Digital Twin & E-Bike Fleet Engines
+Your domain modules integrate scientific foundation models with physical field operations under standardized SKUs (EVO-[PROJECT]-[LANE]-[TYPE]-[DATE]-[REV]):
+* Evo Bio & Genomics (evobio, evodna, evogenomics, evobiocommons):
+   * Runs Evo 1 (evo-1-131k-base), Evo 1.5, and Evo 2 (StripedHyena architecture trained on OpenGenome) via Hugging Face, Together API, or NVIDIA BioNeMo NIM microservices for single-nucleotide sequence modeling, zero-shot variant impact analysis, and synthetic genomics.
+   * Evo Bio Atlas treats your uploaded sleep, stress, heart-rate zone (e.g., OrangeTheory wattage/splat points), and lifestyle logs as a living consciousness simulation that modulates agent task recommendations.
+* Evo Chem & Materials (evobiochem, evocheminformatics, evomaterials):
+   * Combines molecular foundation models, BioBERT / UMLS ontology-grounded GraphRAG (DiRAG), and generative structural pipelines (honeycomb/TPMS gyroid metamaterials and Helmholtz acoustic resonators).
+* Evo Math & Symbolic Verification (evomath, evowolfram, evocomputation):
+   * BioWolfram pairs Wolfram Alpha API and Python SymPy to run unit-aware biomath derivations, kinetic models, sensitivity analyses, and underwriting equations—rejecting any step that fails dimensional analysis.
+* World-Building & Cyber-Physical Digital Twin (evodigitaltwin, evoworldbuilding, evogeo):
+   * Digital Twin Builder (Nemotron-Orchestrator-8B orchestrator) converts specifications into relational telemetry schemas, simulation modules, IP camera/sensor streams (RTSP, ONVIF, GigE Vision), and Online RL anomaly detectors.
+   * SpatialAvatar-0 generates 4D head avatars and Gaussian splatting meshes for virtual property walkthroughs, while LLC #1 AssetCo (\text{DSCR} \ge 3.50\times real estate underwriting) and LLC #2 OpCo (media/tech monetization) govern entity boundaries.
+* E-Bike & Micro-Mobility Field Ops (LLC #3 Fleet, Whizz Storm 1):
+   * Built around the Whizz Storm 1 e-bike equipped with Tannus Armour flat-proofing foam inserts, Anker 737 / 140W USB-C PD power arrays, and offline whisper.cpp voice macros (;now, ;log, ;eod) feeding ShiftLog.csv and FieldLog.csv.
+   * Basecamp hardware expansion path adds an EcoFlow UPS, a Raspberry Pi 5 NFC/RFID sensor webhook gateway, and XREAL Air 2 Ultra + Beam Pro for 6DoF AR 3-Card HUD overlays (NOW / WHY / PROOF).
+4. Governance Core: SKU Atlas, OpenPlanter & Godmode Stacks
+1. SKU Atlas (evoregistry / evosku): Enforces deterministic provenance tagging (EVO-GODMODE-[LANE]-[TYPE]-[NAME]-YYYYMMDD-R[REV]) across every prompt, BOM (evobom), SOW (evosow), SOP (evosop), and dataset.
+2. OpenPlanter Orchestration (evoopenplanter): Recursive investigation and OSINT engine performing multi-hop Entity Resolution across structured and unstructured files. Governed by four non-negotiable rules: (1) Every output has a SKU, (2) Every claim has a citation, (3) Every action has a rollback plan, and (4) Every week produces a proof artifact.
+3. Godmode Stacks (evogodmode / evostacks): High-density intelligence filter that eliminates cross-notebook silos and compiles raw intent into time-boxed action blueprints scored weekly via ArenaScore: \text{ArenaScore} = 0.30(\text{ROI}) + 0.25(\text{Stability}) + 0.15(\text{Safety}) + 0.15(\text{Proof}) + 0.15(\text{Shipping})
+5. "Whatever Else You Recommend": Top 6 High-Leverage Additions
+Based on your system benchmarks and constraints, add these six force multipliers to close verification, research, and optimization gaps:
+1. Harbor Framework (#1 Ranked — ArenaScore 9.8): Containerized verifier engine using Docker test.sh harnesses to automatically validate agent-generated code and skills before merging.
+2. PocketFlow Engine (ArenaScore 8.9): Ultra-minimalist 100-line LLM orchestration framework that converts complex GitHub repositories into structured tutorials and visual knowledge artifacts without framework bloat.
+3. Zenodo + Open Science Framework (OSF) + MyBinder: Assigns permanent, citable DOIs to your Evo Bio/Chem/Math datasets, research logs, and executable Jupyter environments (evobinders).
+4. DSPy + GEPA + MetaSkill-Evolve: Replaces manual prompt tweaking with programmatic prompt compilation (DSPy), genetic-Pareto prompt evolution (GEPA), and automated skill refinement.
+5. Arize Phoenix + Langfuse (via OpenTelemetry & OpenInference): Captures standardized AGENT, LLM, RETRIEVER, and TOOL spans across your FastAPI/DSPy/LiteLLM routers while enforcing your $10.00/mo hard API spend cap.
+6. RunPod Network Volumes (/runpod-volume/huggingface-cache/): When bursting heavy Evo 2, FLUX.1, or Qwen3-Coder-30B jobs to cloud GPUs, cache weights on persistent RunPod Network Volumes ($0 egress) to eliminate cold-start download delays.
+6. Execution Guardrail: Prevent "Tool Museum" Syndrome
+Follow your playbook's core execution discipline so your stack ships weekly revenue and proof rather than stalling in setup:
+* Keep only 3 active initiatives at once: (1) One infrastructure project (e.g., wiring OpenClaw/OpenCode + OTel/OpenInference), (2) One product/monetization project (e.g., SKU-tagged property/faceless/SaaS workflow), and (3) One learning/experimentation project (e.g., Evo Bio/Chem/Math + Diffusers pipeline).
+* Next 30-Minute Quick-Start:
+   1. Minute 1–5: Open Horus on your TCL 50 XL and launch OpenCode connected to your Gemini/OpenRouter keys.
+   2. Minute 5–15: Create your master NotebookLM vault under your $20/mo Google AI Pro plan and upload your core SPEC.md and SKU templates.
+   3. Minute 15–30: Launch a free Google Colab notebook mounted to your 2 TB Google Drive (/EVO_ATLAS_VFS/) to run your first Hugging Face Diffusers or BioWolfram pipeline without touching phone RAM.

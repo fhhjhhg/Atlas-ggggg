@@ -1,0 +1,41 @@
+﻿Here's how to scale your infrastructure to support 100TB of hybrid online and offline storage. It splits your data between a local basecamp hardware array and cloud object storage so you'll get high-speed local capacity and secure remote redundancy.
+Phase-1: Offline Basecamp Mass Array (Local NAS / DAS)
+To achieve ~100TB of physical offline capacity without buying expensive flash drives, you'll use enterprise-grade mechanical hard drives configured in a redundant RAID or ZFS pool.
+Hardware Component
+	Technical Spec & Utility
+	Est. Capital Outlay
+	5x 22TB Enterprise HDDs
+	Seagate Exos X22 or WD Ultrastar SATA drives running at 7.2K RPM.
+	$3,450 – $3,750
+	Multi-Bay Enclosure / DAS
+	Orico or TerraMaster 5-bay USB 3.2 / Type-C enclosure with cooling fans.
+	$160 – $220
+	LSI HBA Controller Card
+	Pre-flashed to IT Mode for direct-attached ZFS pass-through control.
+	$50 – $100
+	* Raw Capacity: 110TB total raw storage pool.
+* Usable Capacity: ~88TB with single-drive parity protection (RAID 5 / ZFS RAIDZ1).
+Phase-2: Online Cloud Object Storage (S3-Compatible Tier)
+To cross the 100TB threshold with remote off-site backups, you'll pair your local array with an S3-compatible cloud object storage provider.
+Cloud Provider
+	Storage Tier Rate
+	100TB Monthly Cost
+	Key Operational Feature
+	Backblaze B2
+	~$0.006 per GB / mo
+	~$600 / mo
+	Industry-standard S3 compatibility with predictable pricing.
+	Wasabi Hot Storage
+	~$0.0059 per GB / mo
+	~$590 / mo
+	High-performance hot storage with zero egress fees.
+	Cloudflare R2
+	~$0.015 per GB / mo
+	~$1,500 / mo
+	Zero egress fees and fast global edge distribution.
+	Synchronization & Data Flow Protocol
+You'll run an automated synchronization loop using rclone to manage data placement across your hybrid storage tier:
+* Hot Local Tier: Fast NVMe storage on your edge nodes handles active vector databases and container caches.
+* Warm Local Tier: The 5-bay 100TB USB/SATA enclosure holds raw 4K video feeds, telemetry logs, and historical archives.
+* Cold Cloud Tier: Nightly automated scripts push encrypted differential backups from your local array to your cloud bucket.
+Want me to write the exact rclone config script to mirror your local media directories to your S3 cloud bucket?

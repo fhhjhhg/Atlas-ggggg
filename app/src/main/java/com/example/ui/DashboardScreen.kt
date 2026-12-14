@@ -1,5 +1,11 @@
 package com.example.ui
 
+import android.Manifest
+import android.os.Build
+import android.view.WindowManager
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,6 +59,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Context
 import android.hardware.SensorManager
@@ -125,8 +134,11 @@ import androidx.credentials.CredentialManager
 import java.text.NumberFormat
 import java.util.Locale
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.ui.focus.FocusRequester
@@ -152,6 +164,23 @@ import com.example.ui.components.VoiceCommandRecorderDialog
 import com.example.ui.components.WidgetFocusOverlay
 import com.example.ui.components.WidgetStoreDialog
 import com.example.ui.widgets.ForecastingWidget
+import androidx.fragment.app.FragmentActivity
+import com.example.ui.components.BiometricSecurityGateway
+import com.example.ui.components.BiometricSettingsDialog
+import com.example.util.BiometricAuthHelper
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import com.example.ui.components.CoachMarkTourOverlay
+import com.example.ui.components.CreateFolderDialog
+import com.example.ui.components.FolderManagementBar
+import com.example.ui.widgets.AddKpiCardDialog
+import com.example.ui.widgets.GodmodeSynergyWidget
+import com.example.ui.widgets.KpiGridDashboardWidget
 
 @Composable
 fun DashboardScreen(
@@ -164,6 +193,24 @@ fun DashboardScreen(
     val credentialManager = remember { CredentialManager.create(context) }
     val focusRequester = remember { FocusRequester() }
     val haptic = LocalHapticFeedback.current
+    var widgetDragBounds by remember { mutableStateOf<Rect?>(null) }
+    var folderButtonBounds by remember { mutableStateOf<Rect?>(null) }
+    var voiceButtonBounds by remember { mutableStateOf<Rect?>(null) }
+    var hasCheckedOnboarding by remember { mutableStateOf(false) }
+    var hasCheckedBiometricsOnLaunch by remember { mutableStateOf(false) }
+    var hasAutoPromptedOnLaunch by remember { mutableStateOf(false) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        viewModel.onNotificationPermissionResult(granted)
+        viewModel.refreshNotificationPermissionStatus(context)
+    }
+
+    LaunchedEffect(context) {
+        viewModel.refreshNotificationPermissionStatus(context)
+    }
 
     // Register hardware accelerometer shake detector with lifecycle cleanup
     DisposableEffect(context) {
@@ -183,8 +230,78 @@ fun DashboardScreen(
         }
     }
 
+    val fragmentActivity = context as? FragmentActivity
+    val isDeviceCredentialAvailable = remember(context) {
+        BiometricAuthHelper.isDeviceCredentialAvailable(context)
+    }
+
+    val launchBiometricPrompt: (Boolean) -> Unit = { allowDeviceCredential ->
+        if (fragmentActivity != null) {
+            BiometricAuthHelper.promptBiometrics(
+                activity = fragmentActivity,
+                title = "NexusForce Security Gateway",
+                subtitle = "Biometric Verification Required",
+                description = "Scan fingerprint or verify facial recognition to access confidential dashboard financials and telemetry.",
+                negativeButtonText = "Use Workstation PIN",
+                allowDeviceCredentialFallback = allowDeviceCredential,
+                onPromptStarted = {
+                    viewModel.onBiometricPromptOpened()
+                },
+                onSuccess = { result ->
+                    val method = if (result.cryptoObject != null) {
+                        "Class 3 Strong Keystore CryptoObject Verified"
+                    } else {
+                        "AndroidX BiometricPrompt Verified"
+                    }
+                    viewModel.onBiometricAuthSuccess(method)
+                },
+                onError = { errorCode, errString ->
+                    viewModel.onBiometricAuthError(errorCode, errString.toString())
+                },
+                onFailed = {
+                    viewModel.onBiometricAuthFailed()
+                }
+            )
+        } else {
+            viewModel.onBiometricAuthSuccess("Biometrics Verified (Dev Environment)")
+        }
+    }
+
+    val triggerBiometricPrompt: () -> Unit = { launchBiometricPrompt(false) }
+    val triggerDeviceCredentialPrompt: () -> Unit = { launchBiometricPrompt(true) }
+
+    // Keep window visible on Streaming Emulator / virtual displays while BiometricSecurityGateway masks vaulted financials
+    DisposableEffect(fragmentActivity) {
+        val window = fragmentActivity?.window
+        window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        onDispose { }
+    }
+
+    // Auto re-lock dashboard when app transitions to background (ON_STOP)
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                val isPrompting = viewModel.uiState.value.biometricSecurity.authState ==
+                    com.example.data.BiometricAuthState.PROMPTING
+                viewModel.onAppBackgrounded()
+                if (!isPrompting) {
+                    hasAutoPromptedOnLaunch = false
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
     LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
+        runCatching { focusRequester.requestFocus() }
+        viewModel.loadBiometricPreferences(context)
+        val hardwareStatus = BiometricAuthHelper.checkHardwareStatus(context)
+        viewModel.updateBiometricHardwareStatus(hardwareStatus)
+        hasCheckedBiometricsOnLaunch = true
+
         viewModel.initLocalMetrics(context)
         GoogleAuthManager.attemptAutoSignIn(
             context = context,
@@ -199,8 +316,38 @@ fun DashboardScreen(
         )
     }
 
+    // Automatically launch AndroidX BiometricPrompt upon app launch when locked & hardware/credential ready
+    LaunchedEffect(
+        hasCheckedBiometricsOnLaunch,
+        state.isLockedByBiometrics,
+        state.biometricSecurity.hardwareStatus
+    ) {
+        if (hasCheckedBiometricsOnLaunch &&
+            state.isLockedByBiometrics &&
+            !hasAutoPromptedOnLaunch &&
+            fragmentActivity != null
+        ) {
+            val hwReady = state.biometricSecurity.hardwareStatus.isAvailable
+            if (hwReady) {
+                hasAutoPromptedOnLaunch = true
+                launchBiometricPrompt(false)
+            } else if (isDeviceCredentialAvailable) {
+                hasAutoPromptedOnLaunch = true
+                launchBiometricPrompt(true)
+            }
+        }
+    }
+
+    LaunchedEffect(state.isLockedByBiometrics) {
+        if (!state.isLockedByBiometrics && !hasCheckedOnboarding) {
+            hasCheckedOnboarding = true
+            viewModel.checkFirstLaunchOnboarding(context)
+        }
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
     Scaffold(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .focusRequester(focusRequester)
@@ -211,7 +358,7 @@ fun DashboardScreen(
                     when {
                         isCtrl && event.key == Key.S -> {
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            viewModel.saveLayoutShortcut(context)
+                            viewModel.saveLayoutShortcut()
                             true
                         }
                         isCtrl && event.key == Key.F -> {
@@ -231,12 +378,17 @@ fun DashboardScreen(
                         }
                         isCtrl && event.key == Key.T -> {
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            viewModel.startFeatureTour()
+                            viewModel.startCoachMarkTour()
                             true
                         }
                         isCtrl && event.key == Key.D -> {
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             viewModel.toggleDemoMode()
+                            true
+                        }
+                        isCtrl && event.key == Key.L -> {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.lockDashboardNow()
                             true
                         }
                         isCtrl && event.key == Key.Spacebar -> {
@@ -301,7 +453,12 @@ fun DashboardScreen(
                 onOpenAiAssistant = { viewModel.openAiAssistant() },
                 onOpenShortcutsCheatSheet = { viewModel.openKeyboardShortcutsCheatSheet() },
                 isDemoModeActive = state.isDemoModeActive,
-                onToggleDemoMode = { viewModel.toggleDemoMode() }
+                onToggleDemoMode = { viewModel.toggleDemoMode() },
+                isBiometricLocked = state.isLockedByBiometrics,
+                onOpenBiometricSettings = { viewModel.openBiometricSettingsDialog() },
+                onTriggerBiometricUnlock = triggerBiometricPrompt,
+                onStartCoachTour = { viewModel.startCoachMarkTour() },
+                onVoiceButtonBoundsChanged = { voiceButtonBounds = it }
             )
         },
         bottomBar = {
@@ -360,7 +517,9 @@ fun DashboardScreen(
             when (state.activeTab) {
                 0 -> CustomizableWidgetsView(
                     state = state,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    onFirstWidgetBoundsChanged = { widgetDragBounds = it },
+                    onCreateFolderBoundsChanged = { folderButtonBounds = it }
                 )
                 1 -> BioscienceHubScreen()
                 2 -> FullAssetRegistryView(
@@ -597,9 +756,8 @@ fun DashboardScreen(
             // PDF Report Export Dialog
             if (state.isPdfExportDialogOpen) {
                 PdfReportExportDialog(
-                    isGenerating = state.isGeneratingPdf,
-                    report = state.lastGeneratedPdf,
-                    onGenerateReport = { viewModel.generatePdfReport(context) },
+                    state = state,
+                    onGenerate = { viewModel.generatePdfReport(context) },
                     onDismiss = { viewModel.dismissPdfExportDialog() }
                 )
             }
@@ -607,9 +765,9 @@ fun DashboardScreen(
             // Multi-Step Onboarding Feature Tour
             if (state.isFeatureTourActive) {
                 DashboardFeatureTour(
-                    currentStepIndex = state.featureTourStepIndex,
-                    onNextStep = { viewModel.nextTourStep() },
-                    onPreviousStep = { viewModel.previousTourStep() },
+                    currentStep = state.featureTourStepIndex,
+                    onNext = { viewModel.nextTourStep() },
+                    onPrevious = { viewModel.previousTourStep() },
                     onDismiss = { viewModel.dismissFeatureTour() }
                 )
             }
@@ -617,18 +775,8 @@ fun DashboardScreen(
             // Custom Gemini System Prompt & Testing Sandbox Dialog
             if (state.isGeminiPromptSettingsOpen) {
                 GeminiPromptSettingsDialog(
-                    currentPrompt = state.customGeminiSystemPrompt,
-                    selectedCategory = state.recommendationFilter,
-                    testScenarios = state.testScenarios,
-                    selectedScenario = state.selectedTestScenario,
-                    evaluation = state.lastPromptEvaluation,
-                    isTesting = state.isTestingPrompt,
-                    onUpdatePrompt = { viewModel.updateCustomGeminiSystemPrompt(it) },
-                    onResetPrompt = { viewModel.resetGeminiSystemPromptToDefault() },
-                    onSelectCategory = { viewModel.setRecommendationFilter(it) },
-                    onSelectScenario = { viewModel.selectTestScenario(it) },
-                    onRunSimulation = { viewModel.runPromptTestSimulation() },
-                    onApplyToProduction = { viewModel.applyPromptToProduction() },
+                    state = state,
+                    viewModel = viewModel,
                     onDismiss = { viewModel.dismissGeminiPromptSettings() }
                 )
             }
@@ -636,11 +784,8 @@ fun DashboardScreen(
             // Voice Command Recorder & Audio Trigger Dialog
             if (state.isVoiceRecordingDialogOpen) {
                 VoiceCommandRecorderDialog(
-                    commands = state.voiceCommands,
-                    isListening = state.isListeningToVoice,
-                    recordedPhrase = state.lastRecordedVoicePhrase,
-                    onExecuteCommand = { viewModel.executeVoiceCommand(it, context) },
-                    onSaveCustomCommand = { phrase, action -> viewModel.addCustomVoiceCommand(phrase, action) },
+                    state = state,
+                    viewModel = viewModel,
                     onDismiss = { viewModel.dismissVoiceRecordingDialog() }
                 )
             }
@@ -648,10 +793,8 @@ fun DashboardScreen(
             // Persistent AI Assistant Natural Language Chat Sheet
             if (state.isAiAssistantOpen) {
                 AiAssistantChatSheet(
-                    messages = state.assistantChatMessages,
-                    isThinking = state.isAssistantThinking,
-                    onSendMessage = { viewModel.sendChatMessage(it) },
-                    onExecuteSmartAction = { viewModel.executeSmartAction(it, context) },
+                    state = state,
+                    viewModel = viewModel,
                     onDismiss = { viewModel.dismissAiAssistant() }
                 )
             }
@@ -663,14 +806,25 @@ fun DashboardScreen(
                 )
             }
 
-            // Threshold Alerts & Firebase Cloud Messaging Dialog
+            // Threshold Alerts & Local NotificationManagerCompat Dialog
             if (state.isAlertThresholdsDialogOpen) {
                 ThresholdAlertsDialog(
                     rules = state.thresholdRules,
                     alerts = state.triggeredAlerts,
                     onToggleRule = { viewModel.toggleThresholdRule(it) },
-                    onTriggerTestFcm = { viewModel.triggerSimulatedFcmAlert(it) },
-                    onDismiss = { viewModel.dismissAlertThresholdsDialog() }
+                    onTriggerTestFcm = { viewModel.triggerSimulatedFcmAlert(it, context) },
+                    onDismiss = { viewModel.dismissAlertThresholdsDialog() },
+                    localNotificationsEnabled = state.localNotificationsEnabled,
+                    hasNotificationPermission = state.notificationPermissionGranted,
+                    onRequestNotificationPermission = {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            viewModel.refreshNotificationPermissionStatus(context)
+                        }
+                    },
+                    onToggleLocalNotifications = { viewModel.toggleLocalNotifications(it) },
+                    onScanAllKpisNow = { viewModel.evaluateKpiThresholdsAndNotify(context) }
                 )
             }
 
@@ -694,8 +848,25 @@ fun DashboardScreen(
                     lastSyncTimestamp = state.lastSyncTimestamp,
                     roomRecordsCount = state.roomRecordsCount,
                     currentUserEmail = state.currentUserEmail,
+                    localSessionId = state.localSessionId,
+                    syncedDeviceSessions = state.syncedDeviceSessions,
+                    syncedTelemetryEventsCount = state.syncedTelemetryEventsCount,
+                    lastTelemetryPushSource = state.lastTelemetryPushSource,
                     onForceSync = { viewModel.forceCloudSync() },
                     onDismiss = { viewModel.dismissSyncDetailsDialog() }
+                )
+            }
+
+            // Biometric Security & Hardware Telemetry Hub Dialog
+            if (state.isBiometricSettingsDialogOpen) {
+                BiometricSettingsDialog(
+                    config = state.biometricSecurity,
+                    onDismiss = { viewModel.dismissBiometricSettingsDialog() },
+                    onToggleBiometricSecurity = { viewModel.toggleBiometricSecurityEnabled(it, context) },
+                    onToggleMaskFinancials = { viewModel.toggleMaskFinancialsWhenLocked(it, context) },
+                    onToggleReLockOnBackground = { viewModel.toggleReLockOnBackground(it, context) },
+                    onLockNow = { viewModel.lockDashboardNow() },
+                    onTriggerVerifyPrompt = triggerBiometricPrompt
                 )
             }
 
@@ -703,24 +874,153 @@ fun DashboardScreen(
             state.focusedWidget?.let { focusedWidget ->
                 WidgetFocusOverlay(
                     widget = focusedWidget,
-                    state = state,
-                    existingNote = state.widgetNotes[focusedWidget.id] ?: "",
+                    savedNote = state.widgetNotes[focusedWidget.id],
                     onSaveNote = { note -> viewModel.updateWidgetNote(focusedWidget.id, note) },
                     onDismiss = { viewModel.dismissWidgetFocus() }
+                ) {
+                    when (focusedWidget.widgetType) {
+                        WidgetType.KPI_GRID_DASHBOARD -> KpiGridDashboardWidget(
+                            state = state,
+                            onSelectCategory = { viewModel.selectKpiCategory(it) },
+                            onMoveKpi = { id, delta -> viewModel.moveKpiCard(id, delta) },
+                            onSwapKpis = { src, tgt -> viewModel.swapKpiCards(src, tgt) },
+                            onOpenAddKpi = { viewModel.openAddKpiDialog() },
+                            isFullScreen = true
+                        )
+                        WidgetType.GODMODE_SYNERGY_ATLAS -> GodmodeSynergyWidget(
+                            state = state,
+                            onEmitSpan = { kind, svc, model, cost -> viewModel.emitOpenInferenceSpan(kind, svc, model, cost) },
+                            onToggleKillSwitch = { viewModel.toggleKillSwitch(it) },
+                            onToggleTask = { viewModel.toggleSynergyTask(it) },
+                            onAddTask = { title, desc, cadence, stage, cat, tags, color, cost, roi, url ->
+                                viewModel.addSynergyTask(title, desc, cadence, stage, cat, tags, color, cost, roi, url)
+                            },
+                            onSelectSynergyCategory = { viewModel.selectSynergyCategory(it) },
+                            onSelectSynergySortMode = { viewModel.selectSynergySortMode(it) },
+                            onToggleSuperPrompterItem = { viewModel.toggleSuperPrompterItem(it) },
+                            onSuperPrompterRoleChanged = { viewModel.updateSuperPrompterRole(it) },
+                            onSuperPrompterGoalChanged = { viewModel.updateSuperPrompterGoal(it) },
+                            onBuildSuperPrompt = { viewModel.buildSuperPrompterBlueprint() },
+                            onEnhanceSuperPromptWithGemini = { viewModel.enhanceSuperPromptWithGemini() },
+                            onApplySuperPromptSystem = { viewModel.applySuperPromptAsSystemPrompt(it) },
+                            onSelectOperationalProfileCategory = { viewModel.selectOperationalProfileCategory(it) },
+                            onActivateOperationalProfile = { viewModel.activateOperationalProfile(it) },
+                            onPluginQueryChanged = { viewModel.filterOperationalPlugins(it) },
+                            onToggleOperationalWorkflow = { viewModel.toggleOperationalWorkflow(it) },
+                            onAddOperationalProfile = { name, summary, cat, algo, roi, url ->
+                                viewModel.addOperationalProfile(name, summary, cat, algo, roi, url)
+                            },
+                            onToggleOasfSkillCategory = { viewModel.toggleOasfSkillCategory(it) }
+                        )
+                        WidgetType.METRIC_FORECASTING -> ForecastingWidget(state = state)
+                        WidgetType.LIVE_TELEMETRY -> LiveTelemetryWidget(state = state)
+                        WidgetType.HISTORICAL_TREND_CHART -> HistoricalTrendChartWidget(
+                            state = state,
+                            onSelectMetric = { viewModel.setSelectedHistoricalMetric(it) },
+                            onSelectRange = { viewModel.setSelectedHistoricalRange(it) },
+                            onToggleLive = { viewModel.toggleHistoricalTrendLive() },
+                            onSimulateTick = { viewModel.simulateHistoricalTrendTick() }
+                        )
+                        WidgetType.COMPOUNDING_CHART -> CompoundingChartWidget(
+                            state = state,
+                            onUpdateInputs = { beds, rent, cagr, market ->
+                                viewModel.updateCompoundingInputs(beds, rent, cagr, market)
+                            }
+                        )
+                        WidgetType.EXECUTIVE_METRICS -> ExecutiveMetricsWidget(
+                            state = state,
+                            onOpenMetricEditor = { viewModel.openMetricEditor() }
+                        )
+                        else -> LiveTelemetryWidget(state = state)
+                    }
+                }
+            }
+
+            // Create Folder Dialog
+            if (state.isCreateFolderDialogOpen) {
+                CreateFolderDialog(
+                    widgets = state.widgets,
+                    onCreateFolder = { name, colorHex, widgetIds, category, tags, budget, url ->
+                        viewModel.createFolder(name, colorHex, widgetIds, category, tags, budget, url)
+                    },
+                    onDismiss = { viewModel.dismissCreateFolderDialog() }
                 )
             }
+
+            // Add KPI Card Dialog
+            if (state.isAddKpiDialogOpen) {
+                AddKpiCardDialog(
+                    onAddKpi = { title, value, unit, trend, cat, tags, colorHex, cost, roi, url ->
+                        viewModel.addKpiCard(title, value, unit, trend, cat, tags, colorHex, cost, roi, url)
+                    },
+                    onDismiss = { viewModel.dismissAddKpiDialog() }
+                )
+            }
+
+            // First-Launch & On-Demand Interactive Spotlight Coach-Mark Overlay
+            CoachMarkTourOverlay(
+                isVisible = state.isCoachMarkTourActive && !state.isLockedByBiometrics,
+                currentStep = state.coachTourStep,
+                widgetDragBounds = widgetDragBounds,
+                folderButtonBounds = folderButtonBounds,
+                voiceButtonBounds = voiceButtonBounds,
+                simulationMessage = state.coachMarkSimulationMessage,
+                onNext = { viewModel.nextCoachTourStep() },
+                onPrevious = { viewModel.previousCoachTourStep() },
+                onSkip = { viewModel.dismissCoachMarkTour(context, markCompleted = true) },
+                onFinish = { viewModel.dismissCoachMarkTour(context, markCompleted = true) },
+                onTryWidgetSwap = {
+                    val active = state.widgets.filter { it.isEnabled }.sortedBy { it.order }
+                    if (active.size >= 2) {
+                        viewModel.moveWidgetDown(active.first().id)
+                    }
+                },
+                onTryOpenCreateFolder = {
+                    viewModel.dismissCoachMarkTour(context, markCompleted = true)
+                    viewModel.openCreateFolderDialog()
+                },
+                onExecuteVoiceCommand = { cmd ->
+                    viewModel.executeTourVoiceCommand(cmd, context)
+                }
+            )
         }
+    }
+
+    // Full-screen Biometric Security Gateway covering TopBar, NavigationBar, and all Dashboard tabs
+    if (state.isLockedByBiometrics) {
+        BackHandler(enabled = true) {
+            fragmentActivity?.moveTaskToBack(true)
+        }
+        BiometricSecurityGateway(
+            config = state.biometricSecurity,
+            onTriggerBiometricPrompt = triggerBiometricPrompt,
+            onTriggerDeviceCredentialPrompt = triggerDeviceCredentialPrompt,
+            isDeviceCredentialAvailable = isDeviceCredentialAvailable,
+            onUnlockWithPin = { pin -> viewModel.unlockWithFallbackPin(pin) },
+            onBypassForTesting = {
+                viewModel.onBiometricAuthSuccess("Bypassed via Debug Mode")
+            }
+        )
+    }
     }
 }
 
 @Composable
 private fun CustomizableWidgetsView(
     state: DashboardUiState,
-    viewModel: NexusDashboardViewModel
+    viewModel: NexusDashboardViewModel,
+    onFirstWidgetBoundsChanged: (Rect) -> Unit = {},
+    onCreateFolderBoundsChanged: (Rect) -> Unit = {}
 ) {
     val haptic = LocalHapticFeedback.current
-    val activeWidgets = state.widgets.filter {
-        it.isEnabled && (state.currentWorkspace == WorkspaceType.ALL || it.widgetType in state.currentWorkspace.includedWidgetTypes)
+    val selectedFolder = remember(state.folders, state.selectedFolderId) {
+        state.folders.find { it.id == state.selectedFolderId }
+    }
+    val activeWidgets = state.widgets.filter { widget ->
+        val matchesWorkspace = state.currentWorkspace == WorkspaceType.ALL ||
+            widget.widgetType in state.currentWorkspace.includedWidgetTypes
+        val matchesFolder = selectedFolder == null || widget.id in selectedFolder.widgetIds
+        widget.isEnabled && matchesWorkspace && matchesFolder
     }.sortedBy { it.order }
 
     LazyColumn(
@@ -772,6 +1072,18 @@ private fun CustomizableWidgetsView(
                     }
                 }
 
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Folder Management Strip
+                FolderManagementBar(
+                    folders = state.folders,
+                    selectedFolderId = state.selectedFolderId,
+                    onSelectFolder = { viewModel.selectFolder(it) },
+                    onOpenCreateFolder = { viewModel.openCreateFolderDialog() },
+                    onDeleteFolder = { viewModel.deleteFolder(it) },
+                    onCreateFolderBoundsChanged = onCreateFolderBoundsChanged
+                )
+
                 if (state.isDemoModeActive) {
                     Spacer(modifier = Modifier.height(10.dp))
                     Surface(
@@ -816,6 +1128,13 @@ private fun CustomizableWidgetsView(
         itemsIndexed(activeWidgets, key = { _, item -> item.id }) { index, widget ->
             val isFirst = index == 0
             val isLast = index == activeWidgets.size - 1
+            val itemBoundsModifier = if (isFirst) {
+                Modifier.onGloballyPositioned { coords ->
+                    onFirstWidgetBoundsChanged(coords.boundsInRoot())
+                }
+            } else {
+                Modifier
+            }
 
             when (widget.widgetType) {
                 WidgetType.EXECUTIVE_METRICS -> {
@@ -826,12 +1145,76 @@ private fun CustomizableWidgetsView(
                         onMoveUp = { viewModel.moveWidgetUp(widget.id) },
                         onMoveDown = { viewModel.moveWidgetDown(widget.id) },
                         onHide = { viewModel.toggleWidget(widget.id) },
+                        onFocus = { viewModel.openWidgetFocus(widget) },
                         isFirst = isFirst,
-                        isLast = isLast
+                        isLast = isLast,
+                        modifier = itemBoundsModifier
                     ) {
                         ExecutiveMetricsWidget(
                             state = state,
                             onOpenMetricEditor = { viewModel.openMetricEditor() }
+                        )
+                    }
+                }
+                WidgetType.KPI_GRID_DASHBOARD -> {
+                    WidgetContainer(
+                        widget = widget,
+                        icon = Icons.Default.GridView,
+                        accentColor = NeonEmerald,
+                        onMoveUp = { viewModel.moveWidgetUp(widget.id) },
+                        onMoveDown = { viewModel.moveWidgetDown(widget.id) },
+                        onHide = { viewModel.toggleWidget(widget.id) },
+                        onFocus = { viewModel.openWidgetFocus(widget) },
+                        isFirst = isFirst,
+                        isLast = isLast,
+                        modifier = itemBoundsModifier
+                    ) {
+                        KpiGridDashboardWidget(
+                            state = state,
+                            onSelectCategory = { viewModel.selectKpiCategory(it) },
+                            onMoveKpi = { id, delta -> viewModel.moveKpiCard(id, delta) },
+                            onSwapKpis = { src, tgt -> viewModel.swapKpiCards(src, tgt) },
+                            onOpenAddKpi = { viewModel.openAddKpiDialog() }
+                        )
+                    }
+                }
+                WidgetType.GODMODE_SYNERGY_ATLAS -> {
+                    WidgetContainer(
+                        widget = widget,
+                        icon = Icons.Default.Hub,
+                        accentColor = NeonViolet,
+                        onMoveUp = { viewModel.moveWidgetUp(widget.id) },
+                        onMoveDown = { viewModel.moveWidgetDown(widget.id) },
+                        onHide = { viewModel.toggleWidget(widget.id) },
+                        onFocus = { viewModel.openWidgetFocus(widget) },
+                        isFirst = isFirst,
+                        isLast = isLast,
+                        modifier = itemBoundsModifier
+                    ) {
+                        GodmodeSynergyWidget(
+                            state = state,
+                            onEmitSpan = { kind, svc, model, cost -> viewModel.emitOpenInferenceSpan(kind, svc, model, cost) },
+                            onToggleKillSwitch = { viewModel.toggleKillSwitch(it) },
+                            onToggleTask = { viewModel.toggleSynergyTask(it) },
+                            onAddTask = { title, desc, cadence, stage, cat, tags, color, cost, roi, url ->
+                                viewModel.addSynergyTask(title, desc, cadence, stage, cat, tags, color, cost, roi, url)
+                            },
+                            onSelectSynergyCategory = { viewModel.selectSynergyCategory(it) },
+                            onSelectSynergySortMode = { viewModel.selectSynergySortMode(it) },
+                            onToggleSuperPrompterItem = { viewModel.toggleSuperPrompterItem(it) },
+                            onSuperPrompterRoleChanged = { viewModel.updateSuperPrompterRole(it) },
+                            onSuperPrompterGoalChanged = { viewModel.updateSuperPrompterGoal(it) },
+                            onBuildSuperPrompt = { viewModel.buildSuperPrompterBlueprint() },
+                            onEnhanceSuperPromptWithGemini = { viewModel.enhanceSuperPromptWithGemini() },
+                            onApplySuperPromptSystem = { viewModel.applySuperPromptAsSystemPrompt(it) },
+                            onSelectOperationalProfileCategory = { viewModel.selectOperationalProfileCategory(it) },
+                            onActivateOperationalProfile = { viewModel.activateOperationalProfile(it) },
+                            onPluginQueryChanged = { viewModel.filterOperationalPlugins(it) },
+                            onToggleOperationalWorkflow = { viewModel.toggleOperationalWorkflow(it) },
+                            onAddOperationalProfile = { name, summary, cat, algo, roi, url ->
+                                viewModel.addOperationalProfile(name, summary, cat, algo, roi, url)
+                            },
+                            onToggleOasfSkillCategory = { viewModel.toggleOasfSkillCategory(it) }
                         )
                     }
                 }

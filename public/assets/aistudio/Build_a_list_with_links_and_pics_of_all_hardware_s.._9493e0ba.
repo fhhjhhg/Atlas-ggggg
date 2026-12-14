@@ -1,0 +1,47 @@
+﻿Here is the comprehensive inventory and architectural master index covering hardware, software, storage, services, compute, wearable AR/VR, edge sensor integration, automated logging, and the Presto/Sassie rapid mobile instashop execution layer.
+1. Hardware Infrastructure & Field Rig
+* Whizz Storm 1 E-Bike: Equipped with Tannus Armour flat-proofing foam inserts, cargo rack arrays, and ruggedized handlebar mounts.
+* Samsung Galaxy A15 5G / Boost Summit 5G / TCL 50 XL NXTPAPER 5G: Android 5G edge nodes serving as mobile execution sandboxes.
+* Raspberry Pi 5 (8GB RAM): Always-on edge gateway running Node-RED, Tailscale SSH, and local NFC/RFID gateways.
+* EcoFlow River 2 Pro Power Station (700W–1000W): Basecamp UPS-lite power station for field resilience.
+* Anker 737 Power Bank (140W PD, 24K): Mobile micro-resilience power array for field shifts.
+* Mac Mini M4 Pro (14-core CPU, 48GB Unified Memory): Sovereign local compute node for running MoE agent runtimes. Apple Mac Mini
+* NFC & RFID Components: Weatherproof NTAG215/216 NFC stickers and RC522 RFID door/gear tracking kits.
+* Mobile Audio Kit: JLab / Lavalier microphone for hands-free voice macros (;now, ;log, ;eod).
+2. Software, Runtimes & Orchestration
+* OpenClaw: Core agent execution backbone driven by SOUL.md (persona), AGENTS.md (rules), and Task Brain SQLite ledgers. OpenClaw GitHub
+* OpenShell: Hardened security runtime enforcing YAML policy execution and sandboxed tool calls.
+* OpenLobster & OpenCode: Hardened Go runtime and terminal-native development engine supporting Plan/Build modes.
+* Kai 9000 APK: Android application running an integrated ~3MB Alpine Linux minirootfs via proot.
+* Hermes Agent Fork: Mobile Android Python-agent runtime featuring native Model Context Protocol (MCP) support.
+* OpenWebUI: Self-hosted multi-model chat cockpit and pipeline interface. OpenWebUI Repository
+* Docker Engine & Compose: Containerization platform for microservices. Docker Engine
+* Tailscale Mesh VPN: Secure zero-config device interconnect across edge and cloud nodes. Tailscale
+3. Storage & Memory Layers
+* Feishu-docx / Zettelkasten BrainRepo (PARA): Markdown-friendly local knowledge graph structured by Projects, Areas, Resources, and Archives.
+* LightRAG & ChromaDB / pgvector: Hybrid vector retrieval and knowledge-graph memory engines.
+* Write-Ahead Logging (WAL) / VFS: Local persistent state tracking located at /data/atlas_vfs/.
+* Google Drive (5 TB via Google AI Pro): Cloud storage anchoring the primary /Proofstack/ archive and master ledgers.
+* DigitalOcean Spaces (S3): S3-compatible object storage for automated nightly backups. DigitalOcean Spaces
+4. Cloud Services & Compute Gateways
+* DigitalOcean Droplet / VPS: Always-on command center hosting containerized APIs and routers. DigitalOcean Pricing
+* Blink Claw: Fully managed cloud hosting for isolated OpenClaw instances. Blink Claw
+* OpenRouter / AIHubMix: Unified multi-model API aggregator for dynamic fallback routing. OpenRouter
+* AlgoVoi Crypto Payment Adapters: Compliance-aware payment adapters gating agent endpoints across 7 blockchain mainnets.
+5. Compute & Local Inference Engines
+* Local Edge Inference: llama.cpp for offline LLM reasoning and whisper.cpp for voice-to-text audio transcription inside Termux.
+* Cloud GPU Fabrics: RunPod H100/A100 elastic clusters and Google Vertex AI for heavy multimodal inference.
+* Model Context Protocol (MCP): JSON-RPC tool servers (fastmcp) exposing filesystem, SQLite, and device sensors with lazy schema discovery.
+6. Wearable AR/VR & Audio Cockpit
+* Meta Quest 3 / XREAL Smart Glasses: Spatial HUD interfaces rendering real-time 3-Card visual displays (NOW / WHY / PROOF).
+* Bose Bluetooth AI Earbuds: Wireless audio interface delivering concise (\le 12 second) voice whisper scripts in transit.
+7. Edge Sensor Integration & Automated Logging
+* Physical Hardware Triggers: NTAG215 NFC tags and RC522 RFID readers connected to Raspberry Pi 5 gateways and Node-RED webhooks.
+* POSIX Telemetry Harvester: Automated shell scripts capturing spatio-temporal coordinates, network latency, and corridor yield metrics directly into SQLite databases (/data/atlas_vfs/corridor_audit.sqlite).
+8. Filling the Interstitial Radius: Presto Map, SASSIE Schedulers & Rapid Mobile Instashops
+To optimize local field transit and bridge gig delivery gaps, the execution engine integrates Presto Map (PrestoShopper) and LiveShopper SASSIE platforms:
+* Presto Insta-Shops & PrestoMap.com: Allows instant self-assignment of retail audits, grocery checks, and promotional compliance tasks directly on mobile devices without waiting for scheduler approval. PrestoShopper App
+* SASSIE Integration: Accesses thousands of traditional and mobile mystery shopping opportunities from over 150 providers worldwide, displayed directly on the Presto Map. SASSIE Mobile Platform
+* Interstitial Radius Optimization: By layering rapid mobile audits (25 per store check) along e-bike delivery routes in high-density Chicago corridors (Fulton Market, Loop, Wicker Park/Bucktown), the system eliminates deadhead return miles and converts transit time into stacked revenue.
+Mystery Shop On-The-Go Guide
+This video provides a practical walkthrough of using the PrestoShopper app and mobile survey workflows for on-the-go field audits.

@@ -40,6 +40,9 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.ViewQuilt
@@ -59,8 +62,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
@@ -110,6 +116,11 @@ fun TopBarHeader(
     onOpenShortcutsCheatSheet: () -> Unit = {},
     isDemoModeActive: Boolean = false,
     onToggleDemoMode: () -> Unit = {},
+    isBiometricLocked: Boolean = false,
+    onOpenBiometricSettings: () -> Unit = {},
+    onTriggerBiometricUnlock: () -> Unit = {},
+    onStartCoachTour: () -> Unit = {},
+    onVoiceButtonBoundsChanged: (Rect) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var intervalMenuOpen by remember { mutableStateOf(false) }
@@ -363,6 +374,32 @@ fun TopBarHeader(
                             modifier = Modifier.size(17.dp)
                         )
                     }
+
+                    Spacer(modifier = Modifier.width(5.dp))
+
+                    // Biometric Security Gateway Button
+                    IconButton(
+                        onClick = onOpenBiometricSettings,
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(
+                                if (isBiometricLocked) NeonRose.copy(alpha = 0.2f) else NeonEmerald.copy(alpha = 0.15f)
+                            )
+                            .border(
+                                1.dp,
+                                if (isBiometricLocked) NeonRose.copy(alpha = 0.5f) else NeonEmerald.copy(alpha = 0.4f),
+                                RoundedCornerShape(8.dp)
+                            )
+                            .testTag("biometric_topbar_icon_button")
+                    ) {
+                        Icon(
+                            imageVector = if (isBiometricLocked) Icons.Default.Lock else Icons.Default.Fingerprint,
+                            contentDescription = "Biometric Security",
+                            tint = if (isBiometricLocked) NeonRose else NeonEmerald,
+                            modifier = Modifier.size(17.dp)
+                        )
+                    }
                 }
             }
 
@@ -476,6 +513,9 @@ fun TopBarHeader(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
+                        .onGloballyPositioned { coords ->
+                            onVoiceButtonBoundsChanged(coords.boundsInRoot())
+                        }
                         .clip(RoundedCornerShape(6.dp))
                         .background(CyberSurfaceVariant)
                         .border(1.dp, CyberSurfaceBorder, RoundedCornerShape(6.dp))
@@ -539,6 +579,45 @@ fun TopBarHeader(
                     )
                 }
 
+                // Biometric Security Hub Ribbon Button
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(
+                            if (isBiometricLocked) NeonRose.copy(alpha = 0.22f) else NeonEmerald.copy(alpha = 0.18f)
+                        )
+                        .border(
+                            1.dp,
+                            if (isBiometricLocked) NeonRose.copy(alpha = 0.5f) else NeonEmerald.copy(alpha = 0.45f),
+                            RoundedCornerShape(6.dp)
+                        )
+                        .clickable {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            if (isBiometricLocked) {
+                                onTriggerBiometricUnlock()
+                            } else {
+                                onOpenBiometricSettings()
+                            }
+                        }
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("biometric_ribbon_button")
+                ) {
+                    Icon(
+                        imageVector = if (isBiometricLocked) Icons.Default.Lock else Icons.Default.Fingerprint,
+                        contentDescription = "Biometrics",
+                        tint = if (isBiometricLocked) NeonRose else NeonEmerald,
+                        modifier = Modifier.size(13.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = if (isBiometricLocked) "LOCKED" else "Biometrics",
+                        color = if (isBiometricLocked) NeonRose else NeonEmerald,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
                 // Activity Log Troubleshooting
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -552,6 +631,25 @@ fun TopBarHeader(
                     Icon(Icons.Default.History, contentDescription = "Activity Log", tint = NeonCyan, modifier = Modifier.size(13.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text("Activity", color = TextSecondary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                }
+
+                // Interactive Coach-Mark Tour Button
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(NeonCyan.copy(alpha = 0.14f))
+                        .border(1.dp, NeonCyan.copy(alpha = 0.45f), RoundedCornerShape(6.dp))
+                        .clickable {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onStartCoachTour()
+                        }
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("start_coach_tour_button")
+                ) {
+                    Icon(Icons.Default.AutoAwesome, contentDescription = "Interactive Tour", tint = NeonCyan, modifier = Modifier.size(13.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Tour", color = NeonCyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
 
                 // Shortcuts Cheat Sheet Button (?)

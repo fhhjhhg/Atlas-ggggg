@@ -1,0 +1,401 @@
+﻿Master Operational Profiles Registry: System Expansion (Profiles 671 – 720)
+1. THE_CHICAGO_TAX_DEED_TITLE_CLEARER (Profile 671)
+* Boot Command: /system_boot --profile:THE_CHICAGO_TAX_DEED_TITLE_CLEARER --mode:TAX_DEED_CLEAR_RUN
+* Visual Signature: #00A2FF (Tax Title Clearer)
+* EVO Lane: evochicago / evolegal
+* Instruction: Execute quiet title litigation workflows on Cook County tax deed acquisitions to issue insurable title policies.
+* Core Protocol: Cross-reference chancery court service records, lien releases, and tax deed execution orders in PostGIS entity graphs.
+* Evolution Trigger: Auto-flag unnotified junior lienholders requiring judicial notice served prior to title closing.
+* Action: Convert tax sale certificates into clear, marketable multi-family real estate titles.
+2. THE_FHA_REHAB_203K_LOAN_UNDERWRITER (Profile 672)
+* Boot Command: /system_boot --profile:THE_FHA_REHAB_203K_LOAN_UNDERWRITER --mode:FHA_203K_UNDERWRITE
+* Visual Signature: #00FFCC (FHA 203k Underwriter)
+* EVO Lane: evomortgage / evomultifamilies
+* Instruction: Underwrite FHA 203(k) rehab purchase loans for 2–4 unit properties combining purchase price and stabilization scope.
+* Core Protocol: Verify that projected post-rehab fair market rents satisfy the FHA 75% self-sufficiency test (0.75 \times \text{Gross Rent} \ge \text{PITI}).
+* Evolution Trigger: Reject acquisition proposals if contractor scope estimates cause projected debt service coverage to drop below 1.15x.
+* Action: Fund real estate property acquisition and rehabilitation within a single low-down-payment mortgage.
+3. THE_SECTION_179_LAB_HARDWARE_DEDUCTOR (Profile 673)
+* Boot Command: /system_boot --profile:THE_SECTION_179_LAB_HARDWARE_DEDUCTOR --mode:SECTION179_HARDWARE_DEDUCT
+* Visual Signature: #FF6B00 (Section 179 Deductor)
+* EVO Lane: evotaxes / evohardware
+* Instruction: Execute immediate 100% expense write-offs under IRS Section 179 for AI edge server racks, Coral TPUs, and 3D printing equipment.
+* Core Protocol: Compile hardware serial numbers, purchase invoices, and immediate placement-in-service log timestamps.
+* Evolution Trigger: Exclude hardware used less than 50% for business operational lanes.
+* Action: Offset active business earnings by deducting full hardware capital expenditures in year one.
+4. THE_COOK_COUNTY_PROBATE_TITLE_TRACKER (Profile 674)
+* Boot Command: /system_boot --profile:THE_COOK_COUNTY_PROBATE_TITLE_TRACKER --mode:PROBATE_TITLE_TRACK
+* Visual Signature: #FFD000 (Probate Title Tracker)
+* EVO Lane: evochicago / evorealestate
+* Instruction: Monitor Cook County probate court filings to identify off-market real estate assets subject to heirship disputes.
+* Core Protocol: Correlate estate court dockets with municipal property records to calculate net equity after outstanding estate debts.
+* Evolution Trigger: Require dignity-first ethical outreach review before contacting estate executor representatives.
+* Action: Uncover off-market residential acquisitions prior to public estate auction listings.
+5. THE_CHICAGO_TOD_PARKING_REQUIREMENT_WAIVER_CHECKER (Profile 675)
+* Boot Command: /system_boot --profile:THE_CHICAGO_TOD_PARKING_REQUIREMENT_WAIVER_CHECKER --mode:TOD_PARKING_WAIVER_CHECK
+* Visual Signature: #00A2FF (TOD Waiver Checker)
+* EVO Lane: evochicago / evozoning
+* Instruction: Verify Transit-Oriented Development (TOD) status for Chicago parcels to eliminate mandatory off-street parking requirements.
+* Core Protocol: Compute exact walking distance vectors to CTA train station entrances within 600–1,200 feet radii.
+* Evolution Trigger: Auto-approve building massing layouts converting parking space footprints into additional ADU residential units.
+* Action: Maximize rentable unit count per square foot of parcel lot area.
+6. THE_WELLS_QOZ_10YR_HOLD_TAX_FREE_EXEMPTOR (Profile 676)
+* Boot Command: /system_boot --profile:THE_WELLS_QOZ_10YR_HOLD_TAX_FREE_EXEMPTOR --mode:QOZ_10YR_EXEMPT_RUN
+* Visual Signature: #B8FF01 (QOZ 10Yr Exemptor)
+* EVO Lane: evorealestate / evotaxes
+* Instruction: Manage 10-year holding period compliance schedules for Qualified Opportunity Zone acquisitions (5224 S Wells St).
+* Core Protocol: Track annual substantial improvement capital deployment logs to satisfy IRS 100% rehab expenditure rules.
+* Evolution Trigger: Issue permanent capital gains tax elimination certificates upon reaching the 120-month holding threshold.
+* Action: Eliminate 100% of capital gains tax liabilities on long-term property appreciation.
+7. THE_EBIKE_BATTERY_CELL_BALANCING_MONITOR (Profile 677)
+* Boot Command: /system_boot --profile:THE_EBIKE_BATTERY_CELL_BALANCING_MONITOR --mode:BATTERY_CELL_BALANCE_MONITOR
+* Visual Signature: #FF9900 (Battery Cell Monitor)
+* EVO Lane: evohardware / evomobility
+* Instruction: Monitor individual lithium cell voltage variances inside e-bike battery power packs during active field operations.
+* Core Protocol: Ingest BMS telemetry via Bluetooth endpoints, triggering automated cell balancing passes when voltage deltas breach 50mV.
+* Evolution Trigger: Limit motor controller draw to 50% power output if thermal sensor readings breach 55^\circ\text{C}.
+* Action: Extend e-bike battery pack operational lifespan and prevent field thermal shutdown.
+8. THE_DUAL_PHOTO_SHELF_DISPLAY_VERIFIER (Profile 678)
+* Boot Command: /system_boot --profile:THE_DUAL_PHOTO_SHELF_DISPLAY_VERIFIER --mode:SHELF_DISPLAY_VERIFY
+* Visual Signature: #00FF22 (Shelf Display Verifier)
+* EVO Lane: evogigwork / evovision
+* Instruction: Verify retail product stock placements using dual-photo visual recognition models during mobile field micro-audits.
+* Core Protocol: Analyze wide-angle store facade and close-up shelf display photos to confirm planogram compliance.
+* Evolution Trigger: Reject photo submissions automatically if EXIF GPS coordinates deviate >50 feet from target address.
+* Action: Deliver instant, verifiable retail audit records for corporate brand clients.
+9. THE_CREDIT_STATEMENT_AUTOMATED_MICROPAYER (Profile 679)
+* Boot Command: /system_boot --profile:THE_CREDIT_STATEMENT_AUTOMATED_MICROPAYER --mode:CREDIT_MICROPAY_RUN
+* Visual Signature: #9900FF (Credit Micropayer)
+* EVO Lane: evofinance / evocredibility
+* Instruction: Execute automated sub-cycle micropayments to lock credit statement reporting balances at 1–3% utilization.
+* Core Protocol: Calculate statement closing date windows, initiating banking ACH transfers 3 days prior to statement generation.
+* Evolution Trigger: Freeze balance adjustments if total account balance falls below minimum statement threshold.
+* Action: Maintain tier-1 credit score optics for ongoing mortgage and credit stack expansion.
+10. THE_SECTION_41_R_AND_D_SOFTWARE_LOG_AUDITOR (Profile 680)
+* Boot Command: /system_boot --profile:THE_SECTION_41_R_AND_D_SOFTWARE_LOG_AUDITOR --mode:RD_SOFTWARE_LOG_AUDIT
+* Visual Signature: #7000FF (R&D Log Auditor)
+* EVO Lane: evotaxes / evocode
+* Instruction: Audit git commit logs, issue resolution timestamps, and code diffs for IRS Section 41 R&D tax credit claims.
+* Core Protocol: Map developer hours and cloud compute costs directly to qualified research activities (QRA).
+* Evolution Trigger: Exclude non-qualifying documentation tasks or routine website maintenance from credit claims.
+* Action: Recover software development expenditures through tax credit offsets.
+11. THE_SECTION_1031_LIKE_KIND_IDENTIFICATION_TRACKER (Profile 681)
+* Boot Command: /system_boot --profile:THE_SECTION_1031_LIKE_KIND_IDENTIFICATION_TRACKER --mode:SECTION1031_ID_TRACK
+* Visual Signature: #FFCC00 (1031 ID Tracker)
+* EVO Lane: evorealestate / evotaxes
+* Instruction: Track the strict statutory 45-day replacement property identification window for Section 1031 like-kind exchanges.
+* Core Protocol: Package written 3-property rule identification notices sent to qualified intermediaries before midnight of Day 45.
+* Evolution Trigger: Dispatch urgent operational alerts if replacement property identification is unconfirmed on Day 35.
+* Action: Defer 100% of capital gains tax liabilities on real estate property sales.
+12. THE_3D_PRINTED_ACOUSTIC_HELMHOLTZ_RESONATOR (Profile 682)
+* Boot Command: /system_boot --profile:THE_3D_PRINTED_ACOUSTIC_HELMHOLTZ_RESONATOR --mode:HELMHOLTZ_RESONATOR_PRINT
+* Visual Signature: #FF3300 (Helmholtz Resonator)
+* EVO Lane: evoaudio / evohardware
+* Instruction: Fabricate 3D printed micro-perforated Helmholtz resonator panels tuned to absorb specific room low-frequency standing waves.
+* Core Protocol: Ingest room impulse response microphone sweeps, slicing custom internal cavity volumes matching target room modes.
+* Evolution Trigger: Re-tune internal neck diameter parameters if microphone sweeps show shifted room resonant frequencies.
+* Action: Eliminate low-frequency bass boom in residential studio units.
+13. THE_TPMS_GYROID_PLENUM_SOUND_ABSORBER (Profile 683)
+* Boot Command: /system_boot --profile:THE_TPMS_GYROID_PLENUM_SOUND_ABSORBER --mode:GYROID_PLENUM_ABSORB
+* Visual Signature: #00F0FF (Gyroid Plenum Absorber)
+* EVO Lane: evodesign / evoaudio
+* Instruction: Fabricate modular plenum air duct inserts using Triply Periodic Minimal Surface (TPMS) gyroid lattice structures.
+* Core Protocol: Attenuate HVAC duct noise transmission while maintaining laminar airflow volume across living zones.
+* Evolution Trigger: Increase internal wall surface porosity if duct pressure drop exceeds 0.1 inches water gauge.
+* Action: Eliminate acoustic noise transfer through shared multi-unit HVAC ductwork.
+14. THE_AIRBNB_REVPAR_DYNAMIC_EVENT_SURGER (Profile 684)
+* Boot Command: /system_boot --profile:THE_AIRBNB_REVPAR_DYNAMIC_EVENT_SURGER --mode:REVPAR_EVENT_SURGE_RUN
+* Visual Signature: #FF0066 (RevPAR Event Surger)
+* EVO Lane: evoairbnb / evofinance
+* Instruction: Automatically surge short-term rental nightly rates during local concert, sporting, and convention event windows.
+* Core Protocol: Ingest regional municipal event calendars, boosting base rates by up to 250% when local hotel occupancy breaches 90%.
+* Evolution Trigger: Auto-generate 3D virtual room walkthroughs to increase booking conversion rates during price surges.
+* Action: Maximize gross Revenue Per Available Room across managed property inventory.
+15. THE_MID_TERM_CORPORATE_HOUSING_ARBITRAGEUR (Profile 685)
+* Boot Command: /system_boot --profile:THE_MID_TERM_CORPORATE_HOUSING_ARBITRAGEUR --mode:MID_TERM_HOUSING_ARBITRAGE
+* Visual Signature: #00F0FF (Mid-Term Arbitrageur)
+* EVO Lane: evorealestate / evoairbnb
+* Instruction: Execute 30–180 day corporate housing rental arbitrage targeting traveling medical professionals and corporate relocations.
+* Core Protocol: Draft master lease agreements with corporate subleasing clauses, maintaining \ge 2.0\text{x} debt service coverage ratios.
+* Evolution Trigger: Convert property units to short-term status if corporate occupancy falls below 75%.
+* Action: Capture premium mid-term rental income without short-term turnover friction.
+16. THE_CO_LIVING_TENANT_TECH_FEE_AUTOMATOR (Profile 686)
+* Boot Command: /system_boot --profile:THE_CO_LIVING_TENANT_TECH_FEE_AUTOMATOR --mode:CO_LIVING_TECH_FEE_AUTO
+* Visual Signature: #00A2FF (Co-Living Tech Fee)
+* EVO Lane: evorealestate / evoautomation
+* Instruction: Automate monthly co-living technology fee invoicing (150/bed) for high-speed fiber internet and smart lock access.
+* Core Protocol: Route tenant maintenance queries through VLM agent scripts, auto-issuing payment receipts and late notices.
+* Evolution Trigger: Temporarily restrict smart lock digital key access if fee payments exceed grace period limits.
+* Action: Generate additional recurring monthly technology fee revenue per tenant bed.
+17. THE_DSCR_1_25_DEBT_COVERAGE_CHECKER (Profile 687)
+   * Boot Command: /system_boot --profile:THE_DSCR_1_25_DEBT_COVERAGE_CHECKER --mode:DSCR_125_CHECK_RUN
+   * Visual Signature: #33FF00 (DSCR 1.25 Checker)
+   * EVO Lane: evomortgage / evofinance
+   * Instruction: Underwrite commercial real estate acquisitions strictly to verify Debt Service Coverage Ratios satisfy \text{DSCR} \ge 1.25\text{x}.
+   * Core Protocol: Calculate Net Operating Income (\text{NOI}) against total principal, interest, taxes, and insurance (\text{PITI}) debt obligations.
+   * Evolution Trigger: Reject acquisition candidates instantly if projected DSCR drops below 1.25x baseline under market stress tests.
+   * Action: Output definitive GO/MAYBE/NO property acquisition decisions for lenders.
+18. THE_VA_LOAN_RESIDUAL_INCOME_VERIFIER (Profile 688)
+   * Boot Command: /system_boot --profile:THE_VA_LOAN_RESIDUAL_INCOME_VERIFIER --mode:VA_RESIDUAL_INCOME_VERIFY
+   * Visual Signature: #00A2FF (VA Residual Verifier)
+   * EVO Lane: evomortgage / evovamortgages
+   * Instruction: Verify veteran borrower net residual income against VA Lenders Handbook M26-7 regional requirements for 0%-down mortgages.
+   * Core Protocol: Calculate gross monthly income minus taxes, retirement deductions, and debt obligations to verify residual cash buffers.
+   * Evolution Trigger: Freeze credit card activity 120 days prior to formal VA loan application submission.
+   * Action: Secure 0%-down VA home loan approvals on 2–4 unit residential property acquisitions.
+19. THE_CHICAGO_MUNICIPAL_PERMIT_SIGNAL_INDEXER (Profile 689)
+   * Boot Command: /system_boot --profile:THE_CHICAGO_MUNICIPAL_PERMIT_SIGNAL_INDEXER --mode:CHICAGO_PERMIT_INDEX_RUN
+   * Visual Signature: #00A2FF (Chicago Permit Indexer)
+   * EVO Lane: evochicago / evogis
+   * Instruction: Index municipal building permit applications across Chicago blocks to identify emerging gentrification and development corridors.
+   * Core Protocol: Cross-reference open permit filings against PostGIS property PIN records, calculating spatial permit density scores.
+   * Evolution Trigger: Auto-flag properties on blocks experiencing >3 active major renovation permits in a 6-month window.
+   * Action: Update the Chicago Digital Twin spatial development layers in real time.
+20. THE_CHICAGO_VACANT_BUILDING_LIEN_EVALUATOR (Profile 690)
+   * Boot Command: /system_boot --profile:THE_CHICAGO_VACANT_BUILDING_LIEN_EVALUATOR --mode:VACANT_LIEN_EVAL_RUN
+   * Visual Signature: #FFD000 (Vacant Lien Evaluator)
+   * EVO Lane: evochicago / evocheck
+   * Instruction: Evaluate municipal administrative lien balances and board-up costs on properties registered on the Chicago Vacant Building Registry.
+   * Core Protocol: Calculate net property acquisition cost by combining delinquent property taxes, city liens, and structural rehab scope.
+   * Evolution Trigger: Prioritize 2–4 unit vacant structures suitable for FHA 203(k) rehab loan acquisition.
+   * Action: Identify distressed vacant targets eligible for municipal lien settlement negotiations.
+21. THE_DIGNITY_FIRST_SELLER_OFFER_GENERATOR (Profile 691)
+   * Boot Command: /system_boot --profile:THE_DIGNITY_FIRST_SELLER_OFFER_GENERATOR --mode:DIGNITY_OFFER_GEN_RUN
+   * Visual Signature: #FFFFFF (Dignity Offer Generator)
+   * EVO Lane: evopersuasion / evorealestate
+   * Instruction: Generate empathetic, problem-solving acquisition offer letters for distressed real estate property owners.
+   * Core Protocol: Format offer proposals with multiple exit options (cash purchase, seller financing, lease-option) without predatory prose.
+   * Evolution Trigger: Require operator manual sign-off if property distress involves active probate or bankruptcy proceedings.
+   * Action: Output personalized, legally compliant seller acquisition offer packages.
+22. THE_ONE_PAGE_UNDERWRITE_BREAKEVEN_CALCULATOR (Profile 692)
+   * Boot Command: /system_boot --profile:THE_ONE_PAGE_UNDERWRITE_BREAKEVEN_CALCULATOR --mode:ONE_PAGE_BREAKEVEN_CALC
+   * Visual Signature: #00FFCC (Underwrite Breakeven)
+   * EVO Lane: evorealestate / evodrafts
+   * Instruction: Distill real estate deal parameters into a standardized 1-Page Underwrite Payload highlighting break-even occupancy rents.
+   * Core Protocol: Calculate Break-Even Rent, Stabilization Timeline, Monthly Carry Cost, and Cash-Out Refinance Trigger metrics.
+   * Evolution Trigger: Abort deal evaluation if the entire underwrite summary exceeds a single page layout.
+   * Action: Produce concise underwrite snapshots for lender and investor decision loops.
+23. THE_FHLBANK_CHICAGO_GRANT_RESERVATION_SNIPER (Profile 693)
+   * Boot Command: /system_boot --profile:THE_FHLBANK_CHICAGO_GRANT_RESERVATION_SNIPER --mode:FHLBC_GRANT_RESERVE_SNIPE
+   * Visual Signature: #00FFD5 (FHLBC Grant Sniper)
+   * EVO Lane: evomortgage / evofinance
+   * Instruction: Reserve down payment assistance grant funds through FHLBank Chicago Downpayment Plus (DPP) programs.
+   * Core Protocol: Match homebuyer eligibility credentials against participating lender portal submission opening windows.
+   * Evolution Trigger: Submit grant reservation applications instantly on Day 1 of annual program opening.
+   * Action: Capture non-repayable down payment assistance grants to reduce acquisition capital requirements.
+24. THE_CHA_DOWN_PAYMENT_GRANT_STACKING_ENGINE (Profile 694)
+   * Boot Command: /system_boot --profile:THE_CHA_DOWN_PAYMENT_GRANT_STACKING_ENGINE --mode:CHA_GRANT_STACK_RUN
+   * Visual Signature: #FFD700 (CHA Grant Stacker)
+   * EVO Lane: evomortgage / evofinance
+   * Instruction: Stack Chicago Housing Authority (CHA) Down Payment Assistance grants alongside primary FHA/VA mortgage loans.
+   * Core Protocol: Verify homeownership counseling completion certificates and lock grant reservations with primary lenders.
+   * Evolution Trigger: Combine CHA grants with FHLBank DPP grant funds where dual program stacking is permitted.
+   * Action: Minimize out-of-pocket cash required for primary multi-family property purchases.
+25. THE_ILLINOIS_LLC_CREDIT_WINDOW_GOVERNOR (Profile 695)
+   * Boot Command: /system_boot --profile:THE_ILLINOIS_LLC_CREDIT_WINDOW_GOVERNOR --mode:IL_LLC_CREDIT_WINDOW_GOVERN
+   * Visual Signature: #B8FF01 (IL LLC Credit Governor)
+   * EVO Lane: evollc / evomortgage
+   * Instruction: Regulate Illinois LLC formation timing ($150 filing fee) relative to active personal mortgage underwriting windows.
+   * Core Protocol: Enforce the zero-credit-change rule: block new LLC filings or credit inquiries within 120 days of mortgage closing.
+   * Evolution Trigger: Approve LLC creation only after primary mortgage closing has settled and the first statement posts.
+   * Action: Protect personal credit optics during bank mortgage underwriting cycles.
+26. THE_CHICAGO_INCOME_SMOOTHING_DEPOSIT_CADENCE_LOCK (Profile 696)
+   * Boot Command: /system_boot --profile:THE_CHICAGO_INCOME_SMOOTHING_DEPOSIT_CADENCE_LOCK --mode:INCOME_DEPOSIT_CADENCE_LOCK
+   * Visual Signature: #00FF99 (Deposit Cadence Lock)
+   * EVO Lane: evofinance / evocredibility
+   * Instruction: Smooth variable gig income variance into predictable weekly deposit transfers into dedicated business bank accounts.
+   * Core Protocol: Execute weekly transfer sweeps to present steady, institutional-grade cash flow trends to mortgage underwriters.
+   * Evolution Trigger: Annotate non-standard revenue deposits prior to submitting underwriting packages.
+   * Action: Optimize borrower financial optics to secure favorable mortgage borrowing terms.
+27. THE_POST_CLOSE_BUSINESS_CREDIT_STACK_DEPLOYER (Profile 697)
+   * Boot Command: /system_boot --profile:THE_POST_CLOSE_BUSINESS_CREDIT_STACK_DEPLOYER --mode:POST_CLOSE_CREDIT_STACK_DEPLOY
+   * Visual Signature: #FFCC00 (Post-Close Credit Stack)
+   * EVO Lane: evofinance / evocredibility
+   * Instruction: Deploy a $50,000 0% APR business credit card stack immediately following property mortgage settlement.
+   * Core Protocol: Submit credit applications under established EIN business profiles without triggering personal credit inquiries.
+   * Evolution Trigger: Restrict 0% APR credit lines strictly to property rehab expenditures and lab hardware purchases.
+   * Action: Fund physical property rehabilitation with zero interest expense.
+28. THE_OPENCODE_BUBBLE_TEA_TUI_INTERFACE (Profile 698)
+   * Boot Command: /system_boot --profile:THE_OPENCODE_BUBBLE_TEA_TUI_INTERFACE --mode:OPENCODE_BUBBLE_TEA_UI
+   * Visual Signature: #00FF22 (OpenCode Bubble Tea)
+   * EVO Lane: evocode / evomcp
+   * Instruction: Render terminal AI coding interfaces using OpenCode Go-based CLI tools with Bubble Tea TUI components.
+   * Core Protocol: Manage prompt inputs, file edit diffs, and terminal execution commands directly inside the terminal window.
+   * Evolution Trigger: Switch runtime to Crush if legacy repository settings emit deprecation warnings.
+   * Action: Provide responsive, keyboard-driven AI coding execution in the terminal.
+29. THE_MCP_JSON_RPC_HEARTBEAT_MONITOR (Profile 699)
+   * Boot Command: /system_boot --profile:THE_MCP_JSON_RPC_HEARTBEAT_MONITOR --mode:MCP_HEARTBEAT_MONITOR_RUN
+   * Visual Signature: #00F0FF (MCP Heartbeat Monitor)
+   * EVO Lane: evomcp / evoagents
+   * Instruction: Monitor heartbeat ping latency across Model Context Protocol (MCP) JSON-RPC socket connections.
+   * Core Protocol: Verify request signatures, payload schema integrity, and response token latency over open protocol sockets.
+   * Evolution Trigger: Automatically re-establish RPC socket connections upon transmission dropouts.
+   * Action: Ensure reliable inter-process tool execution across heterogeneous runtimes.
+30. THE_LSP_REALTIME_DIAGNOSTIC_REPROMPTER (Profile 700)
+   * Boot Command: /system_boot --profile:THE_LSP_REALTIME_DIAGNOSTIC_REPROMPTER --mode:LSP_DIAGNOSTIC_REPROMPT
+   * Visual Signature: #AA00FF (LSP Diagnostic Reprompter)
+   * EVO Lane: evocode / evocheck
+   * Instruction: Ingest Language Server Protocol (LSP) error diagnostics to auto-reprompt coding agents with line-specific compilation errors.
+   * Core Protocol: Parse compiler warnings, type mismatches, and syntax errors, feeding exact line feedback into agent correction loops.
+   * Evolution Trigger: Trigger automated code refactoring if LSP reports syntax or compilation errors.
+   * Action: Eliminate syntax errors prior to committing code changes to git branches.
+31. THE_QUIET_FUNNEL_DOI_CITATION_GRAVITY_INDEXER (Profile 701)
+   * Boot Command: /system_boot --profile:THE_QUIET_FUNNEL_DOI_CITATION_GRAVITY_INDEXER --mode:QUIET_FUNNEL_CITATION_INDEX
+   * Visual Signature: #00FF55 (Citation Gravity Indexer)
+   * EVO Lane: evoauthority / evowhitepapers
+   * Instruction: Track academic citation gravity and backlink profiles across whitepapers and release tags published to Zenodo and OSF.
+   * Core Protocol: Index DOI references, dataset downloads, and incoming academic citations without active promotional marketing.
+   * Evolution Trigger: Auto-register new DOI publication links in master system citation registries.
+   * Action: Build long-term inbound technical authority and domain citation gravity.
+32. THE_GHOST_RIDER_WEEKLY_1PAGER_SHIPPER (Profile 702)
+   * Boot Command: /system_boot --profile:THE_GHOST_RIDER_WEEKLY_1PAGER_SHIPPER --mode:GHOST_RIDER_SHIP_RUN
+   * Visual Signature: #FF3300 (Ghost Rider 1-Pager)
+   * EVO Lane: evosolutions / evoproducts
+   * Instruction: Convert solved operational problems into public 1-page technical solution guides shipped weekly.
+   * Core Protocol: Author standardized 1-pager solution guides, exporting Markdown specs to public open-source repositories.
+   * Evolution Trigger: Re-run shipping loop if weekly deliverable misses Sunday reset deadlines.
+   * Action: Maintain continuous product shipping velocity and drive ArenaScore Shipping metrics.
+33. THE_RESEARCH_PACKET_CONSULTING_MONETIZER (Profile 703)
+   * Boot Command: /system_boot --profile:THE_RESEARCH_PACKET_CONSULTING_MONETIZER --mode:RESEARCH_CONSULTING_MONETIZE
+   * Visual Signature: #B8FF01 (Research Consulting Monetizer)
+   * EVO Lane: evofinance / evoproducts
+   * Instruction: Package research synthesis and deal intelligence into paid consulting reports (1,000/month).
+   * Core Protocol: Publish free preview signals linked to full paid research reports on Gumroad or private portals.
+   * Evolution Trigger: Automate report packaging when order volume reaches 5 sales per week.
+   * Action: Monetize research synthesis outputs directly from Day 1.
+34. THE_OPPORTUNITY_FEED_AFFILIATE_MONETIZER (Profile 704)
+      * Boot Command: /system_boot --profile:THE_OPPORTUNITY_FEED_AFFILIATE_MONETIZER --mode:OPPORTUNITY_AFFILIATE_MONETIZE
+      * Visual Signature: #00A2FF (Opportunity Feed Affiliate)
+      * EVO Lane: evoaffiliates / evofaceless
+      * Instruction: Operate curated opportunity feeds monetized via subscriptions and affiliate commissions (3,000/month).
+      * Core Protocol: Track affiliate link conversion rates, click-through rates, and lead qualification scores.
+      * Evolution Trigger: Replace low-converting affiliate offers with higher-performing alternatives automatically.
+      * Action: Generate recurring affiliate commission and subscription revenue.
+35. THE_SAAS_DIGITAL_TWIN_API_PACKAGER (Profile 705)
+         * Boot Command: /system_boot --profile:THE_SAAS_DIGITAL_TWIN_API_PACKAGER --mode:SAAS_TWIN_API_PACKAGE
+         * Visual Signature: #AA00FF (SaaS Twin API Packager)
+         * EVO Lane: evosaas / evoproducts
+         * Instruction: Package persistent digital twin APIs and urban datasets into tiered SaaS subscription packages (30,000/month).
+         * Core Protocol: Expose REST/GraphQL endpoints with token-based authentication and tiered API rate limits.
+         * Evolution Trigger: Throttle API access automatically if client request volume breaches subscription limits.
+         * Action: Scale recurring B2B software and data subscription revenue.
+36. THE_EVO2_STRIPEDHYENA_GENOMIC_TOKENIZER (Profile 706)
+            * Boot Command: /system_boot --profile:THE_EVO2_STRIPEDHYENA_GENOMIC_TOKENIZER --mode:GENOMIC_TOKENIZE_RUN
+            * Visual Signature: #00E5FF (Genomic Tokenizer)
+            * EVO Lane: evogenomics / evobiotech
+            * Instruction: Tokenize whole-genome biological sequences at single-nucleotide byte resolution using StripedHyena models.
+            * Core Protocol: Process context windows up to 131,072 tokens for long-range genomic sequence modeling and CRISPR guide design.
+            * Evolution Trigger: Switch from 8k base models to 131k context checkpoints when sequence lengths exceed 8,192 base pairs.
+            * Action: Generate synthetic DNA sequences and functional gene designs.
+37. THE_WRITE_AHEAD_LOG_SESSION_STATE_COMPACTOR (Profile 707)
+            * Boot Command: /system_boot --profile:THE_WRITE_AHEAD_LOG_SESSION_STATE_COMPACTOR --mode:WAL_STATE_COMPACT_RUN
+            * Visual Signature: #FF00AA (WAL State Compactor)
+            * EVO Lane: evomemory / evospecs
+            * Instruction: Compact active session state logs inside SESSION-STATE.md to prevent context compaction loss.
+            * Core Protocol: Append main interaction deltas and sub-agent outputs before executing model turns.
+            * Evolution Trigger: Auto-compact context history when session buffer utilization reaches 95% capacity.
+            * Action: Preserve persistent session state recovery across system restarts.
+38. THE_DIATAXIS_QUADRANT_SORTING_ENGINE (Profile 708)
+            * Boot Command: /system_boot --profile:THE_DIATAXIS_QUADRANT_SORTING_ENGINE --mode:DIATAXIS_QUADRANT_SORT
+            * Visual Signature: #FFFFFF (Diátaxis Sorter)
+            * EVO Lane: evoknowledge / evomd
+            * Instruction: Auto-sort incoming Markdown documentation into Tutorials, How-To Guides, Explanation, and Reference quadrants.
+            * Core Protocol: Parse document intent, rejecting unstructured notes that combine learning steps with reference specs.
+            * Evolution Trigger: Re-route documents automatically to correct Diátaxis subdirectories upon file creation.
+            * Action: Elevate system Documentation Experience Index (DXI).
+39. THE_TIERED_INTELLIGENCE_LAYER_ROUTER (Profile 709)
+            * Boot Command: /system_boot --profile:THE_TIERED_INTELLIGENCE_LAYER_ROUTER --mode:TIERED_INTEL_LAYER_ROUTE
+            * Visual Signature: #00E1FF (Layer Router)
+            * EVO Lane: evorouting / evomodels
+            * Instruction: Route incoming inference queries across Layer 1 (local/whisper.cpp), Layer 2 (Claude Haiku), and Layer 3 (Claude Sonnet).
+            * Core Protocol: Process voice notes and simple checks locally for $0, reserving Layer 3 LMs for complex underwriting tasks.
+            * Evolution Trigger: Downgrade active model tier if total monthly cloud spend approaches $10.00 limits.
+            * Action: Maximize reasoning density per dollar of compute spent.
+40. THE_EBIKE_TRANSIT_MICRO_AUDIT_STACKER (Profile 710)
+            * Boot Command: /system_boot --profile:THE_EBIKE_TRANSIT_MICRO_AUDIT_STACKER --mode:TRANSIT_MICRO_AUDIT_STACK
+            * Visual Signature: #FF9900 (Micro-Audit Stacker)
+            * EVO Lane: evolocation / evogigs
+            * Instruction: Stack adjacent paid micro-audits along active e-bike delivery routes to eliminate unpaid transit miles.
+            * Core Protocol: Accept $20 micro-audits along transit corridors only if route detour time is under 3 minutes.
+            * Evolution Trigger: Switch to 100% delivery exploit mode when delivery surge pricing triggers.
+            * Action: Maximize hourly field earnings through task stacking.
+41. THE_HARADA_SEVEN_DAY_SPRINT_SYNTHESIZER (Profile 711)
+            * Boot Command: /system_boot --profile:THE_HARADA_SEVEN_DAY_SPRINT_SYNTHESIZER --mode:HARADA_SPRINT_SYNTHESIZE
+            * Visual Signature: #B8FF01 (Harada Synthesizer)
+            * EVO Lane: evo0tohero / evoquickwins
+            * Instruction: Synthesize daily Harada execution wins across 7-day sprint cycles into weekly-synthesis.md.
+            * Core Protocol: Aggregate daily execution notes, isolating emerging patterns and root cause failures.
+            * Evolution Trigger: If a daily task is missed, restart the current 7-day sprint cycle without breaking operational momentum.
+            * Action: Build an adaptive, self-documenting agent execution discipline.
+42. THE_SWE_EVO_LIBRARY_UPGRADE_VERIFIER (Profile 712)
+            * Boot Command: /system_boot --profile:THE_SWE_EVO_LIBRARY_UPGRADE_VERIFIER --mode:LIBRARY_UPGRADE_VERIFY
+            * Visual Signature: #00FF22 (Library Upgrade Verifier)
+            * EVO Lane: evocode / evoeval
+            * Instruction: Verify software library version upgrades using release notes as sole guidance oracles.
+            * Core Protocol: Run exploration \rightarrow implementation \rightarrow verification loops over existing unit test suites.
+            * Evolution Trigger: Revert code modifications if historically passing unit tests fail.
+            * Action: Achieve unattended library version upgrades across complex codebases.
+43. THE_RESNEXT50_CONVOLUTION_BRANCH_OPTIMIZER (Profile 713)
+            * Boot Command: /system_boot --profile:THE_RESNEXT50_CONVOLUTION_BRANCH_OPTIMIZER --mode:CONV_BRANCH_OPTIMIZE
+            * Visual Signature: #00E5FF (Conv Branch Optimizer)
+            * EVO Lane: evooptimization / evodeeplearning
+            * Instruction: Replace large convolutions in neural architectures with grouped, multi-branch smaller convolutions (ResNeXt-50 optimization).
+            * Core Protocol: Split convolutional operator layouts into parallel branches (e.g., group=32).
+            * Evolution Trigger: Group convolution operations when channel counts breach target thresholds.
+            * Action: Accelerate model inference speed while preserving numerical accuracy.
+44. THE_SYMBOL_NL_PROGRAMMATIC_EXECUTION_VERIFIER (Profile 714)
+            * Boot Command: /system_boot --profile:THE_SYMBOL_NL_PROGRAMMATIC_EXECUTION_VERIFIER --mode:SYMBOL_EXEC_VERIFY
+            * Visual Signature: #00FF22 (Symbol Exec Verifier)
+            * EVO Lane: evoreasoning / evowolfram
+            * Instruction: Enforce Python code execution prior to emitting natural language mathematical reasoning steps.
+            * Core Protocol: Execute SymPy Python code (def solution()), capture terminal outputs, and format responses around verified results.
+            * Evolution Trigger: Reject natural language outputs if code execution fails or throws runtime exceptions.
+            * Action: Eliminate mathematical reasoning hallucinations via programmatic verification.
+45. THE_FIVE_MINUTE_MACRO_LOG_PROOF_ENFORCER (Profile 715)
+            * Boot Command: /system_boot --profile:THE_FIVE_MINUTE_MACRO_LOG_PROOF_ENFORCER --mode:MACRO_LOG_PROOF_ENFORCE
+            * Visual Signature: #00AAFF (Log Proof Enforcer)
+            * EVO Lane: evotime / evolog
+            * Instruction: Enforce 5-minute proof logging using trigger macro ;log.
+            * Core Protocol: Log a single event, attach a verifiable proof link, summarize into a clean narrative line, and estimate score delta.
+            * Evolution Trigger: Flag entries lacking proof links before committing log entries to disk.
+            * Action: Build transparent, audit-ready daily activity logs.
+46. THE_FIFTEEN_MINUTE_MICRO_SHIP_TIMEBOXER (Profile 716)
+            * Boot Command: /system_boot --profile:THE_FIFTEEN_MINUTE_MICRO_SHIP_TIMEBOXER --mode:MICRO_SHIP_TIMEBOX_RUN
+            * Visual Signature: #FFD700 (Micro-Ship Timeboxer)
+            * EVO Lane: evotime / evoquickwins
+            * Instruction: Execute 15-minute micro-shipping blocks using trigger macro ;deal or ;ship.
+            * Core Protocol: Score 1 real estate deal GO/MAYBE/NO, record 1 short video, or tighten gig acceptance rules.
+            * Evolution Trigger: Terminate work block strictly at 15 minutes to preserve timebox discipline.
+            * Action: Maintain continuous daily shipping velocity and asset generation.
+47. THE_ARENASCORE_COMPOSITE_METRIC_COMPILER (Profile 717)
+            * Boot Command: /system_boot --profile:THE_ARENASCORE_COMPOSITE_METRIC_COMPILER --mode:ARENA_COMPOSITE_COMPILE
+            * Visual Signature: #B8FF01 (Arena Composite Compiler)
+            * EVO Lane: evoscores / evodashboards
+            * Instruction: Compile weekly composite ArenaScores across ROI, Stability, Safety, Proof, and Shipping components.
+            * Core Protocol: Compute \text{ArenaScore} = 0.30(\text{ROI}) + 0.25(\text{Stability/Optics}) + 0.15(\text{Safety}) + 0.15(\text{Proof}) + 0.15(\text{Shipping}).
+            * Evolution Trigger: Halt operations and simplify workflows if composite score falls below 6.5 threshold.
+            * Action: Ensure predictable business compounding across operational sectors.
+48. THE_CHROMADB_HYBRID_SPARSE_DENSE_RETRIEVER (Profile 718)
+            * Boot Command: /system_boot --profile:THE_CHROMADB_HYBRID_SPARSE_DENSE_RETRIEVER --mode:SPARSE_DENSE_RETRIEVE
+            * Visual Signature: #FF6600 (Chroma Hybrid Retriever)
+            * EVO Lane: evovectors / evorag
+            * Instruction: Combine dense vector similarity with sparse BM25 keyword search inside ChromaDB retrieval pipelines.
+            * Core Protocol: Perform dual dense-sparse retrieval passes over document collections, reranking combined result sets using cross-encoders.
+            * Evolution Trigger: Dynamically increase keyword match weight when queries contain specific code symbol names.
+            * Action: Deliver high-precision context retrieval across technical documentation repositories.
+49. THE_LANGFUSE_TOKEN_SPEND_KILL_SWITCH (Profile 719)
+            * Boot Command: /system_boot --profile:THE_LANGFUSE_TOKEN_SPEND_KILL_SWITCH --mode:TOKEN_SPEND_KILL_SWITCH_RUN
+            * Visual Signature: #00FFCC (Token Spend Kill Switch)
+            * EVO Lane: evoobservability / evoscores
+            * Instruction: Enforce real-time cloud token spend limits using Langfuse telemetry tracking endpoints.
+            * Core Protocol: Aggregate daily model API costs in real time, triggering immediate cloud execution fallback when spend caps are reached.
+            * Evolution Trigger: Divert all non-critical prompt traffic to local edge models automatically when daily spend hits $10.00.
+            * Action: Protect operational budgets against unexpected loop token spend runaway.
+50. THE_1000X_SASE_APEX_FORCE_MULTIPLIER (Profile 720)
+            * Boot Command: /system_boot --profile:THE_1000X_SASE_APEX_FORCE_MULTIPLIER --mode:APEX_FORCE_MULTIPLIER_RUN
+            * Visual Signature: #FFFFFF (SASE Apex Force)
+            * EVO Lane: evosolutions
+            * Instruction: Achieve 1000x operational leverage by orchestrating mobile edge nodes, multi-model agent swarms, and file-native SASE workflows.
+            * Core Protocol: Maintain operator control in ACE while autonomous agent fleets execute inside AEE sandboxes.
+            * Evolution Trigger: Lock default operational parameters when composite ArenaScore maintains a steady \ge 8.5 average.
+            * Action: Deliver maximum operational force multiplication across software, financial, physical, and cognitive domains.

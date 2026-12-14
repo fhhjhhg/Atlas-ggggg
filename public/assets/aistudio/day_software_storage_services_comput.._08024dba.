@@ -1,0 +1,125 @@
+﻿Master 900.00/Month) CapEx & OpEx Allocation Matrix
+Scaling your operational budget to an elastic 30.00/day ($900.00/month ceiling) funds a hybrid cloud-to-edge stack across Docker, Vertex AI / AI Studio, Claude, Gemini / NotebookLM, EvoGPT (Evo 2), Colab, RunPod, GitHub, Hugging Face, and your TCL 50 XL NXTPAPER 5G mobile cockpit (Kai 9000 + Hermes APK via F-Droid).
+During Month 1–3, your $300.00 GCP Startup Credit plus bundled compute units inside your $20/mo Google AI Pro plan reduce your actual out-of-pocket cash floor to ~74/month) while giving you full $30.00/day burst capacity.
+1. Fixed Subscriptions, Cloud Hosting & Hardware Reserve ($3.57/Day | $107.00/Mo)
+Layer / Tool
+	Plan / Tier Selection
+	Daily Rate
+	Monthly Cost
+	Core Role & Bundled Force Multipliers
+	Google AI Pro (Gemini, NotebookLM, Drive, Colab)
+	Individual Pro Subscription
+	$0.67 / day
+	$19.99 / mo
+	Interactive Gemini Pro reasoning, upgraded NotebookLM grounded RAG, 2 TB Google Drive (upload-first VFS spine), and 200 monthly Colab compute units (~120 hrs L4 or ~36 hrs A100—no separate Colab Pro needed).
+	Anthropic Claude (Claude Code, Cowork, Opus/Sonnet 5.5)
+	Claude Pro (or Claude Max at $100/mo w/ $100 API credits)
+	$0.67 / day
+	$20.00 / mo
+	Unlocks Claude Code inside Horus, Claude Cowork desktop loops, and Opus/Sonnet 5.5 reasoning pools.
+	GitHub (Repos, Actions CI/CD, Copilot Pro)
+	GitHub Copilot Pro
+	$0.33 / day
+	$10.00 / mo
+	Private/public repos, GitHub Actions CI/CD, 3rd-party agent hooks (Claude Code & Codex), and $15.00/mo included model usage credits.
+	Hugging Face (Hub, Spaces, ZeroGPU, Diffusers)
+	Hugging Face PRO
+	$0.30 / day
+	$9.00 / mo
+	1 TB private Hub storage, 40 min/day priority ZeroGPU (NVIDIA RTX Pro 6000 Blackwell) for Gradio & Stable Diffusion/FLUX Spaces, and $2.00/mo inference credits.
+	Cloud VPS & S3 Storage (DigitalOcean Droplet + Spaces)
+	Basic Droplet + 250 GB S3 Spaces
+	$0.57 / day
+	$17.00 / mo
+	Always-on Docker host for OpenClaw, OpenWebUI, FastAPI "One Endpoint Brain", Arize Phoenix / Langfuse OTel collector, and nightly /Proofstack/ backups.
+	Hardware Amortization Reserve (Edge Peripherals & SD)
+	Sinking Fund (MicroSD A2 + PD Power + Audio)
+	$1.03 / day
+	$31.01 / mo
+	Funds a 512 GB–1 TB Class A2 MicroSDXC card (~95), and lavalier mic/earbuds (~1,399) until Phase 2.
+	Subtotal: Fixed Stack
+	Baseline Always-On Infrastructure
+	$3.57 / day
+	$107.00 / mo
+	Covers storage, interactive frontier chat, coding agents, Docker gateway, and hardware sinking fund.
+	2. Metered API Tokens & Multi-Model LLM Spend ($12.00/Day Ceiling | $360.00/Mo)
+All programmatic endpoints route through LiteLLM / OpenRouter with OpenTelemetry + OpenInference span tracking and strict per-hour token rate limits:
+API & Token Pool
+	Target Models & Pipelines
+	Daily Cap
+	Monthly Cap
+	Unit Economics & Routing Strategy
+	Google Vertex AI & AI Studio
+	Gemini 3.5 Flash, Gemini Pro, Vertex Agent Builder, BigQuery
+	$4.50 / day
+	$135.00 / mo
+	$0.00 cash in Months 1–3 via $300 GCP credit; uses Batch API (50% discount) for asynchronous RAG ingestion, PDF triage, and warehouse rollups.
+	OpenRouter & Direct LLM APIs
+	GLM 5.3 Flash, DeepSeek V4.1 Flash, Kimi K2/Dev, Claude Haiku/Sonnet 5.5, Codex
+	$5.50 / day
+	$165.00 / mo
+	Tiered Arbitrage: routes high-volume extraction to Haiku 5.5 (0.50 per 1M tokens) or DeepSeek/GLM Flash, reserving Sonnet/Opus/Kimi K2 for complex synthesis and Promptbook / DSPy loops.
+	EvoGPT / BioCommons APIs
+	Evo 2 (40B), NVIDIA BioNeMo NIM, BioWolfram
+	$2.00 / day
+	$60.00 / mo
+	Metered inference for zero-shot genomic variant impact prediction (evo2-40b), protein folding, and symbolic biomath validation.
+	Subtotal: Metered API Tokens
+	Dynamic Token & Inference Pool
+	$12.00 / day
+	$360.00 / mo
+	Automatically throttles down to $0.00/day local models if daily spend hits ceiling.
+	3. Elastic GPU Compute & Burst Containers ($14.43/Day Ceiling | $433.00/Mo)
+Compute & Storage Service
+	Hardware / Instance Specs
+	Daily Cap
+	Monthly Cap
+	Capacity Unlocked at Current Rates
+	RunPod Pods & Serverless
+	RTX 4090 (0.89/hr), A100 80GB (2.19/hr), H100 80GB (4.39/hr) + Network Storage (0.07/GB/mo)
+	$11.43 / day
+	$343.00 / mo
+	Funds ~3.5 hrs/day on RTX 4090, ~2 hrs/day on A100 80GB, or ~1 hr/day on H100 80GB + 200 GB shared Network Storage ($0 egress) for vLLM, Diffusers/ComfyUI, and Evo 2 jobs.
+	Colab / HF Spaces Burst
+	Colab Pay-As-You-Go (0.80/hr) / A100 ($2.50/hr) Spaces
+	$3.00 / day
+	$90.00 / mo
+	Overflow buffer only after exhausting your included 200 monthly Colab units and 40 min/day HF ZeroGPU quota.
+	Subtotal: Elastic Compute
+	On-Demand GPU & Container Burst
+	$14.43 / day
+	$433.00 / mo
+	Scales to zero ($0.00/hr) when idle via RunPod Serverless FlashBoot and auto-stop timers.
+	4. Zero-Dollar ($0.00/Day) Sovereign Edge & Open-Science Stack
+These tools carry $0.00 recurring license cost and absorb routine workloads so your $30/day budget goes exclusively toward frontier reasoning and heavy GPU bursts:
+* Mobile Edge APKs (F-Droid & GitHub Releases):
+   * Kai 9000 APK (com.inspiredandroid.kai): Kotlin Multiplatform assistant with persistent SOUL.md/MEMORY.md, 30-minute Heartbeat loops, LiteRT inference, and a built-in ~3–4 MB Alpine Linux proot sandbox (eliminating legacy Termux).
+   * Hermes Agent Fork APK (com.mobilefork.hermesagent, F-Droid): 350 MB local Python-agent runtime with resumable GGUF/LiteRT downloads, native Android bridges (files, browser, notifications, Shizuku API), and opt-in MCP (stdio, SSE, HTTP) tools.
+   * Horus, Acode, GitFox & Syncthing-Fork: Mobile Linux terminal running OpenCode / Claude Code, on-device IDE, Git client, and P2P file sync.
+* Local Runtimes & Prompt Engines: Docker / Docker Compose, OpenClaw, OpenLobster (30 MB Go daemon), OpenWebUI, Ollama / LM Studio / llama.cpp / whisper.cpp, Promptbook templates, DSPy / TextGrad, and Arize Phoenix / Langfuse.
+* Open Science & Reproducibility Funnel (Quiet Funnel): Kaggle (free 30 hrs/wk GPU + datasets), MyBinder (evobinders) (live Jupyter containers built from GitHub tags), Zenodo (archival releases with formal DOIs), and OSF (Open Science Framework) (project hubs).
+5. Daily Elastic Burn Modes & GrayOps Kill-Switches
+Configure your Tiered Arbitrageur router (LiteLLM + OpenClaw) to switch between four daily spend throttles depending on active sprint intensity and revenue:
+Operational Mode
+	Target Daily Spend
+	Monthly Run-Rate
+	Active Workloads & Routing Behavior
+	Mode 0: Lockdown / Offline
+	$0.00 / day (plus $3.57/day fixed)
+	~$107 / mo
+	100% local edge (Kai 9000, Hermes APK, whisper.cpp, Gemma 4 E2B) + included Gemini Pro / Claude Pro / Colab units.
+	Mode 1: Lean Daily Ops
+	$5.00 – $10.00 / day
+	$150 – $300 / mo
+	Standard daily webhooks, GLM 5.3 Flash / DeepSeek V4.1 batch extraction, DSPy optimization, and 1–2 hrs/day RTX 4090 RunPod inference.
+	Mode 2: Build & Bio Sprint
+	$15.00 – $22.00 / day
+	$450 – $660 / mo
+	Multi-agent Claude Code / Kimi K2 refactoring, FLUX.1 / ComfyUI rendering, and A100 80GB Evo 2 sequence modeling.
+	Mode 3: Full Godmode Ceiling
+	$30.00 / day (Hard Cap)
+	$900.00 / mo
+	Maximum parallel H100 bursts, multi-hop OpenPlanter OSINT sweeps, and full BioCommons simulation runs.
+	Mandatory GrayOps Spend Guardrails:
+1. Revenue-Indexed Cap: Keep total cloud/LLM spend at \le 12.5\%–15\% of gross monthly revenue (never exceeding your $30.00/day ceiling unless explicitly unlocked).
+2. Hard Billing Kill-Switches: Set a $30.00/day hard limit in OpenRouter API keys, configure a 15-minute idle auto-stop on all RunPod Pods (storing weights only on $0.05/GB/mo Network Storage), and bind a GCP Pub/Sub budget alert (gcloud billing budgets update) to freeze Vertex AI endpoints and fail over to local Kai / Hermes runtimes if daily burn reaches 95%.

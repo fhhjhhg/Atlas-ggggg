@@ -54,6 +54,7 @@ fun KeyboardShortcutsDialog(onDismiss: () -> Unit) {
         Pair("Ctrl + R", "Trigger manual real-time telemetry refresh"),
         Pair("Ctrl + T", "Start interactive multi-step onboarding feature tour"),
         Pair("Ctrl + D", "Toggle Demo Mode with realistic randomized historical data"),
+        Pair("Ctrl + L", "Secure workstation with BiometricPrompt lock"),
         Pair("Ctrl + Space", "Open persistent AI Assistant natural language chat"),
         Pair("?", "Display this keyboard shortcuts cheat sheet")
     )

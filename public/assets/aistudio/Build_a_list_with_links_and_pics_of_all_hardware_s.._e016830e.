@@ -1,0 +1,75 @@
+﻿1. Hardware Infrastructure & Micro-Mobility Fleet
+* Apple Mac Mini (M4 Pro / 32GB–48GB Unified Memory):
+   * Role: Primary local reasoning node for running open-weights Mixture-of-Experts (MoE) agent runtimes and local WebSocket gateways securely.
+   * Specs: 14-core CPU, 20-core GPU, unified memory architecture.
+   * Pricing & Setup: From $1,399+; 30-minute provisioning time.
+   * Link & Image: Apple Mac Mini |
+* Raspberry Pi 5 Starter Kit (8GB RAM):
+   * Role: Always-on edge gateway handling Node-RED telemetry, MQTT broker message distribution, and NFC/RFID sensor webhook hooks.
+   * Pricing & Setup: 219; 45-minute setup time.
+   * Link & Image: CanaKit Best Buy |
+   * Whizz Storm 1 E-Bike Fleet:
+   * Role: Core micro-mobility transport for urban gig sweeps, gas compliance micro-audits, and rapid interstitial radius positioning.
+   * Modifications: Fitted with Tannus Armour flat-proofing foam inserts, 15kg load-rated cargo racks, and custom 3D-printed ASA/PETG handlebar tablet mounts.
+   * EcoFlow River 2 Pro Portable Power Station:
+   * Role: Basecamp UPS-lite resilience supplying 700W–1000W continuous output for home office hubs, local Pi nodes, and rapid battery staging.
+   * Pricing & Setup: 699; 10-minute deployment.
+   * Link & Image: EcoFlow Store |
+      * Anker 737 Power Bank (140W PD 3.1):
+      * Role: Mobile micro-resilience power array (24,000mAh capacity) supplying continuous USB-C power to field smartphones, mobile edge nodes, and wearable optics during 8–10 hour shifts.
+      * Pricing & Setup: 150; immediate deployment.
+      * Link & Image: Anker Product Page |
+         * Samsung Galaxy A15 5G / Boost Summit 5G Android Nodes:
+         * Role: Mobile edge compute and telemetric capture endpoints running local containerized enclaves.
+         * BFiO NFC Smart Locks & RC522 RFID Sensors:
+         * Role: Hardware-as-a-Service (HaaS) access control utilizing NTAG215 credentials and automated check-in logging.
+2. Software, Agent Runtimes & Compute Stack
+         * OpenClaw Gateway:
+         * Role: Local-first, messaging-native agent runtime backbone managing persona identities (SOUL.md), structural rules (AGENTS.md), persistent memory (MEMORY.md), scheduled background Heartbeat turns (HEARTBEAT.md), and multi-channel messaging (Telegram, WhatsApp, Discord, Slack).
+         * License & Cost: Open Source (MIT); 15-minute install via Node.js.
+         * Link: OpenClaw GitHub
+         * OpenCode Terminal Development Engine:
+         * Role: Terminal-native coding agent built in Go using Bubble Tea TUI, featuring LSP diagnostics, instant toggle between Plan Mode (read-only) and Build Mode (read/write), and AST repository parsing.
+         * OpenLobster Hardened Daemon:
+         * Role: Hardened Go fork of OpenClaw providing sub-200ms cold starts, <30MB RAM footprint (90% reduction compared to heavy Python runtimes), GraphQL endpoints, and Neo4j graph storage.
+         * OpenShell Security Sandbox:
+         * Role: Isolated terminal execution environment enforcing container sandboxing, command permission gating, and YAML policy compliance.
+         * Kai 9000 Mobile Client & Alpine Linux Sandbox:
+         * Role: Kotlin Multiplatform mobile assistant running an integrated, rootless Alpine Linux proot sandbox (~3MB minirootfs) on Android. Executes local llama.cpp inference and offline whisper.cpp speech-to-text transcription for voice macros (;now, ;log, ;eod).
+         * Docker Engine & Compose:
+         * Role: Container isolation platform orchestrating microservices (OpenWebUI, n8n, Langfuse, Arize Phoenix, ChromaDB) mapped securely via /data/atlas_vfs/ bind mounts.
+         * n8n & Dify Workflow Engines:
+         * Role: Low-code visual workflow orchestrators translating webhook events, cron triggers, and API payloads into deterministic multi-agent tool loops.
+3. Storage, Cloud Services & Online Compute Infrastructures
+         * Google AI Pro Drive (5 TB Sovereign Vault):
+         * Role: Master object storage anchoring /Proofstack/, master CSV ledgers (ShiftLog.csv, DealLog.csv, FieldLog.csv, BuildLog.csv), and Google Colab mount points.
+         * DigitalOcean Droplet + Spaces S3:
+         * Role: Always-on cloud VPS hosting the containerized FastAPI webhook router ("One Endpoint Brain") paired with S3-compatible object storage for 3-2-1 automated nightly backups.
+         * Pricing & Setup: 12/mo (Droplet) + $5/mo (Spaces S3); 5-minute setup.
+         * Link: DigitalOcean Pricing
+            * RunPod (GPU Pods & Serverless):
+            * Role: On-demand bare-metal containerized GPU cloud mesh (billed per second with $0 egress fees) used for heavy vLLM serving, FLUX/Diffusers image rendering, and Evo 2 genomic sequence modeling.
+            * Pricing & Specs: RTX 4090 (0.74/hr), A100 80GB (1.49/hr), H100 (4.59/hr).
+               * Google Colab Pro:
+               * Role: Interactive GPU notebook environment (mounted directly to your 5 TB Google Drive via /EVO_ATLAS_VFS/) for batch VLM image triage, GraphRAG indexing, and Python pipeline compilation.
+               * OpenRouter Multi-Model Aggregator:
+               * Role: Unified API aggregator routing requests dynamically across open and closed-weights frontier models (Claude, Gemini, DeepSeek, Qwen) with automatic cost optimization.
+               * Link: OpenRouter
+4. Wearable AR/VR Edge Sensor Integration & Automated Logging
+               * AR 3-Card Visual HUD (XREAL Air 2 Ultra / Meta Quest 3 Integration):
+               * Role: Immersive field heads-up display rendering real-time operational state cards:
+               * CARD 1 (NOW): Exactly one immediate physical action (\le 12 words).
+               * CARD 2 (WHY): Predicted ArenaScore delta (ROI +2, Stability +1, Risk -1).
+               * CARD 3 (PROOF): Exact screenshot or media required and target save folder path.
+               * Bose Open-Ear Whisper Audio Scripts (\le 12 Seconds):
+               * Role: Hands-free directional audio prompts delivered via Bluetooth earpieces, structuring operational steps as: Status -> Immediate Action -> Proof Capture.
+               * Write-Ahead Logging (WAL) & Central Nervous System (cns.db):
+               * Role: On-device persistence engine committing operational subtask check-ins and GPS telemetry locally to SQLite databases prior to user confirmation or cloud sync.
+               * GhostWork Ambient Memory Compiler:
+               * Role: Background observation engine (sessionIngester.ts, extractor.ts, consolidation.ts) that watches screen activity and interaction history, compiling raw logs into permanent executable SKILL.md assets during NREM/REM sleep cycles.
+5. Presto Map & Sassie Scheduler Integration (Rapid Mobile Instashops)
+               * Geospatial Interstitial Radius Stacking:
+               * Strategy: Filling the dead-mile interstitial radius between major delivery hubs by leveraging the Presto Map and Sassie schedulers during transit loops.
+               * Dual-Photo Audit Monetization:
+               * Execution: Targeting co-located commercial properties where major fuel and retail brands (BP CX2, Shell, Marathon, regional grocery hubs) contract simultaneously with multiple agencies.
+               * Workflow: A single physical station stop hosts both a Presto compliance pin and a Sassie price/cooler audit pin. Operating via the Whizz Storm 1 e-bike allows operators to secure 25 per audit, rapidly stacking multiple micro-audits to achieve hourly yields exceeding 60/hr without incurring extra transit overhead or purchasing fuel in cans.

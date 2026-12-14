@@ -40,21 +40,194 @@
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Timestamp when widget config was created"
+          "description": "Server timestamp when widget config was created (FieldValue.serverTimestamp())"
         },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Timestamp when widget config was last modified"
+          "description": "Server timestamp when widget config was last modified (FieldValue.serverTimestamp())"
         }
       },
       "required": ["widgetId", "title", "category", "widgetType", "isEnabled", "order", "userId"]
+    },
+    "DeviceSession": {
+      "title": "DeviceSession",
+      "description": "Active or recent DashMetric device session participating in real-time telemetry sync",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "description": "Unique device session identifier matching the document ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the session owner"
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Human-readable device model or session label"
+        },
+        "platform": {
+          "type": "string",
+          "description": "Client runtime platform (e.g., android)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ONLINE", "BACKGROUND", "OFFLINE"],
+          "description": "Current synchronization connectivity state of the device session"
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "Installed application version name"
+        },
+        "lastHeartbeatAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest heartbeat (FieldValue.serverTimestamp())"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was registered (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was last updated (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["sessionId", "userId", "deviceName", "platform", "status", "appVersion", "lastHeartbeatAt", "createdAt", "updatedAt"]
+    },
+    "SyncedTelemetryEvent": {
+      "title": "SyncedTelemetryEvent",
+      "description": "Real-time telemetry event synchronized across multiple authenticated DashMetric device sessions",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "description": "Unique identifier of the telemetry event matching the document ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner"
+        },
+        "sourceSessionId": {
+          "type": "string",
+          "description": "Device session ID that originated this telemetry event"
+        },
+        "deviceLabel": {
+          "type": "string",
+          "description": "Short device label that originated this telemetry event"
+        },
+        "pillarId": {
+          "type": "string",
+          "description": "Telemetry pillar identifier"
+        },
+        "nodeName": {
+          "type": "string",
+          "description": "Originating compute or telemetry node name"
+        },
+        "message": {
+          "type": "string",
+          "description": "Telemetry event message payload"
+        },
+        "deltaImpact": {
+          "type": "string",
+          "description": "Measured operational delta or impact string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["INFO", "YIELD", "SYNC", "AUDIT"],
+          "description": "Telemetry event severity classification"
+        },
+        "clientTimestampMs": {
+          "type": "integer",
+          "description": "Client monotonic event timestamp in epoch milliseconds"
+        },
+        "timeLabel": {
+          "type": "string",
+          "description": "Formatted display timestamp label"
+        },
+        "syncedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when event synced (FieldValue.serverTimestamp())"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when event was created (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["eventId", "userId", "sourceSessionId", "deviceLabel", "pillarId", "nodeName", "message", "deltaImpact", "severity", "clientTimestampMs", "timeLabel", "syncedAt", "createdAt"]
+    },
+    "SyncedTelemetrySnapshot": {
+      "title": "SyncedTelemetrySnapshot",
+      "description": "Latest aggregated live KPI telemetry metrics synchronized across device sessions",
+      "type": "object",
+      "properties": {
+        "snapshotId": {
+          "type": "string",
+          "description": "Identifier of the snapshot (e.g., live_kpis)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner"
+        },
+        "sourceSessionId": {
+          "type": "string",
+          "description": "Device session ID that published this snapshot"
+        },
+        "grossRevenue": {
+          "type": "number",
+          "description": "Latest synchronized gross revenue trajectory metric"
+        },
+        "hoursSaved": {
+          "type": "number",
+          "description": "Latest synchronized autonomous engineering hours saved"
+        },
+        "swarmThroughput": {
+          "type": "number",
+          "description": "Latest synchronized swarm throughput ops/s"
+        },
+        "arenaScore": {
+          "type": "number",
+          "description": "Latest synchronized composite ArenaScore percentage"
+        },
+        "activeWidgetsCount": {
+          "type": "integer",
+          "description": "Active dashboard widgets count at snapshot time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when snapshot was first created (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when snapshot was last updated (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["snapshotId", "userId", "sourceSessionId", "grossRevenue", "hoursSaved", "swarmThroughput", "arenaScore", "activeWidgetsCount", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
     "/users/{userId}/widgetConfigs/{widgetId}": {
       "schema": "WidgetConfig",
       "description": "Collection of user-customized dashboard widget preferences"
+    },
+    "/users/{userId}/deviceSessions/{sessionId}": {
+      "schema": "DeviceSession",
+      "description": "Real-time registry of active and recent DashMetric device sessions per authenticated user"
+    },
+    "/users/{userId}/telemetryEvents/{eventId}": {
+      "schema": "SyncedTelemetryEvent",
+      "description": "Real-time append-only telemetry event stream synchronized across user device sessions"
+    },
+    "/users/{userId}/telemetrySnapshots/{snapshotId}": {
+      "schema": "SyncedTelemetrySnapshot",
+      "description": "Real-time aggregated KPI telemetry snapshots synchronized across user device sessions"
     }
   }
 }

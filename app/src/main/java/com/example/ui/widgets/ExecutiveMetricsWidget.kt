@@ -67,6 +67,10 @@ fun ExecutiveMetricsWidget(
         maximumFractionDigits = 0
     }
 
+    val isMasked = state.biometricSecurity.isBiometricSecurityEnabled &&
+            state.biometricSecurity.maskSensitiveFinancialsWhenLocked &&
+            state.biometricSecurity.authState != com.example.data.BiometricAuthState.AUTHENTICATED
+
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -77,8 +81,8 @@ fun ExecutiveMetricsWidget(
         ) {
             MetricCard(
                 label = "TIME-SAVED YIELD",
-                value = "${state.totalWeeklyHoursSaved.toInt()} hrs/wk",
-                subValue = "Equivalent to ${state.activeOperatorsCount} operators",
+                value = if (isMasked) "•••• hrs/wk" else "${state.totalWeeklyHoursSaved.toInt()} hrs/wk",
+                subValue = if (isMasked) "Biometric Lock Active" else "Equivalent to ${state.activeOperatorsCount} operators",
                 icon = Icons.Default.Schedule,
                 accentColor = NeonCyan,
                 badge = "2,500 HRS CAP",
@@ -89,11 +93,11 @@ fun ExecutiveMetricsWidget(
 
             MetricCard(
                 label = "GROSS REVENUE",
-                value = currencyFormat.format(state.grossAnnualRevenue),
-                subValue = "35 Beds @ $830/mo ($29k/mo)",
+                value = if (isMasked) "••••••••••" else currencyFormat.format(state.grossAnnualRevenue),
+                subValue = if (isMasked) "Biometric Scan Required" else "35 Beds @ $830/mo ($29k/mo)",
                 icon = Icons.Default.TrendingUp,
                 accentColor = NeonEmerald,
-                badge = "+3.6% CAGR",
+                badge = if (isMasked) "LOCKED" else "+3.6% CAGR",
                 modifier = Modifier
                     .weight(1f)
                     .testTag("metric_gross_rev")
@@ -106,11 +110,11 @@ fun ExecutiveMetricsWidget(
         ) {
             MetricCard(
                 label = "NET FREE CASH FLOW",
-                value = currencyFormat.format(state.netFreeCashFlow),
-                subValue = "Fixed Debt Service $33,564/yr",
+                value = if (isMasked) "••••••••••" else currencyFormat.format(state.netFreeCashFlow),
+                subValue = if (isMasked) "Biometric Scan Required" else "Fixed Debt Service $33,564/yr",
                 icon = Icons.Default.AccountBalance,
                 accentColor = NeonViolet,
-                badge = "DSCR >= 3.5x",
+                badge = if (isMasked) "LOCKED" else "DSCR >= 3.5x",
                 modifier = Modifier
                     .weight(1f)
                     .testTag("metric_cash_flow")

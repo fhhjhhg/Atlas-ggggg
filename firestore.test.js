@@ -93,3 +93,152 @@ test("Authenticated user: cannot write invalid widget config", async () => {
     })
   );
 });
+
+const nowTs = () => new Date(Date.now() - 1000);
+
+test("DeviceSessions: owner can create, update heartbeat, and list; unauthenticated & cross-user fail", async () => {
+  const unauthDb = testEnv.unauthenticatedContext().firestore();
+  await assertFails(unauthDb.collection("users").doc(ALICE_UID).collection("deviceSessions").get());
+
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const aliceSessionRef = aliceDb.collection("users").doc(ALICE_UID).collection("deviceSessions").doc("sess_pixel_9");
+
+  await assertSucceeds(
+    aliceSessionRef.set({
+      sessionId: "sess_pixel_9",
+      userId: ALICE_UID,
+      deviceName: "Pixel 9 Pro",
+      platform: "android",
+      status: "ONLINE",
+      appVersion: "1.0",
+      lastHeartbeatAt: nowTs(),
+      createdAt: nowTs(),
+      updatedAt: nowTs(),
+    })
+  );
+
+  // Valid partial update of heartbeat + status
+  await assertSucceeds(
+    aliceSessionRef.update({
+      status: "BACKGROUND",
+      lastHeartbeatAt: nowTs(),
+      updatedAt: nowTs(),
+    })
+  );
+
+  // Ghost field & invalid status must fail
+  await assertFails(
+    aliceSessionRef.update({
+      status: "HACKED",
+      updatedAt: nowTs(),
+    })
+  );
+  await assertFails(
+    aliceSessionRef.update({
+      isAdmin: true,
+      updatedAt: nowTs(),
+    })
+  );
+
+  // Cross-user access must fail
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("deviceSessions").doc("sess_pixel_9").get());
+  await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("deviceSessions").get());
+});
+
+test("TelemetryEvents: owner can create and list immutable telemetry events; update & cross-user fail", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const aliceEventRef = aliceDb.collection("users").doc(ALICE_UID).collection("telemetryEvents").doc("evt_sync_01");
+
+  await assertSucceeds(
+    aliceEventRef.set({
+      eventId: "evt_sync_01",
+      userId: ALICE_UID,
+      sourceSessionId: "sess_pixel_9",
+      deviceLabel: "Pixel 9 Pro",
+      pillarId: "sync_mesh",
+      nodeName: "SyncNode-01",
+      message: "Telemetry checkpoint broadcast across sessions",
+      deltaImpact: "+14.2 ops/s",
+      severity: "SYNC",
+      clientTimestampMs: 1763200000000,
+      timeLabel: "03:30:00",
+      syncedAt: nowTs(),
+      createdAt: nowTs(),
+    })
+  );
+
+  // Telemetry events are append-only: client update must fail
+  await assertFails(
+    aliceEventRef.update({
+      message: "Tampered message",
+    })
+  );
+
+  await assertSucceeds(aliceDb.collection("users").doc(ALICE_UID).collection("telemetryEvents").get());
+
+  // Cross-user read & write fail
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("telemetryEvents").get());
+  await assertFails(
+    bobDb.collection("users").doc(ALICE_UID).collection("telemetryEvents").doc("evt_spoof").set({
+      eventId: "evt_spoof",
+      userId: BOB_UID,
+      sourceSessionId: "sess_bob",
+      deviceLabel: "Bob Phone",
+      pillarId: "spoof",
+      nodeName: "Spoof",
+      message: "Spoofed event",
+      deltaImpact: "0",
+      severity: "INFO",
+      clientTimestampMs: 1763200000000,
+      timeLabel: "03:30:00",
+      syncedAt: nowTs(),
+      createdAt: nowTs(),
+    })
+  );
+});
+
+test("TelemetrySnapshots: owner can create and update live KPI snapshots; invalid bounds & cross-user fail", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const snapRef = aliceDb.collection("users").doc(ALICE_UID).collection("telemetrySnapshots").doc("live_kpis");
+
+  await assertSucceeds(
+    snapRef.set({
+      snapshotId: "live_kpis",
+      userId: ALICE_UID,
+      sourceSessionId: "sess_pixel_9",
+      grossRevenue: 148200.5,
+      hoursSaved: 42.6,
+      swarmThroughput: 88.4,
+      arenaScore: 96.2,
+      activeWidgetsCount: 8,
+      createdAt: nowTs(),
+      updatedAt: nowTs(),
+    })
+  );
+
+  await assertSucceeds(
+    snapRef.update({
+      sourceSessionId: "sess_tablet_02",
+      grossRevenue: 149500.0,
+      hoursSaved: 43.1,
+      swarmThroughput: 91.0,
+      arenaScore: 96.8,
+      activeWidgetsCount: 9,
+      updatedAt: nowTs(),
+    })
+  );
+
+  // ArenaScore out of bounds (>100) must fail
+  await assertFails(
+    snapRef.update({
+      arenaScore: 150.0,
+      updatedAt: nowTs(),
+    })
+  );
+
+  // Cross-user access fails
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("telemetrySnapshots").doc("live_kpis").get());
+});

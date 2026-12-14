@@ -1,0 +1,19 @@
+﻿Here's the comprehensive 100TB hybrid storage architecture integrating local offline ZFS arrays with online cloud S3 object storage mirrors.
+Local Offline Storage Architecture (100TB ZFS Array)
+Building a local 100TB usable offline storage array gives you absolute data sovereignty, high-speed local throughput, and zero recurring monthly fees.
+* Drive Configuration: Deploy 6x to 8x 20TB or 22TB enterprise SATA hard drives (such as Seagate Exos or WD Ultrastar). Configure them in a RAIDZ2 pool (ZFS double-parity RAID) to secure roughly 100TiB to 105TiB usable capacity with dual-drive failure protection.
+* Host Bus Adapter (HBA): Use an LSI SAS HBA card pre-flashed to IT mode to allow direct operating system pass-through without hardware RAID overhead. Link drives using internal high-speed SAS-to-SATA breakout cables.
+* Chassis & Power: House the array in a modular full-tower chassis (like the Fractal Define 7 XL) or a 4U rackmount case equipped with a 500W+ 80 Plus Gold power supply and dedicated cooling fans to maintain safe operational temperatures.
+* File System & Caching: Run Ubuntu Server with OpenZFS. Allocate 32GB to 64GB of ECC RAM for the Adaptive Replacement Cache (ARC) to speed up frequent file lookups without needing complex SSD metadata vdevs.
+Online Cloud Storage Architecture (100TB S3 Object Storage)
+Scaling online cloud storage to 100TB requires balancing retrieval speed against long-term subscription costs.
+* Backblaze B2: Offers high-performance S3-compatible cloud storage starting at $6.95 per TB per month (~$695/month for 100TB) with free egress up to 3x your average monthly storage.
+* Wasabi Hot Cloud Storage: Priced around $6.98 per TB per month (~$698/month for 100TB) with zero egress or API request fees, making it ideal for frequent data synchronization.
+* AWS S3 Glacier / Infrequent Access: Excellent for deep archival backups, with storage tiers dropping to $0.004 to $0.0125 per TB/mo, though retrieval fees apply when pulling data back down.
+* Cloudflare R2: Charges $0.015 per GB/mo with zero egress fees, eliminating unexpected bandwidth penalties during heavy multi-agent sync loops.
+Hybrid Synchronization & Nightly Mirroring Pipeline
+To bridge your local offline array with online cloud buckets, configure an automated mirroring pipeline:
+1. rclone Configuration: Set up rclone on your local server node to mount and sync your local ZFS datasets directly to your S3-compatible cloud bucket (e.g., Backblaze B2 or Wasabi).
+2. Nightly Cron Sync: Schedule automated background sync tasks during off-peak hours (e.g., 2:00 AM) to push incremental changes, raw media payloads, and proof ledgers to the cloud.
+3. Object Versioning: Enable versioning policies on your cloud bucket to prevent accidental data overwrites or ransomware corruption.
+Want me to generate the exact rclone config template and cron script for automating your 100TB hybrid backup workflow?

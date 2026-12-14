@@ -1,0 +1,254 @@
+﻿OpenTelemetry & OpenInference Observability Layer
+Adding OpenTelemetry (OTel) and OpenInference upgrades your Sovereign Digital Twin and multi-agent mesh from opaque, stochastic loops into fully auditable, deterministic execution pipelines. Rather than relying on brittle manual log scripts in deprecated tools like Termux or QPython, every LLM call, RAG retrieval, MCP tool invocation, and sub-agent handoff emits standardized, vendor-neutral telemetry.
+Observability Layer
+	Core Architectural Role
+	Key Standards, Primitives & Payloads
+	OpenTelemetry (OTel)
+	Transport, context propagation, span hierarchies, metrics, and logs across distributed runtimes.
+	Trace IDs, parent-child spans, W3C traceparent baggage, OTLP (gRPC :4317 / HTTP :4318), and the OTel Collector.
+	OpenInference
+	AI-native semantic conventions, attribute schemas, and auto-instrumentors built directly on top of OTel.
+	Span kinds (LLM, AGENT, TOOL, RETRIEVER, EMBEDDING, RERANKER, GUARDRAIL, CHAIN) and standard attributes (openinference.span.kind, llm.model_name, llm.input_messages, llm.token_count.prompt, llm.token_count.completion, llm.token_count.total).
+	Strategic Benefits Across Your Edge-to-Cloud Stack
+* Zero Vendor Lock-In (Instrument Once, Route Anywhere): Because OpenInference emits standard OTel spans, you instrument your FastAPI "One Endpoint Brain" and agent pipelines once and dual-pipe traces simultaneously to Arize Phoenix, Langfuse, Opik / Langtrace, SigNoz, or Dynatrace without touching application code.
+* Granular Multi-Agent & MCP Debugging: In recursive OpenPlanter, OpenClaw, CrewAI, and DSPy workflows, a single intent fans out into dozens of nested calls. OpenInference decomposes black-box reasoning trees so you can pinpoint exact failure points—whether a LightRAG query missed its target chunk, an MCP tool received malformed JSON arguments, or a ReAct loop stalled.
+* Token Economics & Spend Guardrails: Aggregating llm.token_count.* across your tiered router (local llama.cpp / LiteRT-LM at $0 vs. OpenRouter, Vertex AI, and Kimi K2) tracks cost attribution per persona (BioReport, BioClaw, BioProactive, BioQC) and enforces strict monthly budget ceilings.
+* Closed-Loop Self-Correction: Structured error spans feed directly into Reflector-Curator (DeltaBatch), DSPy (MIPROv2 / dspy.Assert), and TextGrad optimization loops to automatically patch prompt drift.
+Updated Top 30 Stack: OTel, OpenInference, Agentic RAG, MCP & Digital Twin
+This updated 30-item stack retires legacy point tools (Termux, QPython, Tasker, static Obsidian/Notion note silos) and integrates OpenTelemetry and OpenInference across your TCL 50 XL NXTPAPER 5G edge node (Android 15, Dimensity 6300, 6 GB physical + 6 GB virtual RAM) and your cloud/desktop Docker mesh.
+Pillar 1: Observability Core — OpenTelemetry & OpenInference (1–6)
+1. OpenTelemetry SDKs & OTLP Exporters (opentelemetry-api, opentelemetry-sdk, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-grpc)
+   * Role: Core distributed tracing, metrics, and log propagation across Python (FastAPI/DSPy), Go (OpenCode/OpenLobster), and TypeScript (OpenClaw/Mastra) runtimes.
+2. OpenInference Python Auto-Instrumentors (openinference-instrumentation-dspy, -litellm, -fastapi, -openai, -langchain, -llama-index, -agno)
+   * Role: Zero-boilerplate wrapping of DSPy predictors, LiteLLM model routers, FastAPI endpoints, and agent frameworks into AI-native semantic spans.
+3. OpenInference Go & Cross-Framework Span Processors (openinference-instrumentation-go, openinference-instrumentation-openlit, openinference-instrumentation-openllmetry)
+   * Role: Instruments Go-native agents (OpenCode, Anthropic/OpenAI Go SDKs) and normalizes spans emitted by third-party OpenLLMetry/OpenLIT tools into unified OpenInference schemas.
+4. OpenTelemetry Collector (otel/opentelemetry-collector-contrib + custom ocb edge binary)
+   * Role: Central telemetry router (otel-collector-config.yaml) handling memory_limiter protection, batching, PII/secret masking (OPENINFERENCE_HIDE_*), offline disk buffering, and multi-backend fan-out.
+5. Arize Phoenix (Self-Hosted Docker / Local Eval UI — Port 6006)
+   * Role: Native OpenInference trace viewer, embedding cluster visualizer, and automated LLM-as-a-Judge evaluator for RAG retrieval relevance and hallucination detection.
+6. Langfuse + Opik / Langtrace (Self-Hosted Docker — Port 3000)
+   * Role: Production LLMOps trace sink (/api/otel/v1/traces), versioned prompt registry, and granular token-cost ledger across multi-agent swarms.
+Pillar 2: Sovereign Runtimes, Sandboxes & Mobile Edge APKs (7–12)
+1. OpenClaw (evoclaw) — Local-first, messaging-native personal AgentOS gateway bridging Telegram, Discord, Matrix, and WhatsApp via SOUL.md, AGENTS.md, MEMORY.md, and scheduled HEARTBEAT.md turns.
+2. OpenCode (evocoding) — Inside Horus — Go/TUI terminal coding agent with Language Server Protocol (LSP) diagnostics, Plan/Build modes, and per-step Git undo running inside your installed Horus Linux terminal (replacing Termux).
+3. OpenShell & Docker / PRoot Enclaves — Policy-enforced POSIX security sandboxes mapped to /data/atlas_vfs/ isolating code execution and blocking unauthorized host filesystem mutations.
+4. OpenHands + Agno (AgentOS) + Pydantic AI — Autonomous multi-file software engineering agent (OpenHands), high-throughput ASGI agent runtime (Agno), and type-safe structured output validation (Pydantic AI).
+5. Knotwork & Switchboard (F-Droid — in your AI Chat list) — Native Android human-in-the-loop agent runner (Knotwork: "asks before it acts") paired with a multi-account offline-capable LibreChat client (Switchboard).
+6. Obtainium (F-Droid / GitHub) — Direct GitHub Releases APK updater keeping Kai 9000, Horus, PocketClaw, and edge inference builds current without store lag.
+Pillar 3: Agentic RAG, Semantic Memory & Prompt Optimization (13–18)
+1. LightRAG + ChromaDB / FAISS + pgvector (evolinks) — Hybrid knowledge-graph and vector retrieval (Chunk -> embed -> retrieve -> rerank -> cite) with Leiden community clustering and OpenInference RETRIEVER/RERANKER span tracing.
+2. OntologyRAG / DiRAG + Neo4j + HyperRAG — Dictionary-infused and ontology-grounded GraphRAG (UMLS, BioBERT embeddings, hyperbolic hierarchy embeddings) resolving cross-document entities without hallucination.
+3. NotebookLM (NotebookLLM) — Source-grounded research and synthesis hub transforming dense playbooks, zoning/legal docs, and system specs into structured briefs, visual decks, and audio overviews.
+4. OpenWebUI (evo-openwebui) — Self-hosted multi-model command cockpit supporting @ model routing, response merging, A2UI cards, and mounted RAG collections.
+5. BrainRepo PARA + Syncthing-Fork + WAL State Engine — P2P file-native memory mesh syncing /data/atlas_vfs/ and /Proofstack/ with Write-Ahead Logging (WAL) to flush SESSION-STATE.md before context compaction.
+6. DSPy (MIPROv2 / dspy.Assert) + TextGrad + EvoAgentX + OrcaReplay — Programmatic prompt compilation, textual gradient descent, offline traffic replay (OrcaReplay), and self-evolving playbooks.
+Pillar 4: MCP Servers, Inter-Agent Protocols & Compute Routers (19–23)
+1. mcp + fastmcp + uv (Model Context Protocol v1.0) — JSON-RPC 2.0 tool servers exposing filesystem, SQLite Central Nervous System (cns.db), GitHub, PostGIS, and device sensors with lazy schema discovery (search_tools).
+2. A2A (/.well-known/agent-card.json) & A2C / A2UI Protocols — Agent-to-Agent discovery/delegation, Agent-to-Compute cloud GPU bursting (Google Colab L4/A100, Kaggle, RunPod, Binder), and Agent-to-User Interface 3-Card HUD rendering (NOW / WHY / PROOF).
+3. LiteLLM + OpenRouter Arbitrageur (Tiered Dispatcher) — Unified OpenAI-compatible proxy routing low-complexity tasks to local $0 models and complex synthesis to frontier models (Gemini, Claude, Kimi K2) with automatic OpenInference tracing.
+4. Google AI Edge Gallery (LiteRT-LM) — Official Google edge runtime for hardware-accelerated multimodal Gemma inference and offline Mobile Actions.
+5. FastAPI "One Endpoint Brain" (evo-one-endpoint-brain) — Centralized containerized webhook router (/log, /score, /underwrite, /whisper, /cards, /v1/dspy/execute) instrumented with FastAPIInstrumentor.
+Pillar 5: Edge Models, Digital Twin Builders & AI Diet/Fitness APKs (24–30)
+1. Gemma 4 E2B / E4B (.litertlm / GGUF Q4_K_M) — Primary on-device multimodal foundation model sized safely within your TCL 50 XL's 6 GB physical RAM ceiling.
+2. Qwen2.5-VL-3B-Instruct (Q4_K_M + mmproj) — Compact edge Vision-Language Model for screenshot parsing, receipt/proof OCR, and spatial field inspection.
+3. Qwen2.5-Coder-1.5B & Whisper base.en GGML — Sub-second offline code/JSON synthesis and zero-cloud voice macro transcription (;now, ;log, ;eod).
+4. Digital Twin Builder (CTLab-ITMO/DigitalTwinBuilder & PyChrono) — Multi-agent orchestrator (Nemotron-Orchestrator-8B + Struct-SQL) converting specs into relational telemetry schemas, simulation modules, RTSP/ONVIF streams, and fail-closed anomaly detectors.
+5. Evo Bio Atlas & Evo 2 / BioNeMo (evobiocommons) — Living biometric and consciousness digital twin correlating physiological telemetry (sleep, stress, biometrics) with genomic/molecular foundation models (Evo 2, PySCF, MACE).
+6. OpenPlanter Recursive Engine & Godmode ArenaScore — Multi-hop entity resolution and evidence-chain builder scored via \text{ArenaScore} = 0.30(\text{ROI}) + 0.25(\text{Stability}) + 0.15(\text{Safety}) + 0.15(\text{Proof}) + 0.15(\text{Shipping}).
+7. n8n + Dify.ai + Chompass + Waistline + Solo Forge + wger (F-Droid) — Event-driven webhook/RAG workflow engines paired with ad-free, offline-capable AI meal logging (Chompass), barcode nutrition tracking (Waistline CSV/JSON export for MCP ingestion), fasting/macro tracking (Solo Forge), and workout management (wger + your installed FitBuddy).
+Edge-to-Gateway Telemetry Topology (TCL 50 XL \rightarrow Cloud/Desktop Hub)
+Running a full telemetry collector on a 6 GB RAM smartphone risks memory pressure if unbounded. Use an Edge-to-Gateway topology so your mobile node stays lean while your Docker hub captures 100% of traces:
+┌─────────────────────────────────────────────────────────────────────────┐
+│ MOBILE EDGE NODE: TCL 50 XL NXTPAPER 5G (6 GB Physical RAM + A2 SD)     │
+│  • Runtimes: Kai 9000, Hermes Mobile, Horus (OpenCode), Agent / LiteRT  │
+│  • OTel SDK: Head-based sampling (25%) + local disk WAL queue on SD     │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                   │ OTLP HTTP/Protobuf (:4318)
+                                   │ (Buffered offline; synced on Wi-Fi)
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ CENTRAL TELEMETRY GATEWAY (Docker Mesh / VPS / Desktop)                 │
+│  • OpenTelemetry Collector (otel-collector-config.yaml)                 │
+│    └─► memory_limiter ─► batch ─► multi-backend fan-out                 │
+└──────────────────┬──────────────────────────────────┬───────────────────┘
+                  │                                  │
+                  ▼                                  ▼
+┌──────────────────────────────────┐ ┌────────────────────────────────────┐
+│ ARIZE PHOENIX (:6006)            │ │ LANGFUSE (:3000/api/otel/v1/traces)│
+│ • OpenInference Span Explorer    │ │ • Token Economics & Cost Ceilings  │
+│ • RAG Embedding & Eval Metrics   │ │ • Prompt Versioning & Audit Logs   │
+└──────────────────────────────────┘ └────────────────────────────────────┘
+
+* Mobile Edge Guardrails: Set OTEL_TRACES_SAMPLER=parentbased_traceidratio with OTEL_TRACES_SAMPLER_ARG=0.25 (25% sampling) on routine mobile edge calls—or 1.0 only on errors/tool invocations—and point the OTLP exporter to a local disk-backed queue on your A2 MicroSD card so offline shifts never drop spans or bloat RAM.
+Production Implementation Blueprints
+1. Python Dependencies (requirements.txt) & .env Configuration
+# Core OpenTelemetry Transport & SDK
+opentelemetry-api>=1.27.0
+opentelemetry-sdk>=1.27.0
+opentelemetry-exporter-otlp-proto-http>=1.27.0
+opentelemetry-exporter-otlp-proto-grpc>=1.27.0
+
+# OpenInference AI Semantic Conventions & Auto-Instrumentors
+openinference-semantic-conventions>=0.1.12
+openinference-instrumentation>=0.1.18
+openinference-instrumentation-fastapi>=0.1.2
+openinference-instrumentation-dspy>=0.1.50
+openinference-instrumentation-litellm>=0.1.54
+openinference-instrumentation-openai>=0.1.18
+openinference-instrumentation-langchain>=0.1.30
+
+# --- OpenTelemetry & OpenInference Runtime Variables ---
+OTEL_SERVICE_NAME=evo-one-endpoint-brain
+OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
+OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://otel-collector:4318/v1/traces
+OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true
+OPENINFERENCE_ENABLE_GENAI_SEMCONV=true
+
+# Optional: Mask sensitive biometric/personal Twin payloads before cloud export
+OPENINFERENCE_HIDE_INPUTS=false
+OPENINFERENCE_HIDE_OUTPUTS=false
+
+(Environment variable and dependency specifications derived from.)
+2. Traced FastAPI + DSPy + LiteLLM + MCP Pipeline (kai_mesh_pipeline.py)
+Order-of-Execution Rule: Always initialize TracerProvider and call .instrument() before importing dspy, litellm, or LLM client libraries so every predictor and router call is intercepted.
+import os
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+# 1. Initialize OpenTelemetry & OpenInference BEFORE importing DSPy/LiteLLM
+from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from openinference.semconv.trace import SpanAttributes, OpenInferenceSpanKindValues
+from openinference.instrumentation.dspy import DSPyInstrumentor
+from openinference.instrumentation.litellm import LiteLLMInstrumentor
+from openinference.instrumentation.fastapi import FastAPIInstrumentor
+
+resource = Resource.create({"service.name": os.getenv("OTEL_SERVICE_NAME", "kai-dspy-mesh-node")})
+tracer_provider = TracerProvider(resource=resource)
+trace.set_tracer_provider(tracer_provider)
+
+otlp_endpoint = os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "http://otel-collector:4318/v1/traces")
+tracer_provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=otlp_endpoint)))
+
+# Activate OpenInference Auto-Instrumentors
+DSPyInstrumentor().instrument(tracer_provider=tracer_provider)
+LiteLLMInstrumentor().instrument(tracer_provider=tracer_provider)
+tracer = trace.get_tracer(__name__)
+
+# 2. Import DSPy & Configure Local/Hybrid LM
+import dspy
+
+lm = dspy.LM(
+   model="openai/qwen2.5-coder-1.5b",
+   api_base=os.getenv("LOCAL_INFERENCE_URL", "http://127.0.0.1:8080/v1"),
+   api_key="local-node",
+   max_tokens=1024,
+)
+dspy.configure(lm=lm)
+
+class TwinActionSignature(dspy.Signature):
+   """Synthesize VFS memory and biometric context into a validated MCP tool payload."""
+   vfs_context: str = dspy.InputField(desc="Retrieved LightRAG / Bio Atlas context")
+   target_persona: str = dspy.InputField(desc="BioReport, BioClaw, BioProactive, or BioQC")
+   intent: str = dspy.InputField(desc="Operator intent or macro trigger")
+   mcp_tool_call: str = dspy.OutputField(desc="Strict JSON-RPC 2.0 MCP payload")
+
+class SovereignTwinRouter(dspy.Module):
+   def __init__(self):
+       super().__init__()
+       self.planner = dspy.ChainOfThought(TwinActionSignature)
+
+   def forward(self, vfs_context: str, target_persona: str, intent: str):
+       # Wrap custom RAG/MCP stages with explicit OpenInference Span Kinds
+       with tracer.start_as_current_span("lightrag.retrieve_vfs") as span:
+           span.set_attribute(SpanAttributes.OPENINFERENCE_SPAN_KIND, OpenInferenceSpanKindValues.RETRIEVER.value)
+           span.set_attribute(SpanAttributes.INPUT_VALUE, intent)
+           enriched_context = f"[VFS-GROUNDED] {vfs_context}"
+           span.set_attribute(SpanAttributes.OUTPUT_VALUE, enriched_context)
+
+       return self.planner(
+           vfs_context=enriched_context,
+           target_persona=target_persona,
+           intent=intent,
+       )
+
+app = FastAPI(title="One Endpoint Brain — OTel + OpenInference Traced")
+FastAPIInstrumentor.instrument_app(app, tracer_provider=tracer_provider)
+router_module = SovereignTwinRouter()
+
+class ExecutionRequest(BaseModel):
+   vfs_context: str
+   target_persona: str = "BioClaw"
+   intent: str
+
+@app.post("/v1/dspy/execute")
+def execute_traced_intent(req: ExecutionRequest):
+   try:
+       with tracer.start_as_current_span("agent.sovereign_dispatch") as agent_span:
+           agent_span.set_attribute(SpanAttributes.OPENINFERENCE_SPAN_KIND, OpenInferenceSpanKindValues.AGENT.value)
+           agent_span.set_attribute("evo.persona", req.target_persona)
+           result = router_module(
+               vfs_context=req.vfs_context,
+               target_persona=req.target_persona,
+               intent=req.intent,
+           )
+           return {"status": "success", "persona": req.target_persona, "mcp_tool_call": result.mcp_tool_call}
+   except Exception as exc:
+       raise HTTPException(status_code=500, detail=str(exc))
+
+(Pipeline structure adapted from.)
+3. Multi-Backend otel-collector-config.yaml (Fan-Out to Arize Phoenix + Langfuse)
+receivers:
+ otlp:
+   protocols:
+     grpc:
+       endpoint: 0.0.0.0:4317
+     http:
+       endpoint: 0.0.0.0:4318
+
+processors:
+ memory_limiter:
+   check_interval: 1s
+   limit_percentage: 80
+   spike_limit_percentage: 20
+ batch:
+   send_batch_size: 4096
+   timeout: 1s
+   send_batch_max_size: 8192
+
+exporters:
+ # Primary AI Trace & Eval Console: Arize Phoenix (Native OpenInference)
+ otlphttp/phoenix:
+   endpoint: "http://arize-phoenix:6006/v1/traces"
+   tls:
+     insecure: true
+
+ # Secondary LLMOps & Token Cost Ledger: Langfuse
+ otlphttp/langfuse:
+   endpoint: "http://langfuse-server:3000/api/otel/v1/traces"
+   headers:
+     Authorization: "Basic ${LANGFUSE_OTEL_AUTH_B64}"
+   tls:
+     insecure: true
+
+ debug:
+   verbosity: basic
+
+service:
+ pipelines:
+   traces:
+     receivers: [otlp]
+     processors: [memory_limiter, batch]
+     exporters: [otlphttp/phoenix, otlphttp/langfuse, debug]
+
+(Collector configuration adapted from.)
+Governance Rule for AGENTS.md, SKILL.md & NotebookLM
+Drop this directive into your system instructions and repo AGENTS.md so every future generated service, skill, or agent workflow enforces OpenTelemetry + OpenInference automatically:
+## OBSERVABILITY & LEGACY DECOMMISSIONING MANDATE
+1. NO LEGACY AUTOMATION: Never generate Termux, QPython, Tasker, or flat-file regex scripts. Route all execution through MCP servers, OpenCode/Horus, and OpenClaw workflows[span_107](start_span)[span_107](end_span)[span_108](start_span)[span_108](end_span)[span_109](start_span)[span_109](end_span).
+2. MANDATORY OTEL + OPENINFERENCE: Every FastAPI endpoint, DSPy module, LiteLLM router, Agentic RAG retriever, and MCP tool server must initialize an OpenTelemetry TracerProvider and OpenInference auto-instrumentors before framework imports, exporting OTLP HTTP/protobuf traces to the central OTel Collector[span_110](start_span)[span_110](end_span).
+3. EVIDENCE & COST AUDIT: Flag any pipeline lacking OpenInference span kinds (`AGENT`, `LLM`, `RETRIEVER`, `TOOL`) or token cost attribution as a failed Merge-Readiness Pack (`MRP`)[span_111](start_span)[span_111](end_span)[span_112](start_span)[span_112](end_span).

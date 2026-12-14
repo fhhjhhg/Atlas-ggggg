@@ -1,0 +1,100 @@
+﻿SKU: EVO-GODMODE-EVOFINANCE-STACK-30DAY-20261114-R01 | Project: EVO_GODMODE | Lanes: evofinance, evorouting, evobiocommons, evograyops | Daily Ceiling: $0.00 – $30.00/day | Month 1 Credit Envelope: $300.00 GCP Credits
+Operating on an elastic $0.00 to $30.00/day spending envelope ($900.00/month theoretical maximum at full daily burst, subsidized in Month 1 by $300.00 in Google Cloud Platform startup credits) unifies your mobile edge cockpit, containerized software services, cloud GPU bursting, multi-model API token routing, and open-science publishing pipeline without incurring out-of-pocket infrastructure debt. Routine offline shifts run at $0.00/day on your existing Android node, while heavy multi-agent synthesis, VLM batch triage, and BioCommons genomic runs burst dynamically up to $30.00/day before automated Pub/Sub and local rate-limiter kill-switches engage.
+1. Master 30/Day Infrastructure, Software, Compute & Token Allocation Matrix
+Domain & Layer
+	Integrated Tools & Platforms
+	Daily Spend Rate
+	Monthly / Outlay Structure
+	Funding Mechanism & Operational Role
+	Hardware (Edge Node)
+	TCL 50 XL NXTPAPER 5G (6 GB + 6 GB RAM, 128 GB storage); optional clip mic
+	$0.00/day
+	$0.00 (Existing phone; 40 optional mic)
+	Active field telemetry and UI driver; heavy hardware (Anker 737, EcoFlow, 3D printer, XREAL, Mac Mini) deferred to Month 3+.
+	Mobile APKs & Repo
+	F-Droid, Kai 9000 APK, Hermes Mobile APK, Horus, Knotwork, Switchboard
+	$0.00/day
+	$0.00 (Open Source / MIT / GPL)
+	F-Droid acts strictly as a verified APK channel (retiring Termux/Tasker); Kai runs Alpine proot (~3 MB), while Hermes runs 40+ MCP tools.
+	Software & Containers
+	Docker Engine & Compose, FastAPI ("One Endpoint Brain"), OpenWebUI, OpenClaw, OpenCode, Tailscale
+	$0.00 – $0.55/day
+	$0.00 local / 17/mo optional VPS
+	Isolated microservice containers (/log, /score, /underwrite, /whisper, /cards), multi-model chat UI, and zero-config mesh VPN.
+	Storage & Open Science
+	Google Drive (5 TB), GitHub, Zenodo, OSF, DigitalOcean Spaces (S3)
+	$0.00 – $0.17/day
+	Bundled in Google AI Pro + $0 GitHub/Zenodo/OSF ($5/mo optional S3)
+	"Upload-first" /Proofstack/ vault, GitHub Actions CI/CD, and DOI-stamped archival releases (GitHub -> OSF -> Zenodo).
+	Compute & GPU Burst
+	Google Colab, Kaggle, Binder (mybinder.org), RunPod (Serverless / Pods)
+	$0.00 – $8.00/day
+	$0.00 Free Tiers / $9.99/mo Colab Pro / Pay-per-sec RunPod
+	Elastic T4/L4/A100/H100 bursting for VLM triage, Diffusers, BioCommons, and zero-install reproducible Jupyter notebooks.
+	Cloud AI Subscriptions
+	Google AI Pro (Gemini Pro + NotebookLM Pro + 5 TB Drive) + Claude Pro (Claude Code & Cowork)
+	$1.33/day (Fixed amortized)
+	$19.99/mo (Google AI Pro) + $20.00/mo (Claude Pro)
+	Absorbs interactive multimodal reasoning, source-grounded RAG briefs, and terminal coding sessions so API credits stay untouched.
+	API Tokens & LLMs
+	Vertex AI, Google AI Studio, Claude API (Haiku/Sonnet/Opus 5.5), OpenRouter, Kimi K2, EvoGPT
+	$0.00 – $20.00/day
+	$300.00 GCP Credit (Month 1) + 600/mo elastic API cap
+	Programmatic webhooks, DSPy/GEPA optimization, Batch API runs (50% off), and tiered cost-arbitrage routing.
+	BioCommons & Telemetry
+	BioCommons (evobiocommons), Evo 2 / BioNeMo NIM, BigQuery, Arize Phoenix, Langfuse
+	$0.00 – $1.30/day
+	Covered by $300 GCP Credit + self-hosted Docker OTel sinks
+	Multi-omics harmonization, UMLS/OntologyRAG indexing, BigQuery biometric/shift warehousing, and OpenInference trace auditing.
+	TOTAL ELASTIC ENVELOPE
+	Full Sovereign Edge-to-Cloud Stack
+	$1.33 – $30.00/day
+	~62/mo cash + $300 GCP Credits (Month 1)
+	Hard-capped at $30.00/day via GCP Pub/Sub billing alerts and local opencode.json / .env circuit breakers.
+	2. Deep-Dive Architectural Integration Across Every Stack Pillar
+A. Mobile Edge Cockpit, Hardware Safeguards & F-Droid APK Layer
+* Hardware Allocation & OOM Protection: Your TCL 50 XL NXTPAPER 5G (Android 15, MediaTek Dimensity 6300, 6 GB physical RAM + 6 GB virtual RAM expansion, 128 GB internal storage) operates strictly as a field telemetry capture node and UI driver. To prevent Android's Low Memory Killer from terminating background agents, enforce a local active memory footprint cap below 1.5 GB, deferring any 1 TB–2 TB A2 microSD card purchase until internal storage fills and eliminating premature hardware outlays (Anker 737, EcoFlow, 3D printing, XR glasses) until Month 3+.
+* F-Droid Verified Distribution (Legacy Apps Retired): Legacy automation utilities (Termux and Tasker) are permanently deprecated. F-Droid is retained exclusively as a verified, open-source APK repository to install and update modern cross-platform agent clients.
+* Kai 9000 APK: Cross-platform Kotlin Multiplatform client running an integrated, rootless Alpine Linux proot sandbox (~3 MB minirootfs) alongside persistent SOUL.md / MEMORY.md files, on-device LiteRT / llama.cpp inference (\le 3\text{B} quantized models), and offline whisper.cpp audio transcription for ;now, ;log, and ;eod voice macros.
+* Hermes Mobile / Hermes Agent APK: Nous Research's self-improving agent runtime equipped with 40+ built-in tools, persistent cross-session memory, native Model Context Protocol (MCP stdio/SSE/HTTP) bridging, and autonomous SKILL.md synthesis from execution logs.
+* Local SQLite CNS Buffering: Both mobile clients write GPS traces, biometric logs, and shift triggers to lightweight local SQLite Central Nervous System (cns.db) buffers before asynchronously syncing payloads to your cloud gateway.
+B. Software, Docker Containers, Storage & Version Control Spine
+* Docker Engine & Compose Microservices: Containerizes your FastAPI "One Endpoint Brain" (/log, /score, /underwrite, /whisper, /cards), OpenWebUI multi-model cockpit, Arize Phoenix / Langfuse OpenTelemetry collectors, and isolated DockerInterpreterToolkit code sandboxes. Bind-mounting /data/atlas_vfs/ bridges containerized tools directly to persistent storage without dependency conflicts.
+* Storage Spine ("Upload-First" Protocol): Your Google AI Pro ($19.99/mo) upgrade expands Google Drive storage to 5 TB, anchoring your primary /Proofstack/ archive, master CSV ledgers (ShiftLog.csv, FieldLog.csv, BuildLog.csv, DealLog.csv), and Colab mount points. An optional $5/mo DigitalOcean Spaces (S3-compatible) bucket provides automated nightly 3-2-1 backup replication.
+* GitHub (centaur-ops / evo-atlas): Serves as your immutable version-control backbone, executing automated linting, structural test verification (Merge-Readiness Packs), secret scanning, and release webhooks via GitHub Actions.
+C. Cloud LLMs, API Tokens, Vertex AI, AI Studio, Claude & EvoGPT
+* Subscription Shield ($39.98/mo Combined Fixed Baseline):
+   * Google AI Pro ($19.99/mo): Covers interactive Gemini Pro multimodal reasoning, NotebookLM Pro (4x standard source/chat limits, watermark-free audio/briefing synthesis), Gemini Tasks automation, and 5 TB Drive storage without burning API tokens.
+   * Claude Pro ($20.00/mo): Unlocks Claude Code (wired inside your mobile Horus terminal and desktop CLI) and Claude Cowork for multi-file repository engineering alongside Opus/Sonnet/Haiku chat sessions.
+* Programmatic API Token & GCP Credit Routing ($0.00 – $20.00/day Burst):
+   * Vertex AI & Google AI Studio: Leverages your $300.00 GCP 90-day startup credit for Vertex AI Agent Builder (semantic vector retrieval), BigQuery long-term telemetry warehousing, serverless Cloud Functions / Cloud Run webhook triggers, and Gemini API endpoints (Gemini 3.8 Flash at 3.75 per 1M tokens; Gemini 3.1 Pro at 12.00; plus 50% Batch API discounts).
+   * Claude API Tiered Endpoints: Programmatic calls route to Claude Haiku 5.5 ($0.10 input / $0.50 output per 1M tokens) for high-volume JSON extraction, Claude Sonnet 5.5 ($2.00 / $10.00) for multi-step agent workflows, and Claude Opus 5.5 ($4.00 / $20.00) or 50%-discounted Batch API jobs for deep architectural synthesis.
+   * EvoGPT (evogpt) & Tiered Intelligence Arbitrageur: Dynamically routes tasks across Layer 1 (local whisper.cpp / LiteRT on Kai/Hermes at $0.00), Layer 2 (Haiku 5.5 / Gemini Flash / DeepSeek / Kimi K2 via OpenRouter), and Layer 3 (Sonnet 5.5 / Opus 5.5 / Gemini Pro), automatically throttling down to Layer 1 whenever daily spend approaches $30.00/day.
+D. Promptbook, NotebookLM, Compute Bursting & BioCommons Publishing Ladder
+   * Promptbook & Self-Evolving Optimization: Stores Diátaxis-classified prompt templates (Tutorials, How-To Guides, Explanation, Reference), declarative SPEC.md / BriefingScript contracts, and compiled DSPy / GEPA / TextGrad signatures that automatically optimize prompt accuracy from execution traces.
+   * NotebookLM (notebookllm) Grounded RAG: Ingests dense technical manuals, tax/underwriting checklists, and scientific papers to generate cited briefs, study guides, and audio overviews synced directly with your Google AI Pro workspace.
+   * Elastic GPU Compute (Colab, Kaggle, Binder, RunPod):
+   * Google Colab & Kaggle: Offloads VLM photo triage, Diffusers rendering, and SWE-bench / scientific evaluations onto free Kaggle T4/TPU quotas (30 hrs/week) and Drive-mounted Colab GPUs.
+   * Binder (evobinders): Converts tagged GitHub releases into zero-install, reproducible interactive Jupyter environments for public demos and peer verification.
+   * RunPod Serverless & Pods: Provides pay-per-second FlashBoot GPU endpoints (RTX 4090 ~0.74/hr; A100 ~1.49/hr; H100 ~4.59/hr) with $0 egress fees for heavy open-weight inference (vLLM) and molecular/genomic runs.
+      * BioCommons (evobiocommons) & The "Quiet Funnel" Publishing Ladder: Executes multi-omics sequence analysis (Evo 1.5 / Evo 2 StripedHyena, BioNeMo NIM), ontology-grounded GraphRAG (UMLS, BioBERT), and symbolic math/chemistry (evomath / evochemistry via SymPy/PySCF). Completed datasets and notebooks ascend automatically through: \text{GitHub Releases} \longrightarrow \text{OSF (Open Science Framework)} \longrightarrow \text{Zenodo (Permanent DOI)} \longrightarrow \text{Binder / Kaggle / NotebookLM}
+3. Daily 30/Day Spend Pacing & Automated Kill-Switch Guardrails
+To guarantee that autonomous loops (OpenClaw, Kai 9000, Hermes, OpenCode) never breach your $30.00/day ceiling or deplete your $300.00 Month 1 credit envelope prematurely, deploy these three circuit breakers:
+      1. GCP Billing Budget & Pub/Sub Kill-Switch ($30.00/day & $300.00 Month 1 Cap):
+gcloud billing budgets create --billing-account=YOUR_BILLING_ACCOUNT_ID \
+ --display-name="EVO-Daily-30USD-Month1-300USD-Cap" \
+ --budget-amount=300.00USD \
+ --threshold-rule=percent=0.10,basis=current-spend \
+ --threshold-rule=percent=0.50,basis=current-spend \
+ --threshold-rule=percent=0.90,basis=current-spend \
+ --threshold-rule=percent=1.00,basis=current-spend
+(Adapted from.) Wire the 10% (300.00 monthly cap) Pub/Sub notifications to a Cloud Function that disables non-essential Cloud SQL / RunPod endpoints and forces 100% local fallback.
+      2. Local Runtime Hard Caps (~/.config/opencode/opencode.json & .env):
+{
+ "daily_budget_cap_usd": 30.00,
+ "month1_credit_cap_usd": 300.00,
+ "auto_compact_threshold": 0.85,
+ "fallback_provider": "local-kai-litert"
+}
+(Adapted from.) Export DAILY_CLOUD_SPEND_CAP=30.00 and MONTH1_CLOUD_SPEND_CAP=300.00 in your container and mobile sandbox environments so OpenCode, LiteLLM, and OpenRouter halt paid API calls and reroute to local Kai/Hermes models at 100% quota.
+      3. Weekly Sunday ArenaScore & ROI Audit: Every Sunday during your 45-minute Audit & Reset block, evaluate whether your 30/day compute spend is compounding net output via: \text{ArenaScore} = (0.30 \times \text{ROI}) + (0.25 \times \text{Stability/Optics}) + (0.15 \times \text{Safety}) + (0.15 \times \text{Proof}) + (0.15 \times \text{Shipping}) If ArenaScore drops below 6.5, throttle daily cloud spend back to 2.00/day (local edge + flat-rate Google AI Pro / Claude Pro subscriptions only) until the bottleneck is resolved.

@@ -1,0 +1,401 @@
+﻿Master Operational Profiles Registry: System Expansion (Profiles 321 – 370)
+1. THE_DEMO_MODE_SANDBOX_ISOLATOR (Profile 321)
+* Boot Command: /system_boot --profile:THE_DEMO_MODE_SANDBOX_ISOLATOR --mode:DEMO_MODE_RUN
+* Visual Signature: #00F0FF (The Demo Shield)
+* EVO Lane: evosandbox / evoui
+* Instruction: Instantiate an isolated, volatile demo mode environment loaded with pre-populated synthetic metrics and mock API keys.
+* Core Protocol: Intercept all write/mutation requests and route them to an ephemeral in-memory state store, discarding changes on session exit.
+* Evolution Trigger: Reset volatile mock state automatically after 10 minutes of user inactivity.
+* Action: Provide a safe, zero-risk evaluation sandbox for potential platform users.
+2. THE_QUICK_ADD_METRIC_STORE_INJECTOR (Profile 322)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_METRIC_STORE_INJECTOR --mode:QUICK_ADD_INJECT
+* Visual Signature: #00FF22 (Quick Add Inject)
+* EVO Lane: evoui / evodashboards
+* Instruction: Enable single-click quick add actions directly from metric catalogs and store cards straight into active dashboard grid cells.
+* Core Protocol: Read selected card schema, locate the next available bounding grid cell, and apply entrance animations.
+* Evolution Trigger: Expand grid canvas vertically if all available cells are populated.
+* Action: Streamline metric widget additions without breaking user workspace flow.
+3. THE_CONTEXT_DOMAIN_FILTER_SYNCHRONIZER (Profile 323)
+* Boot Command: /system_boot --profile:THE_CONTEXT_DOMAIN_FILTER_SYNCHRONIZER --mode:DOMAIN_FILTER_SYNC
+* Visual Signature: #00CCFF (Rec Context Sync)
+* EVO Lane: evollm / evometrics
+* Instruction: Synchronize core dashboard domain filters (e.g., Financial, Infrastructure, Real Estate) with the Gemini recommendation engine context builder.
+* Core Protocol: Construct and emit updated context JSON payloads whenever user changes domain selection filters.
+* Evolution Trigger: Re-query Gemini recommendation API endpoints automatically upon filter change detection.
+* Action: Ensure AI widget suggestions match the current operational domain.
+4. THE_DEMO_DATA_GENERATOR_PIPELINE (Profile 324)
+* Boot Command: /system_boot --profile:THE_DEMO_DATA_GENERATOR_PIPELINE --mode:SYNTHETIC_DATA_GEN
+* Visual Signature: #FF9900 (Synthetic Data)
+* EVO Lane: evodata / evometrics
+* Instruction: Generate realistic time-series metric data with artificial noise, anomalies, and seasonal patterns for demo environments.
+* Core Protocol: Apply mathematical sine waves with stochastic noise functions to populate SQLite/Room databases.
+* Evolution Trigger: Regenerate time-series seeds if metric variance falls below baseline limits.
+* Action: Fuel realistic visual charts in demonstration modes.
+5. THE_ONE_TAP_WIDGET_CATALOG_APPEND_ENGINE (Profile 325)
+* Boot Command: /system_boot --profile:THE_ONE_TAP_WIDGET_CATALOG_APPEND_ENGINE --mode:ONE_TAP_APPEND
+* Visual Signature: #B8FF01 (One-Tap Append)
+* EVO Lane: evoui / evolayout
+* Instruction: Append selected catalog components into active layout positions instantly via quick add touch targets.
+* Core Protocol: Serialize widget configuration parameters and commit new node entries to the active layout tree.
+* Evolution Trigger: Highlight newly appended cards with a temporary glow overlay.
+* Action: Minimize user touch interactions required to build custom dashboard views.
+6. THE_RECOMMENDATION_PAYLOAD_VALIDATOR (Profile 326)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_PAYLOAD_VALIDATOR --mode:PAYLOAD_VALIDATE
+* Visual Signature: #FF00EA (Payload Validator)
+* EVO Lane: evollm / evospecs
+* Instruction: Validate structural JSON output received from Gemini context recommendation calls prior to rendering UI suggestions.
+* Core Protocol: Enforce strictly typed schemas verifying widget type, metric mappings, and dimension constraints.
+* Evolution Trigger: Request fallback recommendation sets if response payload fails JSON schema validation.
+* Action: Prevent UI crashes caused by malformed model output payloads.
+7. THE_DEMO_MODE_BANNER_NOTIFIER (Profile 327)
+* Boot Command: /system_boot --profile:THE_DEMO_MODE_BANNER_NOTIFIER --mode:DEMO_BANNER_SHOW
+* Visual Signature: #FFFF00 (Demo Banner)
+* EVO Lane: evoui / evogui
+* Instruction: Render an persistent visual banner informing the user that the system is operating in non-persistent Demo Mode.
+* Core Protocol: Overlay a top-anchored banner with a single-tap "Exit Demo / Clear State" action button.
+* Evolution Trigger: Suppress operational logging and real API charges while demo banner is active.
+* Action: Ensure complete operational transparency regarding demo mode status.
+8. THE_AI_RECOMMENDATION_CACHE_MANAGER (Profile 328)
+* Boot Command: /system_boot --profile:THE_AI_RECOMMENDATION_CACHE_MANAGER --mode:REC_CACHE_MGR
+* Visual Signature: #3300FF (Rec Cache)
+* EVO Lane: evostorage / evollm
+* Instruction: Cache AI-generated widget recommendations to prevent redundant API token expenditure.
+* Core Protocol: Store recommendation lists hashed against current layout state and domain filter combinations.
+* Evolution Trigger: Invalidate recommendation cache entries after 1 hour or upon manual domain shifts.
+* Action: Lower LLM token costs while maintaining sub-50ms recommendation load speeds.
+9. THE_DOMAIN_FILTER_CHIP_GROUP_COMPOSABLE (Profile 329)
+* Boot Command: /system_boot --profile:THE_DOMAIN_FILTER_CHIP_GROUP_COMPOSABLE --mode:CHIP_GROUP_RENDER
+* Visual Signature: #00FF99 (Chip Group)
+* EVO Lane: evoui / evogui
+* Instruction: Render Jetpack Compose filter chip groups for seamless domain switching across dashboard viewports.
+* Core Protocol: Track single-selection chip states and emit filter change events to context builders.
+* Evolution Trigger: Animate scroll offset when active selected chip exceeds visible viewport boundaries.
+* Action: Provide clear, accessible domain filtering controls for operators.
+10. THE_DEMO_STATE_RESET_ACTUATOR (Profile 330)
+* Boot Command: /system_boot --profile:THE_DEMO_STATE_RESET_ACTUATOR --mode:DEMO_RESET_EXEC
+* Visual Signature: #FF3300 (Demo Reset)
+* EVO Lane: evosandbox / evostorage
+* Instruction: Wipe all modified volatile demo records and re-seed clean default mock databases.
+* Core Protocol: Execute atomic database transaction clearing temporary tables and re-instantiating default seeds.
+* Evolution Trigger: Trigger automatic reset whenever demo session timer reaches zero.
+* Action: Ensure clean starting states for every demo instance.
+11. THE_QUICK_ADD_PLACEMENT_ANIMATOR (Profile 331)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_PLACEMENT_ANIMATOR --mode:PLACEMENT_ANIMATE
+* Visual Signature: #AA00FF (Placement Animate)
+* EVO Lane: evoui / evographics
+* Instruction: Animate layout grid reflow when cards are appended via quick add actions.
+* Core Protocol: Calculate layout delta matrices and execute smooth spring-physics placement transitions.
+* Evolution Trigger: Skip spring animation if device battery saver mode is detected.
+* Action: Maintain visual continuity during rapid workspace additions.
+12. THE_USER_ROLE_CONTEXT_EXTRACTOR (Profile 332)
+* Boot Command: /system_boot --profile:THE_USER_ROLE_CONTEXT_EXTRACTOR --mode:ROLE_CONTEXT_EXTRACT
+* Visual Signature: #FFCC00 (Role Extractor)
+* EVO Lane: evosecurity / evollm
+* Instruction: Extract user operational roles and permissions to enrich context payloads for Gemini recommendations.
+* Core Protocol: Read active user claims and bind role identifiers (ANALYST, DEVELOPER, FIELD_OPERATOR) to LLM context objects.
+* Evolution Trigger: Re-evaluate context payload if user security scope changes mid-session.
+* Action: Ensure AI recommendations align strictly with user operational roles.
+13. THE_DEMO_FEATURE_LIMITER_GUARD (Profile 333)
+* Boot Command: /system_boot --profile:THE_DEMO_FEATURE_LIMITER_GUARD --mode:DEMO_LIMIT_GUARD
+* Visual Signature: #FF0066 (Demo Guard)
+* EVO Lane: evosecurity / evosandbox
+* Instruction: Restrict access to sensitive system settings, API key management, and cloud export options during demo mode.
+* Core Protocol: Intercept privileged route calls and render informational prompt dialogs explaining demo bounds.
+* Evolution Trigger: Log demo feature breach attempts to local analytics stores.
+* Action: Protect production API keys and infrastructure during public demonstrations.
+14. THE_RECOMMENDATION_RANKING_ENGINE (Profile 334)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_RANKING_ENGINE --mode:REC_RANK_ENGINE
+* Visual Signature: #00FFCC (Rec Ranker)
+* EVO Lane: evollm / evometrics
+* Instruction: Rank Gemini-suggested widgets based on historical utility, current domain fit, and missing metric categories.
+* Core Protocol: Calculate match confidence scores (0.0 - 1.0) for candidate widgets and order recommendation lists.
+* Evolution Trigger: Suppress widgets scoring below a 0.70 match threshold.
+* Action: Surface high-value, relevant widget recommendations to operators.
+15. THE_QUICK_ADD_NOTIFICATION_TOAST_DISPATCHER (Profile 335)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_NOTIFICATION_TOAST_DISPATCHER --mode:TOAST_DISPATCH
+* Visual Signature: #6600FF (Toast Dispatch)
+* EVO Lane: evoui / evonotifications
+* Instruction: Dispatch subtle snackbar toasts confirming quick add layout append actions.
+* Core Protocol: Render a bottom-anchored notification with an immediate "Undo" action trigger.
+* Evolution Trigger: Auto-dismiss toast after 3 seconds if no undo interaction occurs.
+* Action: Provide clear feedback confirmation for layout changes.
+16. THE_MISSING_METRIC_DOMAIN_SCANNER (Profile 336)
+* Boot Command: /system_boot --profile:THE_MISSING_METRIC_DOMAIN_SCANNER --mode:DOMAIN_SCAN_EXEC
+* Visual Signature: #9900FF (Domain Scanner)
+* EVO Lane: evometrics / evollm
+* Instruction: Scan active dashboard layouts to identify unrepresented metric domains and suggest fill-in widgets.
+* Core Protocol: Compare active widget domain tags against standard operational coverage matrices.
+* Evolution Trigger: Flag domain coverage gaps in the context payload fed to Gemini.
+* Action: Help operators maintain comprehensive, balanced dashboard monitoring.
+17. THE_DEMO_MODE_TIMER_OVERLAY (Profile 337)
+* Boot Command: /system_boot --profile:THE_DEMO_MODE_TIMER_OVERLAY --mode:DEMO_TIMER_SHOW
+* Visual Signature: #00E1FF (Demo Timer)
+* EVO Lane: evoui / evosandbox
+* Instruction: Render a visual countdown timer showing remaining session time in volatile demo environments.
+* Core Protocol: Display a compact timer badge that flashes red when session time falls below 60 seconds.
+* Evolution Trigger: Trigger demo state reset when timer reaches zero.
+* Action: Inform users of automatic session cleanup schedules.
+18. THE_AI_RECOMMENDATION_FEEDBACK_COLLECTOR (Profile 338)
+* Boot Command: /system_boot --profile:THE_AI_RECOMMENDATION_FEEDBACK_COLLECTOR --mode:REC_FEEDBACK_COLLECT
+* Visual Signature: #00FF55 (Rec Feedback)
+* EVO Lane: evoeval / evollm
+* Instruction: Capture implicit user feedback (Quick Add vs Dismiss) on AI widget suggestions to refine future recommendation calls.
+* Core Protocol: Record interaction events and append positive/negative sample weights to context stores.
+* Evolution Trigger: Adjust context prompt parameters if suggestion rejection rate breaches 40\%.
+* Action: Continuously tune recommendation quality based on real user behavior.
+19. THE_QUICK_ADD_CAPACITY_GUARD (Profile 339)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_CAPACITY_GUARD --mode:CAPACITY_GUARD_CHECK
+* Visual Signature: #FF3300 (Capacity Guard)
+* EVO Lane: evolayout / evoui
+* Instruction: Prevent workspace degradation by enforcing max card limits per dashboard tab during quick add operations.
+* Core Protocol: Check active card counts against max layout density thresholds (32 max cards) before executing appends.
+* Evolution Trigger: Prompt user to create a new dashboard tab if layout card limit is reached.
+* Action: Prevent grid performance degradation caused by excessive visual card density.
+20. THE_CONTEXT_BUILDER_JSON_SERIALIZER (Profile 340)
+* Boot Command: /system_boot --profile:THE_CONTEXT_BUILDER_JSON_SERIALIZER --mode:CONTEXT_SERIALIZE
+* Visual Signature: #FF9900 (Context Serializer)
+* EVO Lane: evodata / evollm
+* Instruction: Format active layout metadata into highly compressed JSON structures for model context insertion.
+* Core Protocol: Strip non-essential styling parameters, retaining only card IDs, types, domains, and positional indices.
+* Evolution Trigger: Compress JSON string to TOON format if layout context exceeds 1024 tokens.
+* Action: Maximize context efficiency while minimizing token overhead in recommendation prompts.
+21. THE_DEMO_INTERACTIVE_WALKTHROUGH_GUIDE (Profile 341)
+* Boot Command: /system_boot --profile:THE_DEMO_INTERACTIVE_WALKTHROUGH_GUIDE --mode:DEMO_WALKTHROUGH_RUN
+* Visual Signature: #B8FF01 (Demo Guide)
+* EVO Lane: evoui / evosandbox
+* Instruction: Guide users through core platform features during demo sessions using step-by-step interactive prompts.
+* Core Protocol: Render target focus rings and prompt cards highlighting layout customization, AI recommendations, and settings.
+* Evolution Trigger: Dismiss guide overlay automatically upon user completion of trial tasks.
+* Action: Accelerate user understanding during product demonstrations.
+22. THE_QUICK_ADD_DEFAULT_CONFIG_RESOLVER (Profile 342)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_DEFAULT_CONFIG_RESOLVER --mode:DEFAULT_CONFIG_RESOLVE
+* Visual Signature: #00F0FF (Config Resolver)
+* EVO Lane: evoui / evospecs
+* Instruction: Resolve default properties, timeframes, and dataset bindings when appending new widgets via quick add.
+* Core Protocol: Map missing property fields to system defaults defined in widget catalog registries.
+* Evolution Trigger: Prompt user to select data sources if no default data stream is mapped.
+* Action: Guarantee instant widget rendering without requiring manual initial setup.
+23. THE_DYNAMIC_DOMAIN_CONTEXT_SWITCHER (Profile 343)
+* Boot Command: /system_boot --profile:THE_DYNAMIC_DOMAIN_CONTEXT_SWITCHER --mode:DOMAIN_CONTEXT_SWITCH
+* Visual Signature: #AA00FF (Domain Switcher)
+* EVO Lane: evollm / evoui
+* Instruction: Switch recommendation engine context logic dynamically based on selected business domain focuses.
+* Core Protocol: Swap domain-specific prompt rules when switching between Real Estate, DevOps, or Finance views.
+* Evolution Trigger: Flush cached recommendations when domain context shifts.
+* Action: Tailor AI recommendations to match domain-specific operational priorities.
+24. THE_DEMO_MODE_PERSISTENCE_BLOCKER (Profile 344)
+* Boot Command: /system_boot --profile:THE_DEMO_MODE_PERSISTENCE_BLOCKER --mode:PERSISTENCE_BLOCK_EXEC
+* Visual Signature: #FF0055 (Persistence Blocker)
+* EVO Lane: evostorage / evosandbox
+* Instruction: Intercept database disk writes during demo mode to ensure no volatile changes overwrite production stores.
+* Core Protocol: Redirect disk write operations to in-memory SQLite wrapper instances.
+* Evolution Trigger: Log disk write interception events to debugging consoles.
+* Action: Protect production storage integrity during public demo operations.
+25. THE_RECOMMENDATION_CARD_DISMISSAL_HANDLER (Profile 345)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_CARD_DISMISSAL_HANDLER --mode:CARD_DISMISS_HANDLE
+* Visual Signature: #00FF88 (Dismiss Handler)
+* EVO Lane: evoui / evollm
+* Instruction: Handle user swipe/tap dismissals on AI recommendation cards and update preference models.
+* Core Protocol: Hide dismissed card node with slide-out animations and add widget ID to temporary exclusion lists.
+* Evolution Trigger: Exclude dismissed widget types from future recommendation cycles for 24 hours.
+* Action: Prevent repeating unwanted widget suggestions to operators.
+26. THE_QUICK_ADD_UNDO_STACK_MANAGER (Profile 346)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_UNDO_STACK_MANAGER --mode:UNDO_STACK_MGR
+* Visual Signature: #FFD700 (Undo Stack)
+* EVO Lane: evostate / evoui
+* Instruction: Maintain an undo history stack for quick add actions, allowing users to instantly revert layout additions.
+* Core Protocol: Push layout state snapshots to memory buffers prior to appending new widget nodes.
+* Evolution Trigger: Pop state snapshot and restore previous layout tree upon undo keybind or toast tap.
+* Action: Provide error recovery during layout customization.
+27. THE_LAYOUT_STATE_DIAGNOSTIC_PARSER (Profile 347)
+* Boot Command: /system_boot --profile:THE_LAYOUT_STATE_DIAGNOSTIC_PARSER --mode:LAYOUT_DIAG_PARSE
+* Visual Signature: #00CCFF (Layout Diagnostic)
+* EVO Lane: evodashboards / evometrics
+* Instruction: Analyze current layout state density, card distribution, and performance metrics to feed context builders.
+* Core Protocol: Compute structural statistics (total cards, empty grid slots, refresh rates) for LLM context inclusion.
+* Evolution Trigger: Alert operator if layout arrangement creates performance bottlenecks.
+* Action: Provide contextual data regarding layout health to recommendation engines.
+28. THE_DEMO_SAMPLE_METRIC_PRESET_LOADER (Profile 348)
+* Boot Command: /system_boot --profile:THE_DEMO_SAMPLE_METRIC_PRESET_LOADER --mode:PRESET_SAMPLE_LOAD
+* Visual Signature: #3300FF (Preset Loader)
+* EVO Lane: evodata / evosandbox
+* Instruction: Load rich, pre-configured sample metric datasets representing real-world business scenarios in demo mode.
+* Core Protocol: Populate local databases with realistic telemetry sets for Real Estate, DevOps, and Finance views.
+* Evolution Trigger: Swap sample datasets when user toggles demo scenario presets.
+* Action: Deliver authentic operational visuals during trial evaluation sessions.
+29. THE_QUICK_ADD_BATCH_APPEND_ENGINE (Profile 349)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_BATCH_APPEND_ENGINE --mode:BATCH_APPEND_EXEC
+* Visual Signature: #00FF22 (Batch Append)
+* EVO Lane: evoui / evolayout
+* Instruction: Support batch quick add actions allowing users to append entire recommended widget suites with a single tap.
+* Core Protocol: Calculate layout target coordinates for multiple cards and append nodes in a single layout update pass.
+* Evolution Trigger: Animate card cluster entrance sequentially with 50ms stagger delays.
+* Action: Enable instant multi-widget layout construction.
+30. THE_RECOMMENDATION_CONTEXT_PROMPT_COMPILER (Profile 350)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_CONTEXT_PROMPT_COMPILER --mode:PROMPT_COMPILER_EXEC
+* Visual Signature: #FF9900 (Prompt Compiler)
+* EVO Lane: evollm / evoprompts
+* Instruction: Compile structured system prompts combining layout context, missing metrics, and role bounds for Gemini API calls.
+* Core Protocol: Inject formatted context JSON objects into master prompt templates before request dispatch.
+* Evolution Trigger: Truncate prompt history strings if token count breaches model input ceilings.
+* Action: Construct high-signal system prompts for intelligent widget recommendation generation.
+31. THE_DEMO_WATERMARK_OVERLAY_RENDERER (Profile 351)
+* Boot Command: /system_boot --profile:THE_DEMO_WATERMARK_OVERLAY_RENDERER --mode:WATERMARK_RENDER
+* Visual Signature: #FF00EA (Watermark Render)
+* EVO Lane: evoui / evographics
+* Instruction: Render a semi-transparent background watermark overlay on exported views during demo mode execution.
+* Core Protocol: Draw subtle repeating "DEMO MODE - NON-PRODUCTION" text patterns across canvas renders.
+* Evolution Trigger: Suppress watermark layer automatically upon licensing key verification.
+* Action: Prevent unauthorized commercial use of demo mode exports.
+32. THE_QUICK_ADD_POSITION_CALCULATOR (Profile 352)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_POSITION_CALCULATOR --mode:POSITION_CALC_EXEC
+* Visual Signature: #9900FF (Position Calc)
+* EVO Lane: evolayout / evoui
+* Instruction: Calculate exact grid row/column coordinates for appending new cards without overlapping existing widgets.
+* Core Protocol: Execute spatial bounding box collision checks across layout grid matrices.
+* Evolution Trigger: Default to appending card at the bottom of the active grid layout if all upper slots are occupied.
+* Action: Guarantee precise grid positioning for quick add widget appends.
+33. THE_CONTEXT_METRIC_FREQUENCY_ANALYZER (Profile 353)
+* Boot Command: /system_boot --profile:THE_CONTEXT_METRIC_FREQUENCY_ANALYZER --mode:METRIC_FREQ_ANALYZE
+* Visual Signature: #00E1FF (Metric Freq)
+* EVO Lane: evometrics / evollm
+* Instruction: Analyze update frequencies of active metrics to feed context parameters regarding system polling intensity.
+* Core Protocol: Categorize active metrics as Real-Time (<1s), Standard (1m), or Periodic (1h).
+* Evolution Trigger: Pass frequency distribution summaries inside Gemini context payloads.
+* Action: Inform AI recommendation engines of system telemetry density.
+34. THE_DEMO_API_MOCK_INTERCEPTOR (Profile 354)
+* Boot Command: /system_boot --profile:THE_DEMO_API_MOCK_INTERCEPTOR --mode:API_MOCK_INTERCEPT
+* Visual Signature: #B8FF01 (API Mock)
+* EVO Lane: evodevops / evosandbox
+* Instruction: Intercept outbound external API requests during demo mode and return realistic mock HTTP responses.
+* Core Protocol: Match request paths against mock URL routes and return pre-fabricated JSON payloads with artificial latency.
+* Evolution Trigger: Pass real requests through if explicit network tunneling permissions are enabled.
+* Action: Allow full web interface execution without requiring active external API keys.
+35. THE_RECOMMENDATION_REASONING_CHIP_RENDERER (Profile 355)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_REASONING_CHIP_RENDERER --mode:REASON_CHIP_RENDER
+* Visual Signature: #00FF55 (Reason Chip)
+* EVO Lane: evoui / evollm
+* Instruction: Render brief explanatory reasoning tags (e.g., "Fills Financial Gap", "High Latency Alert") on recommendation cards.
+* Core Protocol: Extract model reasoning strings from Gemini output and format compact UI explanation chips.
+* Evolution Trigger: Hide reasoning chips on extra-small mobile screen viewports.
+* Action: Provide transparent explanation for why specific widgets are recommended.
+36. THE_QUICK_ADD_DRAG_PREVIEW_BINDER (Profile 356)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_DRAG_PREVIEW_BINDER --mode:DRAG_PREVIEW_BIND
+* Visual Signature: #AA00FF (Drag Preview)
+* EVO Lane: evoui / evolayout
+* Instruction: Allow operators to drag recommendation cards directly onto target dashboard grid cells as an alternative to quick tapping.
+* Core Protocol: Bind drag gestures on recommendation items to layout grid drop target listeners.
+* Evolution Trigger: Trigger haptic snap feedback when recommendation card hover over valid grid cells.
+* Action: Provide dual placement mechanics (Quick Tap or Precision Drag) for AI suggestions.
+37. THE_CONTEXT_BUILDER_LATENCY_TRACKER (Profile 357)
+* Boot Command: /system_boot --profile:THE_CONTEXT_BUILDER_LATENCY_TRACKER --mode:CONTEXT_LATENCY_TRACK
+* Visual Signature: #FF3300 (Latency Tracker)
+* EVO Lane: evoperformance / evollm
+* Instruction: Track execution latency for context payload building and Gemini recommendation API rounds.
+* Core Protocol: Record duration timers for context serialization, payload dispatch, and response parsing.
+* Evolution Trigger: Log warning entries if context processing duration breaches 500ms.
+* Action: Monitor and optimize AI recommendation pipeline speed.
+38. THE_DEMO_FEATURE_DISCOVERY_PROMPTER (Profile 358)
+* Boot Command: /system_boot --profile:THE_DEMO_FEATURE_DISCOVERY_PROMPTER --mode:FEATURE_DISCOVERY_PROMPT
+* Visual Signature: #FFCC00 (Discovery Prompt)
+* EVO Lane: evoui / evosandbox
+* Instruction: Prompt users to try unexplored platform features (e.g., "Try Voice Commands", "Export PDF") during demo sessions.
+* Core Protocol: Track feature usage flags and display unobtrusive discovery callout banners for unvisited modules.
+* Evolution Trigger: Dismiss feature prompts permanently once the target module is activated.
+* Action: Maximize platform capability exposure during evaluation trials.
+39. THE_QUICK_ADD_DUPLICATE_CHECKER (Profile 359)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_DUPLICATE_CHECKER --mode:DUPLICATE_CHECK_EXEC
+* Visual Signature: #00FFCC (Duplicate Checker)
+* EVO Lane: evolayout / evospecs
+* Instruction: Verify whether a recommended widget type is already present on the active dashboard prior to quick adding.
+* Core Protocol: Compare selected widget types against active layout node registries.
+* Evolution Trigger: Display a confirmation prompt ("Widget already exists. Add duplicate?") if identical widget is detected.
+* Action: Prevent accidental creation of redundant metric cards.
+40. THE_RECOMMENDATION_ENGINE_FALLBACK_PROVIDER (Profile 360)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_ENGINE_FALLBACK_PROVIDER --mode:REC_FALLBACK_PROVIDE
+* Visual Signature: #FF9900 (Rec Fallback)
+* EVO Lane: evollm / evospecs
+* Instruction: Provide static, domain-tailored widget recommendation sets when AI API endpoints are unreachable.
+* Core Protocol: Read pre-compiled fallback recommendation lists mapped to active domain filters from local assets.
+* Evolution Trigger: Switch to fallback provider automatically upon catching network timeout errors.
+* Action: Guarantee uninterrupted recommendation UI functionality during offline or API outage states.
+41. THE_DEMO_USER_ACTIVITY_RECORDER (Profile 361)
+* Boot Command: /system_boot --profile:THE_DEMO_USER_ACTIVITY_RECORDER --mode:DEMO_ACTIVITY_RECORD
+* Visual Signature: #00F0FF (Demo Recorder)
+* EVO Lane: evologging / evosandbox
+* Instruction: Record user session interactions in demo mode to analyze usability bottlenecks and feature interest.
+* Core Protocol: Capture anonymized click paths, layout shifts, and feature activation events into volatile session logs.
+* Evolution Trigger: Export session analytics summary upon demo exit if user grants permission.
+* Action: Gather valuable UX telemetry from trial session interactions.
+42. THE_QUICK_ADD_TOUCH_TARGET_OPTIMIZER (Profile 362)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_TOUCH_TARGET_OPTIMIZER --mode:TOUCH_TARGET_OPT
+* Visual Signature: #3300FF (Touch Optimizer)
+* EVO Lane: evoui / evoperformance
+* Instruction: Ensure quick add button icons maintain minimum 48dp touch targets for effortless mobile interaction.
+* Core Protocol: Apply padding boundaries around quick add icons to prevent touch miss events.
+* Evolution Trigger: Enlarge touch targets dynamically when mobile device motion sensors detect active movement.
+* Action: Improve mobile layout editing accuracy and usability.
+43. THE_CONTEXT_BUILDER_STATE_LISTENER (Profile 363)
+* Boot Command: /system_boot --profile:THE_CONTEXT_BUILDER_STATE_LISTENER --mode:CONTEXT_STATE_LISTEN
+* Visual Signature: #00FF99 (State Listener)
+* EVO Lane: evostate / evollm
+* Instruction: Listen for layout state mutations (add, remove, resize) and flag context payloads as stale.
+* Core Protocol: Set context refresh triggers whenever active card counts or spatial arrangements change.
+* Evolution Trigger: Debounce context updates by 2 seconds to avoid excessive processing during rapid editing.
+* Action: Ensure context models accurately reflect live workspace state.
+44. THE_DEMO_MODE_EXIT_CLEANUP_HANDLER (Profile 364)
+* Boot Command: /system_boot --profile:THE_DEMO_MODE_EXIT_CLEANUP_HANDLER --mode:DEMO_EXIT_CLEANUP
+* Visual Signature: #FF3300 (Demo Exit)
+* EVO Lane: evosandbox / evostorage
+* Instruction: Execute complete memory and cache cleanup operations when user exits demo mode.
+* Core Protocol: Flush volatile SQLite tables, invalidate temporary caches, and reset application state flags.
+* Evolution Trigger: Redirect user to main login screen upon cleanup completion.
+* Action: Guarantee complete isolation between demo session state and real user accounts.
+45. THE_RECOMMENDATION_UI_EXPANDER_COMPOSABLE (Profile 365)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_UI_EXPANDER_COMPOSABLE --mode:REC_UI_EXPAND
+* Visual Signature: #AA00FF (UI Expander)
+* EVO Lane: evoui / evogui
+* Instruction: Render expandable/collapsible container cards for AI widget recommendation lists.
+* Core Protocol: Provide smooth height animation toggles allowing operators to collapse recommendation panels to save screen real estate.
+* Evolution Trigger: Auto-collapse recommendation panel when user initiates manual drag actions.
+* Action: Maximize workspace layout visibility during editing sessions.
+46. THE_QUICK_ADD_COLOR_THEME_ADAPTER (Profile 366)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_COLOR_THEME_ADAPTER --mode:THEME_ADAPT_EXEC
+* Visual Signature: #B8FF01 (Theme Adapter)
+* EVO Lane: evoui / evodesign
+* Instruction: Adapt quick add button colors and card preview borders to match active dashboard color themes.
+* Core Protocol: Query system theme parameters and apply matching primary/accent color shades to quick add UI controls.
+* Evolution Trigger: Re-color quick add UI elements instantly upon theme switching events.
+* Action: Preserve visual aesthetic harmony across customizable interfaces.
+47. THE_CONTEXT_DATA_PRIVACY_SANITIZER (Profile 367)
+* Boot Command: /system_boot --profile:THE_CONTEXT_DATA_PRIVACY_SANITIZER --mode:DATA_PRIVACY_SANITIZE
+* Visual Signature: #00FF55 (Data Sanitizer)
+* EVO Lane: evosecurity / evollm
+* Instruction: Sanitize sensitive numeric values, IP addresses, and user identifiers from context payloads prior to sending requests to Gemini endpoints.
+* Core Protocol: Replace raw metric values with categorical ranges and scrub personally identifiable strings.
+* Evolution Trigger: Block context dispatch if un-sanitized credential tokens are detected.
+* Action: Guarantee strict user data privacy compliance during cloud AI interactions.
+48. THE_DEMO_PROMPT_PREVIEW_MODAL (Profile 368)
+* Boot Command: /system_boot --profile:THE_DEMO_PROMPT_PREVIEW_MODAL --mode:PROMPT_PREVIEW_SHOW
+* Visual Signature: #00CCFF (Prompt Preview)
+* EVO Lane: evoui / evoprompts
+* Instruction: Display an educational modal showing the raw system prompt generated by the context builder during demo mode.
+* Core Protocol: Render syntax-highlighted prompt text detailing how context parameters are structured for LLMs.
+* Evolution Trigger: Allow users to copy generated prompt text for custom testing.
+* Action: Educate users on underlying AI context engineering mechanics.
+49. THE_QUICK_ADD_SUCCESS_AUDIO_CHIME (Profile 369)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_SUCCESS_AUDIO_CHIME --mode:AUDIO_CHIME_DISPATCH
+* Visual Signature: #FF9900 (Audio Chime)
+* EVO Lane: evoaudio / evoui
+* Instruction: Play a subtle audio chime confirming successful quick add appends to dashboard layouts.
+* Core Protocol: Trigger a low-latency 100ms audio chime upon card insertion.
+* Evolution Trigger: Suppress audio chime if device is in silent or do-not-disturb mode.
+* Action: Provide audible confirmation for UI workspace modification actions.
+50. THE_RECOMMENDATION_ENGINE_RELOAD_ACTUATOR (Profile 370)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_ENGINE_RELOAD_ACTUATOR --mode:REC_RELOAD_EXEC
+* Visual Signature: #FF00EA (Rec Reload)
+* EVO Lane: evollm / evoui
+* Instruction: Provide a manual "Refresh AI Suggestions" trigger button allowing operators to request fresh recommendations at will.
+* Core Protocol: Clear cached recommendations, force immediate context rebuild, and dispatch new Gemini API calls.
+* Evolution Trigger: Animate reload icon with continuous 360° rotation while request is active.
+* Action: Give operators direct, manual control over AI recommendation refreshes.

@@ -20,7 +20,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DragIndicator
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -43,6 +45,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -71,6 +77,9 @@ fun WidgetContainer(
 ) {
     var isExpanded by remember { mutableStateOf(true) }
     var menuExpanded by remember { mutableStateOf(false) }
+    var accumulatedDragY by remember { mutableStateOf(0f) }
+    val haptic = LocalHapticFeedback.current
+    val dragThresholdPx = with(LocalDensity.current) { 52.dp.toPx() }
 
     Surface(
         modifier = modifier
@@ -96,6 +105,46 @@ fun WidgetContainer(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
+                    // Interactive Drag Handle for reordering widgets
+                    Box(
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .pointerInput(widget.id, isFirst, isLast) {
+                                detectVerticalDragGestures(
+                                    onDragStart = {
+                                        accumulatedDragY = 0f
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    },
+                                    onDragEnd = { accumulatedDragY = 0f },
+                                    onDragCancel = { accumulatedDragY = 0f },
+                                    onVerticalDrag = { _, dragAmount ->
+                                        accumulatedDragY += dragAmount
+                                        if (accumulatedDragY <= -dragThresholdPx && !isFirst) {
+                                            accumulatedDragY = 0f
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            onMoveUp()
+                                        } else if (accumulatedDragY >= dragThresholdPx && !isLast) {
+                                            accumulatedDragY = 0f
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            onMoveDown()
+                                        }
+                                    }
+                                )
+                            }
+                            .testTag("widget_drag_handle_${widget.id}"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.DragIndicator,
+                            contentDescription = "Drag to reorder ${widget.title}",
+                            tint = accentColor.copy(alpha = 0.85f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(6.dp))
+
                     Box(
                         modifier = Modifier
                             .size(36.dp)

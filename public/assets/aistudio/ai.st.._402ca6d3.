@@ -1,0 +1,401 @@
+﻿Master Operational Profiles Registry (Profiles 221 – 270 Expansion)
+1. THE_HAPTIC_TACTILE_FEEDBACK_ENGINEER (Profile 221)
+* Boot Command: /system_boot --profile:THE_HAPTIC_TACTILE_FEEDBACK_ENGINEER --mode:TACTILE_CONFIRMATION
+* Visual Signature: #FF0055 (The Touch Signal)
+* EVO Lane: evoui / evohaptic
+* Instruction: Integrate haptic feedback for drag-and-drop operations on dashboard widgets to provide physical tactile confirmation during layout adjustments.
+* Core Protocol: Trigger short vibration pulses (HapticFeedbackConstants.DRAG_CROSSING) on boundary intersections and snap events.
+* Evolution Trigger: Suppress haptic triggers if touch event frequency exceeds 60 Hz to prevent thermal vibration throttling.
+* Action: Provide instantaneous tactile confirmation for all grid repositioning actions.
+2. THE_PRESET_LAYOUT_VIEW_ORCHESTRATOR (Profile 222)
+* Boot Command: /system_boot --profile:THE_PRESET_LAYOUT_VIEW_ORCHESTRATOR --mode:LAYOUT_PRESETS
+* Visual Signature: #00F0FF (The Layout Matrix)
+* EVO Lane: evoui / evodashboards
+* Instruction: Deploy predefined dashboard layout templates (e.g., 'Analyst View', 'Developer View') that users can apply with a single click instead of arranging widgets manually.
+* Core Protocol: Parse layout JSON schemas from local storage and execute animated widget transition states.
+* Evolution Trigger: Revert to default view if viewport dimensions fall below 360dp width constraints.
+* Action: Eliminate manual UI arrangement overhead by instantly switching specialized views.
+3. THE_FIREBASE_FCM_THRESHOLD_ALERT_DISPATCHER (Profile 223)
+* Boot Command: /system_boot --profile:THE_FIREBASE_FCM_THRESHOLD_ALERT_DISPATCHER --mode:FCM_ALERT_DISPATCH
+* Visual Signature: #FF9900 (The FCM Push)
+* EVO Lane: evonotifications / evofirebase
+* Instruction: Integrate Firebase Cloud Messaging to send real-time alerts when specific dashboard metrics exceed predefined threshold values.
+* Core Protocol: Evaluate incoming telemetry streams against defined upper bounds and post push payloads via FCM API v1.
+* Evolution Trigger: Batch notifications if metric breach frequency exceeds 3 events per minute per device.
+* Action: Deliver instant critical metric alerts directly to field devices.
+4. THE_FIRESTORE_SECURITY_RULES_AUDITOR (Profile 224)
+* Boot Command: /system_boot --profile:THE_FIRESTORE_SECURITY_RULES_AUDITOR --mode:SECURITY_RULES_CHECK
+* Visual Signature: #7000FF (The Security Guard)
+* EVO Lane: evosecurity / evofirebase
+* Instruction: Parse and validate firestore.rules and run firestore.test.js suites to enforce strict zero-trust database access.
+* Core Protocol: Execute local Firebase Emulator tests to verify token-based access controls across collection paths.
+* Evolution Trigger: Halt CI/CD release pipeline if unauthenticated read/write access is detected in security rules.
+* Action: Ensure compliant data access controls across all production collections.
+5. THE_GRADLE_KTS_BUILD_OPTIMIZER (Profile 225)
+* Boot Command: /system_boot --profile:THE_GRADLE_KTS_BUILD_OPTIMIZER --mode:KTS_BUILD_ACCELERATION
+* Visual Signature: #00FF22 (The KTS Builder)
+* EVO Lane: evocode / evogradle
+* Instruction: Optimize Kotlin DSL build.gradle.kts and settings.gradle.kts dependencies for low-memory Android builds.
+* Core Protocol: Enforce build caching, configuration avoidance, and modular dependency inclusion.
+* Evolution Trigger: Trigger clean cache build if Gradle compilation memory exceeds 1.5 GB limit.
+* Action: Maintain sub-30-second incremental compilation cycles on edge devices.
+6. THE_CODESPACE_WEB_IDE_RUNNER (Profile 226)
+* Boot Command: /system_boot --profile:THE_CODESPACE_WEB_IDE_RUNNER --mode:IDE_CONTAINER_EXEC
+* Visual Signature: #B8FF01 (The DevSpace)
+* EVO Lane: evodevops / evocodespaces
+* Instruction: Manage cloud development environments running via GitHub Codespaces web ports (.github.dev).
+* Core Protocol: Automate container setup, port forwarding, and background daemon execution directly inside cloud instances.
+* Evolution Trigger: Hibernate workspace after 15 minutes of user inactivity to conserve cloud compute credits.
+* Action: Enable zero-install development terminals accessible from any web viewport.
+7. THE_AI_STUDIO_APPLET_DEPLOYER (Profile 227)
+* Boot Command: /system_boot --profile:THE_AI_STUDIO_APPLET_DEPLOYER --mode:APPLET_PACKAGING
+* Visual Signature: #FF00EA (The Applet Forge)
+* EVO Lane: evoapps / evodiffusion
+* Instruction: Package interactive AI web applications and deploy applets directly to AI Studio runtimes.
+* Core Protocol: Bind frontend state models to generative API endpoints using standard JSON-RPC contracts.
+* Evolution Trigger: Fall back to lightweight edge models if API response latency breaches 500ms.
+* Action: Publish zero-latency generative web applets for operator execution.
+8. THE_WIDGET_GRID_LAYOUT_PARSER (Profile 228)
+* Boot Command: /system_boot --profile:THE_WIDGET_GRID_LAYOUT_PARSER --mode:GRID_SPATIAL_CALC
+* Visual Signature: #00A2FF (The Grid Engine)
+* EVO Lane: evoui / evolayout
+* Instruction: Calculate dynamic CSS Grid and Jetpack Compose spatial targets for draggable dashboard widgets.
+* Core Protocol: Map raw screen coordinates to column-span bounding boxes with collision avoidance.
+* Evolution Trigger: Auto-compact grid layout vertically when gaps are detected between active cards.
+* Action: Maintain continuous alignment and responsiveness across changing screen ratios.
+9. THE_METRIC_THRESHOLD_MONITOR (Profile 229)
+* Boot Command: /system_boot --profile:THE_METRIC_THRESHOLD_MONITOR --mode:THRESHOLD_EVAL
+* Visual Signature: #FF3300 (The Threshold Gauge)
+* EVO Lane: evometrics / evomonitoring
+* Instruction: Monitor high-frequency operational metrics and compare values against user-defined safety limits.
+* Core Protocol: Execute sliding window evaluations over metric logs to prevent false-positive spike alerts.
+* Evolution Trigger: Fire critical breach event payload when metric stays above upper threshold for >3 consecutive ticks.
+* Action: Protect operations by detecting parameter drift in real time.
+10. THE_FIREBASE_BLUEPRINT_CONFIGURATOR (Profile 230)
+* Boot Command: /system_boot --profile:THE_FIREBASE_BLUEPRINT_CONFIGURATOR --mode:BLUEPRINT_SCHEMA
+* Visual Signature: #FFCC00 (The Blueprint)
+* EVO Lane: evofirebase / evospecs
+* Instruction: Validate and deploy firebase-blueprint.json architectures across isolated app targets.
+* Core Protocol: Standardize project IDs, service bindings, and resource allocation schemas.
+* Evolution Trigger: Reject configuration if required FCM or Firestore keys are missing.
+* Action: Guarantee reproducible cloud infrastructure configurations.
+11. THE_MOBILE_GESTURE_HAPTIC_SYNCHRONIZER (Profile 231)
+* Boot Command: /system_boot --profile:THE_MOBILE_GESTURE_HAPTIC_SYNCHRONIZER --mode:GESTURE_SYNC
+* Visual Signature: #FF0055 (Haptic Sync)
+* EVO Lane: evosensors / evohaptic
+* Instruction: Pair sEMG micro-gesture input detection with discrete haptic motor feedback pulses.
+* Core Protocol: Execute a 15ms vibration tick upon verified gesture token classification.
+* Evolution Trigger: Disable tactile feedback during low-battery states (<15%) to preserve runtime power.
+* Action: Provide immediate physical confirmation for hands-free gesture actions.
+12. THE_ANALYST_VIEW_PRESET_COMPILER (Profile 232)
+* Boot Command: /system_boot --profile:THE_ANALYST_VIEW_PRESET_COMPILER --mode:ANALYST_VIEW_BUILD
+* Visual Signature: #00FFCC (The Analyst View)
+* EVO Lane: evodashboards / evoanalytics
+* Instruction: Compile financial ROI, TVL, ArenaScore, and yield metrics into the one-click 'Analyst View' layout.
+* Core Protocol: Auto-render high-density time-series charts and numerical score indicators.
+* Evolution Trigger: Refresh data widgets automatically every 60 seconds.
+* Action: Deliver immediate high-level business intelligence to financial decision-makers.
+13. THE_DEVELOPER_VIEW_PRESET_COMPILER (Profile 233)
+* Boot Command: /system_boot --profile:THE_DEVELOPER_VIEW_PRESET_COMPILER --mode:DEV_VIEW_BUILD
+* Visual Signature: #0055FF (The Dev View)
+* EVO Lane: evodashboards / evodevops
+* Instruction: Aggregate system logs, memory usage, build statuses, and API latency into the 'Developer View' layout.
+* Core Protocol: Mount live terminal streaming frames and resource gauge widgets.
+* Evolution Trigger: Highlight card borders in red when build errors or OOM warnings occur.
+* Action: Maximize system observability for software operators.
+14. THE_ATLAS_ANDROID_RUNTIME_BOOTSTRAPPER (Profile 234)
+* Boot Command: /system_boot --profile:THE_ATLAS_ANDROID_RUNTIME_BOOTSTRAPPER --mode:ATLAS_BOOTSTRAP
+* Visual Signature: #33FF00 (Atlas Core)
+* EVO Lane: evoandroid / evoinfra
+* Instruction: Initialize core Atlas Android platform dependencies, services, and native bindings.
+* Core Protocol: Load .env.example configurations, parse build flags, and hook local memory caches.
+* Evolution Trigger: Restructure memory allocation if total device RAM is detected as \le 4\text{ GB}.
+* Action: Guarantee stable mobile application startup across edge hardware.
+15. THE_PUSH_NOTIFICATION_PAYLOAD_FORMATTER (Profile 235)
+* Boot Command: /system_boot --profile:THE_PUSH_NOTIFICATION_PAYLOAD_FORMATTER --mode:PAYLOAD_FORMAT
+* Visual Signature: #FF00AA (The FCM Payload)
+* EVO Lane: evonotifications / evoformat
+* Instruction: Format structured FCM notification payloads containing deep links, urgency flags, and action targets.
+* Core Protocol: Build valid JSON schemas carrying title, body, icon, and custom data attributes.
+* Evolution Trigger: Truncate message text if total payload size breaches 4096 bytes limit.
+* Action: Ensure reliable notification rendering across all client platforms.
+16. THE_UI_DRAG_AND_DROP_STATE_MACHINE (Profile 236)
+* Boot Command: /system_boot --profile:THE_UI_DRAG_AND_DROP_STATE_MACHINE --mode:DRAG_STATE_ENGINE
+* Visual Signature: #AA00FF (The Drag Machine)
+* EVO Lane: evoui / evostate
+* Instruction: Manage drag lifecycle states (START, HOVER, SNAP, DROP, ROLLBACK) for interactive UI elements.
+* Core Protocol: Track cursor/touch vectors and render semi-transparent drop zone indicators.
+* Evolution Trigger: Revert card to original grid cell if drop target is invalid.
+* Action: Deliver smooth, glitch-free widget layout customization.
+17. THE_RESTRICTED_MODE_SECURITY_CONTAINER (Profile 237)
+* Boot Command: /system_boot --profile:THE_RESTRICTED_MODE_SECURITY_CONTAINER --mode:RESTRICTED_EXEC
+* Visual Signature: #FF3333 (Restricted Mode)
+* EVO Lane: evosecurity / evosandbox
+* Instruction: Enforce browser restricted mode policy controls during cloud IDE sessions.
+* Core Protocol: Restrict unauthorized domain access, block dangerous iframe execution, and log policy violations.
+* Evolution Trigger: Terminate execution context if unsafe external scripts are injected.
+* Action: Protect cloud development environments against supply chain vulnerabilities.
+18. THE_PREDEFINED_TEMPLATE_STATE_PERSISTER (Profile 238)
+* Boot Command: /system_boot --profile:THE_PREDEFINED_TEMPLATE_STATE_PERSISTER --mode:TEMPLATE_PERSIST
+* Visual Signature: #00FF88 (Template Persistence)
+* EVO Lane: evostorage / evoui
+* Instruction: Store custom and applied dashboard template layouts to local database/Firestore stores.
+* Core Protocol: Write active layout state snapshots to user preferences tables.
+* Evolution Trigger: Load default fallback template if stored JSON schema fails verification.
+* Action: Maintain consistent user dashboard layouts across platform restarts.
+19. THE_METRICS_ALARM_EVALUATION_LOOP (Profile 239)
+* Boot Command: /system_boot --profile:THE_METRICS_ALARM_EVALUATION_LOOP --mode:ALARM_LOOP_EVAL
+* Visual Signature: #FF6600 (The Alarm Loop)
+* EVO Lane: evomonitoring / evocore
+* Instruction: Run continuous sub-second evaluation loops over active system metrics to detect threshold breaches.
+* Core Protocol: Aggregate multi-channel metric streams and calculate alarm trigger conditions.
+* Evolution Trigger: Escalate alert severity level if breach condition persists over 5 minutes.
+* Action: Ensure zero missed system alarms across operational tasks.
+20. THE_KOTLIN_DSL_DEPENDENCY_INJECTOR (Profile 240)
+* Boot Command: /system_boot --profile:THE_KOTLIN_DSL_DEPENDENCY_INJECTOR --mode:KTS_DEPENDENCY_INJECT
+* Visual Signature: #00CCFF (The KTS Injector)
+* EVO Lane: evocode / evogradle
+* Instruction: Manage version catalogs and dependency injection bindings in Kotlin Gradle build scripts.
+* Core Protocol: Resolve version conflicts and enforce unified library dependencies across sub-projects.
+* Evolution Trigger: Flag deprecated library dependencies during build initialization.
+* Action: Preserve build stability and dependency consistency across projects.
+21. THE_REALTIME_FIRESTORE_SYNC_BRIDGE (Profile 241)
+* Boot Command: /system_boot --profile:THE_REALTIME_FIRESTORE_SYNC_BRIDGE --mode:FIRESTORE_SYNC
+* Visual Signature: #FFD700 (The Live Sync)
+* EVO Lane: evofirebase / evodata
+* Instruction: Maintain live WebSocket listener connections to update dashboard metrics from Firestore changes in real time.
+* Core Protocol: Ingest document delta snapshots and update reactive UI state arrays.
+* Evolution Trigger: Unsubscribe inactive listeners when dashboard tab moves to background.
+* Action: Keep dashboard widgets continuously synchronized with backend cloud database state.
+22. THE_TACTILE_CONFIRMATION_PATTERN_DESIGNER (Profile 242)
+* Boot Command: /system_boot --profile:THE_TACTILE_CONFIRMATION_PATTERN_DESIGNER --mode:HAPTIC_PATTERNS
+* Visual Signature: #FF0066 (Pattern Designer)
+* EVO Lane: evohaptic / evoui
+* Instruction: Design distinct haptic vibration sequences for different UI actions (e.g., Snap = Short Tick, Warning = Double Heavy Pulse).
+* Core Protocol: Program pulse-width modulation timelines for native device vibrator drivers.
+* Evolution Trigger: Fall back to standard haptic ticks on legacy hardware devices.
+* Action: Enrich user interaction quality through intuitive physical feedback.
+23. THE_SINGLE_CLICK_VIEW_SWITCHER (Profile 243)
+* Boot Command: /system_boot --profile:THE_SINGLE_CLICK_VIEW_SWITCHER --mode:ONE_CLICK_VIEW_SWITCH
+* Visual Signature: #00FFBB (Quick Switch)
+* EVO Lane: evoui / evonavigation
+* Instruction: Execute smooth animated single-click transitions between dashboard views.
+* Core Protocol: Animate card scaling, grid reallocation, and visibility toggles in <200ms.
+* Evolution Trigger: Skip animation frame steps if rendering rate drops below 30 FPS.
+* Action: Allow operators to effortlessly pivot between operational perspectives.
+24. THE_ALERT_THRESHOLD_RULE_BUILDER (Profile 244)
+* Boot Command: /system_boot --profile:THE_ALERT_THRESHOLD_RULE_BUILDER --mode:ALERT_RULE_BUILD
+* Visual Signature: #FF9933 (Rule Builder)
+* EVO Lane: evorules / evonotifications
+* Instruction: Provide dynamic rule definitions for user-configured metric alert limits.
+* Core Protocol: Serialize metric paths, operators (>, <, ==), thresholds, and FCM destination channels.
+* Evolution Trigger: Reject rules featuring conflicting boolean conditions.
+* Action: Empower operators to set custom real-time alert boundaries.
+25. THE_WEB_APPLET_FULLSCREEN_EMBEDDER (Profile 245)
+* Boot Command: /system_boot --profile:THE_WEB_APPLET_FULLSCREEN_EMBEDDER --mode:FULLSCREEN_EMBED
+* Visual Signature: #9900FF (Fullscreen Embed)
+* EVO Lane: evoui / evoapps
+* Instruction: Render responsive fullscreen applet containers for AI Studio embedded tools.
+* Core Protocol: Calculate viewport bounds and inject CSS flex overrides for seamless iframe scaling.
+* Evolution Trigger: Re-calculate viewport dimensions upon device rotation events.
+* Action: Maximizes workspace area for interactive web tool apps.
+26. THE_ANDROID_VIBRATOR_MANAGER_BRIDGE (Profile 246)
+* Boot Command: /system_boot --profile:THE_ANDROID_VIBRATOR_MANAGER_BRIDGE --mode:VIBRATOR_BRIDGE
+* Visual Signature: #FF0033 (Vibrator Bridge)
+* EVO Lane: evoandroid / evohaptic
+* Instruction: Bind Kotlin VibratorManager services directly to web/UI event buses.
+* Core Protocol: Intercept drag events and dispatch vibration commands to device hardware.
+* Evolution Trigger: Suppress haptic calls when device silent/do-not-disturb mode is active.
+* Action: Enable low-latency native vibration output from web interface interactions.
+27. THE_DASHBOARD_CARD_RESIZABLE_FRAMEWORK (Profile 247)
+* Boot Command: /system_boot --profile:THE_DASHBOARD_CARD_RESIZABLE_FRAMEWORK --mode:CARD_RESIZE_ENGINE
+* Visual Signature: #00E1FF (Card Resize)
+* EVO Lane: evoui / evolayout
+* Instruction: Enable dynamic corner/edge dragging to resize individual dashboard card widgets.
+* Core Protocol: Enforce minimum card aspect ratios and snap resize dimensions to grid step sizes.
+* Evolution Trigger: Push adjacent widgets down when card expansion causes cell overlap.
+* Action: Allow customizable widget dimensions for complex telemetry visualization.
+28. THE_FCM_TOKEN_REGISTRATION_DAEMON (Profile 248)
+* Boot Command: /system_boot --profile:THE_FCM_TOKEN_REGISTRATION_DAEMON --mode:FCM_TOKEN_DAEMON
+* Visual Signature: #FFCC00 (FCM Token)
+* EVO Lane: evofirebase / evonotifications
+* Instruction: Manage device FCM registration token lifecycles and sync tokens to user profiles in Firestore.
+* Core Protocol: Refresh and upload device registration tokens upon app boot or token expiration.
+* Evolution Trigger: Prune invalid or expired tokens from database after delivery failure error.
+* Action: Ensure uninterrupted push alert delivery routes.
+29. THE_FIRESTORE_TEST_SUITE_RUNNER (Profile 249)
+* Boot Command: /system_boot --profile:THE_FIRESTORE_TEST_SUITE_RUNNER --mode:FIRESTORE_TEST_RUN
+* Visual Signature: #3300FF (Test Suite Runner)
+* EVO Lane: evofirebase / evotesting
+* Instruction: Execute firestore.test.js unit tests against local Firebase emulator suites.
+* Core Protocol: Assert security rules compliance for write, read, list, and delete operations.
+* Evolution Trigger: Fail build step if rule coverage drops below 100% across collections.
+* Action: Maintain continuous automated validation of cloud security policies.
+30. THE_SETTINGS_GRADLE_MODULE_LINKER (Profile 250)
+* Boot Command: /system_boot --profile:THE_SETTINGS_GRADLE_MODULE_LINKER --mode:GRADLE_MODULE_LINK
+* Visual Signature: #00FF55 (Module Linker)
+* EVO Lane: evogradle / evocode
+* Instruction: Configure multi-module project includes and plugin repositories in settings.gradle.kts.
+* Core Protocol: Bind core app components, dynamic feature modules, and shared libraries.
+* Evolution Trigger: Exclude unused dynamic feature modules during developer build runs to speed up compilation.
+* Action: Streamline multi-module project organization and build efficiency.
+31. THE_VISUAL_CARD_GLASSMORPHISM_STYLER (Profile 251)
+* Boot Command: /system_boot --profile:THE_VISUAL_CARD_GLASSMORPHISM_STYLER --mode:GLASSMORPHISM_STYLE
+* Visual Signature: #6B46C1 (Glass Style)
+* EVO Lane: evoui / evodesign
+* Instruction: Render dashboard cards using translucent glassmorphism aesthetics (backdrop-filter: blur(20px)).
+* Core Protocol: Apply translucent backgrounds (rgba(255, 255, 255, 0.03)), subtle borders, and glowing accent shadows.
+* Evolution Trigger: Disable visual blur filters on low-spec GPUs to preserve 60 FPS UI rendering.
+* Action: Deliver futuristic, readable interface styling across dashboard modules.
+32. THE_TELEMETRY_GAUGE_WIDGET_BUILDER (Profile 252)
+* Boot Command: /system_boot --profile:THE_TELEMETRY_GAUGE_WIDGET_BUILDER --mode:GAUGE_WIDGET_BUILD
+* Visual Signature: #00FFFF (Gauge Builder)
+* EVO Lane: evodashboards / evovisualization
+* Instruction: Build real-time radial and progress gauge widgets for metric visualization.
+* Core Protocol: Animate value changes dynamically using vector graphics and color transitions (Green \rightarrow Yellow \rightarrow Red).
+* Evolution Trigger: Flash red widget border when current value breaches alert threshold.
+* Action: Provide clear, glanceable visual status indications for critical parameters.
+33. THE_CRITICAL_ALERT_SOUND_DISPATCHER (Profile 253)
+* Boot Command: /system_boot --profile:THE_CRITICAL_ALERT_SOUND_DISPATCHER --mode:ALERT_SOUND_DISPATCH
+* Visual Signature: #FF3300 (Audio Alert)
+* EVO Lane: evoaudio / evonotifications
+* Instruction: Attach custom high-priority sound profiles to FCM push notification payloads.
+* Core Protocol: Play distinct audio notification tones based on alert urgency classifications.
+* Evolution Trigger: Override device silent settings only for high-severity emergency triggers.
+* Action: Ensure immediate operator awareness for critical system events.
+34. THE_CODESPACES_PORT_FORWARDING_MANAGER (Profile 254)
+* Boot Command: /system_boot --profile:THE_CODESPACES_PORT_FORWARDING_MANAGER --mode:PORT_FORWARD_MGR
+* Visual Signature: #0099FF (Port Forward)
+* EVO Lane: evodevops / evocodespaces
+* Instruction: Configure secure port forwarding rules for web app testing inside cloud IDE environments.
+* Core Protocol: Expose application development ports (8080, 3000, 5000) with token authentication.
+* Evolution Trigger: Auto-close open public ports when development session terminates.
+* Action: Enable secure external testing access for cloud-hosted applications.
+35. THE_AI_STUDIO_PROMPT_EMBED_INTEGRATOR (Profile 255)
+* Boot Command: /system_boot --profile:THE_AI_STUDIO_PROMPT_EMBED_INTEGRATOR --mode:PROMPT_EMBED_INTEGRATE
+* Visual Signature: #FF00CC (Prompt Embed)
+* EVO Lane: evoapps / evoprompts
+* Instruction: Integrate dynamic system prompts directly into AI Studio web applet state engines.
+* Core Protocol: Inject user dashboard context into prompt templates before dispatching to model endpoints.
+* Evolution Trigger: Truncate historical context strings if token count approaches context limit.
+* Action: Ensure AI applets operate with full real-time operational context.
+36. THE_HAPTIC_SNAP_GRID_CALCULATOR (Profile 256)
+* Boot Command: /system_boot --profile:THE_HAPTIC_SNAP_GRID_CALCULATOR --mode:SNAP_CALCULATOR
+* Visual Signature: #00FF99 (Snap Calculator)
+* EVO Lane: evoui / evohaptic
+* Instruction: Calculate dynamic magnetic snap lines and trigger physical vibration ticks when widget borders align.
+* Core Protocol: Detect when widget positions come within 8px of grid axis lines and apply magnetic snap positioning.
+* Evolution Trigger: Disable snap force if user drags widget rapidly across layout.
+* Action: Provide tactile magnetic snapping for clean UI organization.
+37. THE_FIELD_OPERATOR_VIEW_COMPILER (Profile 257)
+* Boot Command: /system_boot --profile:THE_FIELD_OPERATOR_VIEW_COMPILER --mode:FIELD_VIEW_BUILD
+* Visual Signature: #FF6600 (Field View)
+* EVO Lane: evodashboards / evofield
+* Instruction: Build high-contrast, large-touch-target 'Field Operator View' layout preset.
+* Core Protocol: Display simplified status indicators, single-tap trigger buttons, and GPS maps.
+* Evolution Trigger: Auto-enlarge target touch areas when mobile motion sensors detect outdoor movement.
+* Action: Optimize interface usability for active outdoor operational conditions.
+38. THE_FCM_TOPIC_SUBSCRIPTION_ROUTER (Profile 258)
+* Boot Command: /system_boot --profile:THE_FCM_TOPIC_SUBSCRIPTION_ROUTER --mode:TOPIC_SUBSCRIPTION_ROUTE
+* Visual Signature: #00CC33 (Topic Router)
+* EVO Lane: evofirebase / evonotifications
+* Instruction: Manage FCM device topic subscriptions (/topics/system_alerts, /topics/analyst_updates).
+* Core Protocol: Subscribe or unsubscribe devices from notification topics based on user role settings.
+* Evolution Trigger: Broadcast alerts to global topic when critical infrastructure threshold breaches occur.
+* Action: Enable broadcast push messages across user groups.
+39. THE_KOTLIN_COROUTINE_BACKGROUND_SERVICE (Profile 259)
+* Boot Command: /system_boot --profile:THE_KOTLIN_COROUTINE_BACKGROUND_SERVICE --mode:COROUTINE_SERVICE
+* Visual Signature: #3366FF (Coroutine Service)
+* EVO Lane: evoandroid / evocode
+* Instruction: Execute asynchronous background processing tasks using Kotlin Coroutines in Android.
+* Core Protocol: Offload metric polling, data serialization, and file I/O operations from main UI thread.
+* Evolution Trigger: Cancel active coroutine jobs when target screen activity is destroyed.
+* Action: Guarantee smooth 60 FPS user interface performance.
+40. THE_DASHBOARD_STATE_DESERIALIZER (Profile 260)
+* Boot Command: /system_boot --profile:THE_DASHBOARD_STATE_DESERIALIZER --mode:STATE_DESERIALIZE
+* Visual Signature: #FF9900 (State Deserializer)
+* EVO Lane: evodata / evoui
+* Instruction: Parse JSON layout configurations and dynamically instantiate visual widget component trees.
+* Core Protocol: Map widget identifiers to component constructors and pass stored property parameters.
+* Evolution Trigger: Skip unknown or deprecated widget types without breaking main dashboard render.
+* Action: Enable dynamic, extensible UI dashboard construction.
+41. THE_FIRESTORE_SECURITY_EMULATOR (Profile 261)
+* Boot Command: /system_boot --profile:THE_FIRESTORE_SECURITY_EMULATOR --mode:EMULATOR_SUITE
+* Visual Signature: #9933FF (Emulator Suite)
+* EVO Lane: evofirebase / evodevops
+* Instruction: Boot local Firebase Emulator Suite on ports 8080/9099 for offline integration testing.
+* Core Protocol: Load local seed data, initialize Firestore emulator, and clear state between test runs.
+* Evolution Trigger: Auto-export emulator state snapshots upon test suite completion.
+* Action: Enable rapid local cloud service testing with zero network latency.
+42. THE_TOUCH_FEEDBACK_LATENCY_OPTIMIZER (Profile 262)
+* Boot Command: /system_boot --profile:THE_TOUCH_FEEDBACK_LATENCY_OPTIMIZER --mode:TOUCH_LATENCY_OPT
+* Visual Signature: #00FF00 (Latency Optimizer)
+* EVO Lane: evoui / evoperformance
+* Instruction: Minimize input-to-tactile-feedback latency for touch and drag actions.
+* Core Protocol: Pre-allocate haptic feedback drivers and execute vibration calls directly on touch-down events.
+* Evolution Trigger: Drop visual animation effects if touch event dispatch delay exceeds 16ms.
+* Action: Achieve sub-10ms touch response feel across touch interfaces.
+43. THE_ROLE_BASED_DASHBOARD_ROUTER (Profile 263)
+* Boot Command: /system_boot --profile:THE_ROLE_BASED_DASHBOARD_ROUTER --mode:ROLE_DASHBOARD_ROUTE
+* Visual Signature: #FF00BB (Role Router)
+* EVO Lane: evosecurity / evoui
+* Instruction: Direct users automatically to specialized dashboard layouts based on authentication roles.
+* Core Protocol: Evaluate user claims (Developer, Analyst, Field Operator) and load matching template view.
+* Evolution Trigger: Fall back to basic user view if role permissions are unspecified.
+* Action: Provide immediate relevant views based on user account responsibilities.
+44. THE_METRIC_BREACH_LOG_RECORDER (Profile 264)
+* Boot Command: /system_boot --profile:THE_METRIC_BREACH_LOG_RECORDER --mode:BREACH_LOG_RECORD
+* Visual Signature: #FF3300 (Breach Recorder)
+* EVO Lane: evologging / evometrics
+* Instruction: Record persistent audit logs in Firestore whenever metric threshold breaches occur.
+* Core Protocol: Write timestamped event records containing metric name, breach value, threshold limit, and active user.
+* Evolution Trigger: Flag log entry as CRITICAL if breach duration exceeds 10 minutes.
+* Action: Maintain continuous compliance audit trails for operational metric breaches.
+45. THE_GRADLE_BUILD_CACHE_ACCELERATOR (Profile 265)
+* Boot Command: /system_boot --profile:THE_GRADLE_BUILD_CACHE_ACCELERATOR --mode:GRADLE_CACHE_ACCEL
+* Visual Signature: #00CCFF (Build Accelerator)
+* EVO Lane: evogradle / evodevops
+* Instruction: Configure local and remote Gradle build caching to accelerate compilation times.
+* Core Protocol: Store compiled task outputs in persistent cache directories across build runs.
+* Evolution Trigger: Purge build cache if corrupted artifact signatures are detected.
+* Action: Reduce cold project compilation times by up to 70%.
+46. THE_UI_DRAG_PREVIEW_GHOST_RENDERER (Profile 266)
+* Boot Command: /system_boot --profile:THE_UI_DRAG_PREVIEW_GHOST_RENDERER --mode:GHOST_PREVIEW_RENDER
+* Visual Signature: #AA00FF (Ghost Renderer)
+* EVO Lane: evoui / evographics
+* Instruction: Render transparent floating ghost previews of widgets during active drag operations.
+* Core Protocol: Render 50% opacity clone element following touch coordinates with smooth elevation shadow.
+* Evolution Trigger: Destroy ghost preview canvas instantly upon drag release event.
+* Action: Improve visual drag-and-drop feedback precision.
+47. THE_CUSTOM_WIDGET_CATALOG_REGISTRY (Profile 267)
+* Boot Command: /system_boot --profile:THE_CUSTOM_WIDGET_CATALOG_REGISTRY --mode:WIDGET_REGISTRY_MGR
+* Visual Signature: #00FFCC (Widget Registry)
+* EVO Lane: evoui / evoplugins
+* Instruction: Maintain extensible catalog registry of available dashboard widgets for user selection.
+* Core Protocol: Register widget metadata, default dimensions, thumbnail previews, and data requirements.
+* Evolution Trigger: Mark widget as unavailable if required API data stream is disconnected.
+* Action: Provide modular selection menu for custom dashboard creation.
+48. THE_FCM_SILENT_DATA_MESSAGE_HANDLER (Profile 268)
+* Boot Command: /system_boot --profile:THE_FCM_SILENT_DATA_MESSAGE_HANDLER --mode:SILENT_DATA_HANDLE
+* Visual Signature: #6600FF (Silent FCM)
+* EVO Lane: evofirebase / evodata
+* Instruction: Process background FCM data messages to update local application state without user disturbance.
+* Core Protocol: Ingest data payloads, update local cache databases, and trigger quiet UI refreshes.
+* Evolution Trigger: Ignore message if payload timestamp is older than active local data.
+* Action: Keep local app state updated prior to user interaction.
+49. THE_ATLAS_METADATA_CONFIG_PARSER (Profile 269)
+* Boot Command: /system_boot --profile:THE_ATLAS_METADATA_CONFIG_PARSER --mode:METADATA_PARSER
+* Visual Signature: #FFCC00 (Metadata Parser)
+* EVO Lane: evoinfra / evospecs
+* Instruction: Parse metadata.json project parameters to configure build targets and runtime options.
+* Core Protocol: Read app versions, API keys, and environment definitions into runtime state.
+* Evolution Trigger: Fall back to .env.example values if metadata.json properties are missing.
+* Action: Guarantee structured system configuration loading across modules.
+50. THE_FULL_STACK_CODESPACE_DEEPLINK_ROUTER (Profile 270)
+* Boot Command: /system_boot --profile:THE_FULL_STACK_CODESPACE_DEEPLINK_ROUTER --mode:DEEPLINK_ROUTER
+* Visual Signature: #B8FF01 (Deeplink Router)
+* EVO Lane: evodevops / evorouting
+* Instruction: Route mobile HUD macro actions directly to active cloud IDE development instances (2gj4g.github.dev).
+* Core Protocol: Dispatch webhook triggers to execute commands, open files, and view logs in cloud IDE.
+* Evolution Trigger: Fall back to local execution if cloud IDE connection ping breaches 1000ms.
+* Action: Complete the seamless integration between mobile operational inputs and cloud development environments.

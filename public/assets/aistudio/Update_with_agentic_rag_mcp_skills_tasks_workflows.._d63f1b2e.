@@ -1,0 +1,90 @@
+﻿Legacy App Deprecation & Decommissioning Matrix
+The brittle automation stack—manual shell/CLI setups (Termux), imperative scripts (QPython), rule-based UI macros (Tasker), and disconnected flat-file vaults (Obsidian, Notion)—is officially retired in favor of an Intent-Driven, Self-Correcting Digital Twin Architecture centered on Evo Bio Atlas and the OpenPlanter Godmode Hub.
+Deprecated Legacy Layer
+	Why It Is Retired
+	Active Agentic Replacement (Zero-Cloud / Hybrid)
+	Termux & Manual CLI Glue
+	Brittle shell wrappers and manual compilation break across OS/UI updates.
+	Horus, Kai 9000, OpenShell, and PRoot / Docker enclaves executing standardized MCP tool calls.
+	QPython & Hardcoded Regex
+	Deterministic scripts fail whenever input layouts or API schemas shift.
+	OpenCode, DSPy, and TextGrad probabilistic reasoning loops with dynamic JSON schemas.
+	Tasker & Rule-Based Macros
+	Fragile UI-coordinate triggers crash on minor app layout changes.
+	OpenClaw HEARTBEAT.md daemons, Knotwork human-gated agents, and A2UI / AUI dynamic interfaces.
+	Obsidian, Notion & Note Silos
+	Static, unlinked markdown folders cause context fragmentation and hallucination.
+	Agentic RAG (LightRAG + ChromaDB / FAISS), NotebookLM, and unified /data/atlas_vfs/ vector memory.
+	Updated Top 30 Stack: Agentic RAG, MCP, Skills, Workflows & Digital Twin
+Your TCL 50 XL NXTPAPER 5G (Android 15, Dimensity 6300, 6 GB physical + 6 GB virtual RAM) already has Kai 9000, Hermes Mobile, Horus, PocketClaw, Agent, oxproxion, Cherry Studio, Google AI Studio, TypeAssist, LocalMathy, Sherpr, FitBuddy, and SDAI installed. Below is the updated 30-item stack replacing legacy tools with sovereign agentic infrastructure.
+Pillar 1: Sovereign Runtimes, Sandboxes & Interop Gateways (1–7)
+1. OpenClaw (evoclaw) — Local-first, messaging-native personal AgentOS gateway connecting Telegram, Discord, Matrix, and WhatsApp via SOUL.md, AGENTS.md, MEMORY.md, and scheduled HEARTBEAT.md turns.
+2. OpenCode (evocoding) — Inside Horus — Terminal-native Go/TUI software agent with Language Server Protocol (LSP) indexing, Plan/Build modes, and /undo rollback running inside your already-installed Horus Linux terminal instead of Termux.
+3. OpenShell & Docker / PRoot Enclaves — Policy-enforced POSIX security sandboxes mapped to /data/atlas_vfs/ to isolate untrusted code execution and prevent unauthorized filesystem mutations.
+4. OpenHands & ZeroClaw / OpenLobster — Autonomous multi-file engineering agents (OpenHands) paired with ultra-lightweight Rust (ZeroClaw) and hardened Go (OpenLobster) edge runtimes.
+5. Knotwork (F-Droid — in your AI Chat list) — Native Android on-device agent runner featuring human-in-the-loop approval ("asks before it acts") for safe physical-world task execution.
+6. Switchboard (F-Droid — in your AI Chat list) — Native multi-account LibreChat mobile client supporting offline reading, dictation, and unified endpoint routing.
+7. Obtainium (F-Droid / GitHub) — Tracks and updates open-source AI APKs directly from GitHub Releases so Kai 9000, Horus, and PocketClaw stay current without store delays.
+Pillar 2: Agentic RAG, Vector Mesh & Semantic Memory (8–13)
+1. LightRAG + ChromaDB / FAISS (evolinks) — Hybrid knowledge-graph and vector retrieval pipeline (Chunk -> embed -> retrieve -> rerank -> cite) utilizing length-penalized similarity scoring and Write-Ahead Logging (WAL) to prevent context loss.
+2. OntologyRAG / DiRAG + Neo4j — Dictionary-infused and ontology-grounded GraphRAG (UMLS, HPO, BioBERT embeddings) that resolves ambiguous cross-document entities without hallucinations.
+3. NotebookLM (NotebookLLM) — Grounded synthesis workspace converting dense playbooks, legal/zoning documents, and research PDFs into structured briefs, visual decks, and audio overviews.
+4. OpenWebUI (evo-openwebui) — Self-hosted multi-model command cockpit supporting @ model routing, response merging, A2UI visual cards, and mounted RAG collections.
+5. BrainRepo PARA + Syncthing-Fork — P2P file-native memory mesh synchronizing /data/atlas_vfs/ and /Proofstack/ between your Android node and cloud/desktop workspaces with zero vendor lock-in.
+6. DSPy + TextGrad + EvoAgentX (ACE Loop) — Programmatic prompt optimization (DSPy), text-gradient backpropagation (TextGrad), and self-evolving playbooks (Reflector + Curator DeltaBatch updates).
+Pillar 3: MCP Servers & A2A / A2UI / A2C Protocols (14–19)
+1. mcp + fastmcp SDKs (Model Context Protocol v1.0) — Standardized JSON-RPC 2.0 tool servers exposing filesystem, SQLite Central Nervous System (cns.db), GitHub, Postgres, and sensor streams with lazy schema loading (<5% context overhead).
+2. A2A Protocol (/.well-known/agent-card.json) — Linux Foundation Agent-to-Agent JSON-RPC interoperability allowing OpenClaw, CrewAI, LangGraph, and Google ADK agents to discover capabilities and delegate stateful tasks.
+3. A2UI / AUI & A2C Protocol Adapters — Agent-to-User Interface dynamic 3-Card HUD rendering (NOW / WHY / PROOF) paired with Agent-to-Compute cloud bursting (Google Colab A100/L4, Kaggle, RunPod, Binder).
+4. LiteLLM + OpenRouter Dispatcher (Tiered Arbitrageur) — Routes simple voice/check tasks to local $0 models (Layer 1), pattern checks to fast models (Layer 2), and complex synthesis to frontier models (Layer 3: Claude, Gemini, Kimi K2) under strict spend caps.
+5. Langfuse + Arize Phoenix — Full-trace LLMOps observability auditing reasoning trees, token economics, latency, and hallucination drift.
+6. Google AI Edge Gallery (LiteRT-LM) — Open-source Google edge runtime for hardware-accelerated multimodal Gemma inference and offline Mobile Actions.
+Pillar 4: Edge LLMs, VLMs & World-Building Digital Twin (20–25)
+1. Gemma 4 E2B / E4B (.litertlm / GGUF Q4_K_M) — Primary on-device multimodal foundation model sized safely within your TCL 50 XL's 6 GB physical RAM ceiling.
+2. Qwen2.5-VL-3B-Instruct (Q4_K_M + mmproj) — Edge Vision-Language Model for real-time screenshot analysis, receipt/proof OCR, and spatial/field inspection.
+3. Qwen2.5-Coder-1.5B & Whisper base.en GGML — Sub-second offline JSON/code synthesis and zero-cloud voice macro transcription (;now, ;log, ;eod).
+4. Digital Twin Builder (CTLab-ITMO/DigitalTwinBuilder & PyChrono) — End-to-end multi-agent pipeline (Nemotron-Orchestrator-8B + SmolLM3 + Struct-SQL + Qwen3-Coder-30B) translating natural-language specs into relational telemetry schemas, executable simulation modules, RTSP/ONVIF sensor streams, and fail-closed anomaly detectors.
+5. Evo Bio Atlas & Evo 2 / BioNeMo (evobiocommons) — Living biometric and consciousness digital twin correlating wearable/lifestyle telemetry (sleep, stress, biometrics) with genomic/molecular foundation models (Evo 2, PySCF, MACE).
+6. OpenPlanter Recursive Engine & Godmode ArenaScore — Cross-corpus entity resolution and evidence-chain builder scored via \text{ArenaScore} = 0.30(\text{ROI}) + 0.25(\text{Stability}) + 0.15(\text{Safety}) + 0.15(\text{Proof}) + 0.15(\text{Shipping}).
+Pillar 5: Workflow Orchestrators & AI-Native Diet/Fitness Stack (26–30)
+1. n8n (Self-Hosted Docker) + Dify.ai — Event-driven webhook orchestrators and visual Agentic RAG workflow builders bridging external APIs and MCP servers.
+2. CrewAI + LangGraph + Mastra — Hierarchical role-based multi-agent teams (Researcher, Architect, Red-Team Verifier) and deterministic state-graph pipelines.
+3. GhostWork (Ambient L1–L4 Memory & Skill Compiler) — Captures cross-app operational patterns across Working, Episodic, Semantic, and Procedural memory layers to auto-compile reusable SKILL.md modules nightly.
+4. Chompass (F-Droid) — Ad-free open-source AI nutrition tracker (photo, voice, or text meal logging) feeding biometric telemetry into Evo Bio Atlas.
+5. Waistline + Solo Forge + wger (F-Droid) — Offline barcode food diary (JSON/CSV export for MCP ingestion), fasting/macro tracker, and open-source workout manager pairing with your installed FitBuddy.
+File-Native Skills, SASE Tasks & Agentic Workflows
+1. Sovereign VFS & Skill Architecture (/data/atlas_vfs/)
+* Two-Phase Skill Discovery (SKILL.md): At startup, agents scan only YAML frontmatter (name and Use when... trigger conditions) to keep context lean, loading full procedural instructions on demand via invoke_skill.
+* Persona & Governance Files: SOUL.md anchors agent identity; AGENTS.md / MENTOR.md enforces architectural invariants (\text{Stability} > \text{Explainability} > \text{Reusability} > \text{Scalability} > \text{Novelty}).
+* Write-Ahead Logging (WAL) & Memory Protection: Whenever active session context exceeds 60%, normal turns pause to flush working state into working-buffer.md and SESSION-STATE.md before compaction.
+* SASE Work-Order Lifecycle: Human intent is authored as a declarative BriefingScript (SPEC.md) + LoopScript, executed in parallel by subagents (Code-Explorer, Planner, Security-Reviewer), and returned either as a Consultation Request Pack (CRP) for human escalation or a Merge-Readiness Pack (MRP) with verified test/diff proofs.
+2. World-Building & Time-Boxed Execution Loops (Sense -> Decide -> Act)
+World-building tasks iterate through a three-stage loop (Plan Phase \rightarrow Draft-Review Loop \rightarrow Build-Guidance Loop) governed by strict time-boxed cadences:
+Cadence
+	Human Operator Trigger (ACE)
+	Autonomous Agent Delegation (AEE)
+	Verifiable Output (Proofstack)
+	1 Min
+	Select context tag (LAB / PROP / FIELD / CONTENT).
+	Generate 3-Card A2UI HUD (NOW / WHY / PROOF) + \le 12\text{s} Whisper audio brief.
+	Saved HUD note + timestamped proof link.
+	5 Min
+	Capture field event, biometric log, or receipt photo.
+	Parse via VLM (Qwen2.5-VL), update MEMORY.md & cns.db, compute ArenaScore delta.
+	Audit-ready JSON/CSV entry + proof link.
+	15 Min
+	Execute 1 micro-shippable (underwrite deal, tighten rules, record short).
+	Draft structured copy, score candidate, or compile schema validation.
+	Release-ready micro-artifact.
+	30 Min
+	Upgrade 1 pipeline step (MCP server, RAG index, or deal scanner).
+	Generate SKILL.md / LoopScript code + run automated AST/structural tests.
+	Verified pipeline module + test pass (MRP).
+	60–90 Min
+	Weekly win synthesis & system bottleneck simulation.
+	Run multi-scenario BUY / WAIT / SUBSTITUTE models & compile 7-day micro-plan.
+	Compiled PDF/NotebookLM bundle + calendar blocks.
+	Immediate Execution Sequence (Next 30 Minutes)
+1. Purge & Re-Map: Skip installing Termux or standalone QPython; use your already-installed Horus (for OpenCode CLI) and Kai 9000 / Hermes Mobile (as your MCP/A2A edge clients).
+2. Queue F-Droid Native Replacements: Finish SDAI, then install Knotwork, Switchboard, Syncthing-Fork, Obtainium, Chompass, and Waistline to complete your offline-first mobile cockpit.
+3. Initialize Sovereign VFS & Edge Weights: Mount your A2 MicroSDXC card as /data/atlas_vfs/, load Gemma 4 E2B/E4B and Qwen2.5-VL-3B (Q4_K_M) into Agent / Google AI Edge Gallery, and bind your local MCP server endpoint (127.0.0.1:8080) into Hermes Mobile and oxproxion.

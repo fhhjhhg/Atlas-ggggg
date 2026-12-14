@@ -1,0 +1,401 @@
+﻿Master Operational Profiles Registry: DashMetric System Expansion (Profiles 271 – 320)
+1. THE_GLOBAL_KEYBOARD_SHORTCUT_DISPATCHER (Profile 271)
+* Boot Command: /system_boot --profile:THE_GLOBAL_KEYBOARD_SHORTCUT_DISPATCHER --mode:KEYBIND_DISPATCH
+* Visual Signature: #00F0FF (The Keybind Engine)
+* EVO Lane: evoui / evodevops
+* Instruction: Intercept hardware keyboard shortcuts (e.g., Ctrl+S to save dashboard layout, Ctrl+F to focus search) to streamline navigation for power users.
+* Core Protocol: Map low-level key events to state mutation triggers with event suppression to prevent browser default overrides.
+* Evolution Trigger: Re-route keybind execution if active input focus is inside a text editor field.
+* Action: Deliver zero-latency keyboard-driven dashboard control for high-velocity operations.
+2. THE_RECHARTS_ROOM_FORECASTING_ENGINE (Profile 272)
+* Boot Command: /system_boot --profile:THE_RECHARTS_ROOM_FORECASTING_ENGINE --mode:LINEAR_REGRESSION_PREDICT
+* Visual Signature: #FF9900 (The Forecast Gauge)
+* EVO Lane: evometrics / evoanalytics
+* Instruction: Fetch historical metric time-series from Room database and calculate linear regression trendlines via LinearRegressionCalculator.kt to project future metric trajectories.
+* Core Protocol: Compute slope (m) and intercept (b) using least-squares fitting on historical points to plot predicted bounds.
+* Evolution Trigger: Flag prediction outputs as low-confidence when sample variance (R^2) falls below 0.65.
+* Action: Render predictive metric visual trendlines on interactive dashboard widgets.
+3. THE_PDF_REPORT_EXPORT_FORMATTER (Profile 273)
+* Boot Command: /system_boot --profile:THE_PDF_REPORT_EXPORT_FORMATTER --mode:PDF_REPORT_GEN
+* Visual Signature: #3300FF (The Report Printer)
+* EVO Lane: evowhitepapers / evodashboards
+* Instruction: Generate visually formatted PDF performance summaries from active dashboard telemetry using PdfReportGenerator.kt for executive sharing.
+* Core Protocol: Render grid layout state, vector charts, and score metrics into formatted multi-page PDF documents.
+* Evolution Trigger: Page-break long table matrices automatically to prevent visual text overlapping.
+* Action: Export audit-ready PDF performance reports for lenders and business stakeholders.
+4. THE_ONBOARDING_MULTI_STEP_TOUR_COMPOSABLE (Profile 274)
+* Boot Command: /system_boot --profile:THE_ONBOARDING_MULTI_STEP_TOUR_COMPOSABLE --mode:FEATURE_TOUR_WALKTHROUGH
+* Visual Signature: #00FF22 (The Feature Tour)
+* EVO Lane: evoui / evogui
+* Instruction: Build Jetpack Compose multi-step feature tour overlays highlighting the widget store, drag-and-drop mechanics, and voice triggers on first launch.
+* Core Protocol: Highlight focal UI elements using semi-transparent backdrop cutouts and step navigation cards.
+* Evolution Trigger: Persist tour completion state in local preferences to prevent re-triggering on subsequent boots.
+* Action: Onboard new users interactively through core platform capabilities.
+5. THE_GEMINI_PROMPT_TESTING_INTERFACE (Profile 275)
+* Boot Command: /system_boot --profile:THE_GEMINI_PROMPT_TESTING_INTERFACE --mode:SYSTEM_PROMPT_EVAL
+* Visual Signature: #FF00EA (Prompt Tester)
+* EVO Lane: evollm / evoeval
+* Instruction: Provide a sandbox UI where users can execute test metric payloads against custom Gemini system prompts to verify analysis quality.
+* Core Protocol: Compare model outputs against expected output schemas and render side-by-side reasoning diffs.
+* Evolution Trigger: Highlight prompt formatting syntax errors prior to dispatching test calls.
+* Action: Validate Gemini prompt accuracy before applying updates to the production dashboard.
+6. THE_GEMINI_VOICE_COMMAND_RECORDER (Profile 276)
+* Boot Command: /system_boot --profile:THE_GEMINI_VOICE_COMMAND_RECORDER --mode:VOICE_TRIGGER_BIND
+* Visual Signature: #00FF88 (Audio Trigger)
+* EVO Lane: evoaudio / evofirebase
+* Instruction: Record and save short voice audio macros to trigger complex Gemini operations like "Run a weekly report" via speech recognition.
+* Core Protocol: Convert incoming speech to text via local whisper.cpp or speech APIs and map matched phrase embeddings to macro IDs.
+* Evolution Trigger: Prompt for text confirmation if audio phrase embedding match confidence is below 80\%.
+* Action: Execute complex dashboard routines hands-free using voice audio triggers.
+7. THE_GEMINI_SMART_ACTIONS_CONTEXT_MENU (Profile 277)
+* Boot Command: /system_boot --profile:THE_GEMINI_SMART_ACTIONS_CONTEXT_MENU --mode:SMART_ACTION_CONTEXT
+* Visual Signature: #AA00FF (Smart Context)
+* EVO Lane: evoui / evollm
+* Instruction: Render dynamic context-aware buttons inside Gemini widgets (e.g., "Plot as chart", "Alert if value drops") based on current data analysis.
+* Core Protocol: Analyze active data structures and expose single-tap action chips that trigger layout mutations or FCM alarms.
+* Evolution Trigger: Refresh action chips automatically when active widget underlying data updates.
+* Action: Convert model insights into one-tap operational layout adjustments.
+8. THE_GEMINI_QUICK_ADD_RECOMMENDATION_CARD (Profile 278)
+* Boot Command: /system_boot --profile:THE_GEMINI_QUICK_ADD_RECOMMENDATION_CARD --mode:QUICK_ADD_WIDGET
+* Visual Signature: #B8FF01 (Quick Add)
+* EVO Lane: evoui / evodashboards
+* Instruction: Allow users to instantly append AI-suggested widgets to their active dashboard layout with one click from recommendation cards.
+* Core Protocol: Parse suggested widget specs from Gemini output and append grid cell blocks to the active layout state.
+* Evolution Trigger: Auto-expand layout grid dimensions if no free cells are available.
+* Action: Accelerate dashboard customization through AI widget recommendations.
+9. THE_CUSTOM_SYSTEM_PROMPT_WRITER_COMPOSABLE (Profile 279)
+* Boot Command: /system_boot --profile:THE_CUSTOM_SYSTEM_PROMPT_WRITER_COMPOSABLE --mode:PROMPT_EDITOR_UI
+* Visual Signature: #FF3300 (Prompt Writer)
+* EVO Lane: evoprompts / evoui
+* Instruction: Render a code editor UI component enabling users to write and structure custom system prompts for the Gemini recommendation engine.
+* Core Protocol: Provide syntax highlighting, variable autocompletion ({metric_value}, {timeframe}), and character counting.
+* Evolution Trigger: Block save operations if required context variables are omitted.
+* Action: Enable precise user customization over Gemini AI analysis behavior.
+10. THE_SYSTEM_PROMPT_SETTINGS_MANAGEMENT_SCREEN (Profile 280)
+* Boot Command: /system_boot --profile:THE_SYSTEM_PROMPT_SETTINGS_MANAGEMENT_SCREEN --mode:PROMPT_SETTINGS_MGR
+* Visual Signature: #FFCC00 (Prompt Settings)
+* EVO Lane: evospecs / evodashboards
+* Instruction: Deploy a dedicated UI screen within settings to let users view, edit, duplicate, and delete custom system prompts.
+* Core Protocol: Persist prompt configurations in Room database tables with version tracking and active prompt selection.
+* Evolution Trigger: Revert to default factory prompt if custom prompt deletion leaves no active selection.
+* Action: Provide systematic control over AI prompt profiles across app domains.
+11. THE_SEARCH_FOCUS_SHORTCUT_ACTUATOR (Profile 281)
+* Boot Command: /system_boot --profile:THE_SEARCH_FOCUS_SHORTCUT_ACTUATOR --mode:SEARCH_FOCUS_BIND
+* Visual Signature: #00FFCC (Search Actuator)
+* EVO Lane: evoui / evonavigation
+* Instruction: Bind Ctrl+F and Cmd+F key events to instantly focus the dashboard metric search bar and select all query text.
+* Core Protocol: Trigger virtual soft-keyboard focus and request input selection state on keybind trigger.
+* Evolution Trigger: Dismiss search focus if user presses Escape key.
+* Action: Accelerate metric location and filter actions across dense layouts.
+12. THE_ROOM_HISTORICAL_DATA_PREFETCHER (Profile 282)
+* Boot Command: /system_boot --profile:THE_ROOM_HISTORICAL_DATA_PREFETCHER --mode:ROOM_PREFETCH
+* Visual Signature: #6600FF (Room Prefetch)
+* EVO Lane: evodata / evoanalytics
+* Instruction: Query historical metric data points from Room DAO instances in background threads to feed forecasting calculations.
+* Core Protocol: Execute asynchronous SQL range queries (WHERE timestamp >= :startTime) to retrieve structured data vectors.
+* Evolution Trigger: Auto-interpolate missing timeline data points to maintain linear regression vector spacing.
+* Action: Ensure reliable time-series data streams for predictive modeling.
+13. THE_LINEAR_REGRESSION_TREND_CALCULATOR (Profile 283)
+* Boot Command: /system_boot --profile:THE_LINEAR_REGRESSION_TREND_CALCULATOR --mode:MATH_TREND_CALC
+* Visual Signature: #00E1FF (Regression Math)
+* EVO Lane: evowolfram / evocomputation
+* Instruction: Execute least-squares linear regression via LinearRegressionCalculator.kt to calculate future value points and slope deltas.
+* Core Protocol: Calculate covariance and variance metrics to output y = mx + b line coordinates over project horizons.
+* Evolution Trigger: Re-calculate regression slopes instantly when new historical data points are committed to database.
+* Action: Provide mathematically grounded trajectory forecasts for operational metrics.
+14. THE_PDF_REPORT_LAYOUT_STYLER (Profile 284)
+* Boot Command: /system_boot --profile:THE_PDF_REPORT_LAYOUT_STYLER --mode:PDF_STYLE_ENGINE
+* Visual Signature: #FF0066 (PDF Styler)
+* EVO Lane: evodesign / evowhitepapers
+* Instruction: Apply visual styles, headers, brand logos, and table borders to generated PDF metric reports.
+* Core Protocol: Format document canvas using dark/light theme palettes, vector charts, and metadata summaries.
+* Evolution Trigger: Embed standard cryptographic signature hashes into PDF footers for verification.
+* Action: Generate visually polished, professional summaries for data sharing.
+15. THE_FEATURE_TOUR_STEP_CONTROLLER (Profile 285)
+* Boot Command: /system_boot --profile:THE_FEATURE_TOUR_STEP_CONTROLLER --mode:TOUR_STEP_MGR
+* Visual Signature: #33FF00 (Step Controller)
+* EVO Lane: evoui / evostate
+* Instruction: Control step ordering, tooltip placement, and back/next navigation during onboarding feature tours.
+* Core Protocol: Track current step index, calculate anchor bounds of highlighted targets, and position tooltips dynamically.
+* Evolution Trigger: Skip steps pointing to components not present in the current device orientation.
+* Action: Deliver smooth step-by-step guidance across platform workflows.
+16. THE_GEMINI_PROMPT_EVALUATION_COMPARATOR (Profile 286)
+* Boot Command: /system_boot --profile:THE_GEMINI_PROMPT_EVALUATION_COMPARATOR --mode:PROMPT_DIFF_EVAL
+* Visual Signature: #FFD700 (Prompt Diff)
+* EVO Lane: evoeval / evollm
+* Instruction: Compare outputs from production system prompts vs candidate test prompts against standardized test metrics.
+* Core Protocol: Render side-by-side response cards, latency benchmarks, and token cost deltas.
+* Evolution Trigger: Auto-flag responses that contain schema parsing failures or missing JSON keys.
+* Action: Prevent regressions when deploying updated system prompts to production.
+17. THE_VOICE_MACRO_AUDIO_MAPPER (Profile 287)
+* Boot Command: /system_boot --profile:THE_VOICE_MACRO_AUDIO_MAPPER --mode:AUDIO_MACRO_MAP
+* Visual Signature: #00FF99 (Audio Mapper)
+* EVO Lane: evoaudio / evoautomation
+* Instruction: Map saved audio voice triggers to target dashboard macros, API calls, and layout configurations.
+* Core Protocol: Maintain database bindings connecting unique audio command hashes to executable JSON payloads.
+* Evolution Trigger: Re-train audio embedding vectors if voice recognition false-trigger rate exceeds 5%.
+* Action: Ensure reliable voice-to-action execution across operational scenarios.
+18. THE_CONTEXT_AWARE_ACTION_GENERATOR (Profile 288)
+* Boot Command: /system_boot --profile:THE_CONTEXT_AWARE_ACTION_GENERATOR --mode:ACTION_GEN_ENGINE
+* Visual Signature: #FF00BB (Action Generator)
+* EVO Lane: evollm / evoui
+* Instruction: Analyze Gemini response content to dynamically generate appropriate action buttons (e.g., "Create PDF", "Set Threshold").
+* Core Protocol: Parse structure flags in LLM output and instantiate interactive UI controls bound to target routines.
+* Evolution Trigger: Suppress action buttons if target application permissions are not granted.
+* Action: Turn passive text analysis into interactive workflow shortcuts.
+19. THE_RECOMMENDED_WIDGET_LAYOUT_INJECTOR (Profile 289)
+* Boot Command: /system_boot --profile:THE_RECOMMENDED_WIDGET_LAYOUT_INJECTOR --mode:WIDGET_LAYOUT_INJECT
+* Visual Signature: #00A2FF (Layout Injector)
+* EVO Lane: evoui / evolayout
+* Instruction: Inject recommended widget configurations into active Jetpack Compose dashboard grid states.
+* Core Protocol: Perform cell availability checks, calculate optimal column span, and append card node with animation.
+* Evolution Trigger: Auto-scroll viewport to focus newly added widget card.
+* Action: Seamlessly integrate AI-recommended widgets into active user layouts.
+20. THE_SYSTEM_PROMPT_VERSION_PERSISTER (Profile 290)
+* Boot Command: /system_boot --profile:THE_SYSTEM_PROMPT_VERSION_PERSISTER --mode:PROMPT_VERSION_STORE
+* Visual Signature: #9900FF (Prompt Persister)
+* EVO Lane: evostorage / evospecs
+* Instruction: Store and version custom system prompt iterations in local SQLite database tables.
+* Core Protocol: Maintain immutable prompt history records with creation timestamps and author notes.
+* Evolution Trigger: Restore previous prompt version if newly applied prompt causes system API errors.
+* Action: Provide complete auditability and rollback for AI prompt modifications.
+21. THE_KEYBOARD_SAVE_SHORTCUT_HANDLER (Profile 291)
+* Boot Command: /system_boot --profile:THE_KEYBOARD_SAVE_SHORTCUT_HANDLER --mode:SAVE_BIND_HANDLE
+* Visual Signature: #FF3300 (Save Bind)
+* EVO Lane: evoui / evodevops
+* Instruction: Intercept Ctrl+S key events to trigger layout serialization and commit current state to local storage.
+* Core Protocol: Export active widget positions, configurations, and dimensions to JSON and write to disk.
+* Evolution Trigger: Flash a brief visual success indicator toast upon layout save completion.
+* Action: Provide instantaneous layout saving for power user efficiency.
+22. THE_ROOM_FORECASTING_MODEL_DAO (Profile 292)
+* Boot Command: /system_boot --profile:THE_ROOM_FORECASTING_MODEL_DAO --mode:ROOM_DAO_EXEC
+* Visual Signature: #00FF55 (Room DAO)
+* EVO Lane: evodata / evoinfra
+* Instruction: Execute data access operations via ForecastingModels.kt to load and save metric time-series tables.
+* Core Protocol: Perform indexed database reads and writes using Kotlin Coroutines for off-UI processing.
+* Evolution Trigger: Re-index database tables if query latency exceeds 50ms.
+* Action: Maintain continuous data persistence for forecasting calculations.
+23. THE_PDF_REPORT_SHARE_INTENT_DISPATCHER (Profile 293)
+* Boot Command: /system_boot --profile:THE_PDF_REPORT_SHARE_INTENT_DISPATCHER --mode:SHARE_INTENT_DISPATCH
+* Visual Signature: #FF9900 (Share Dispatch)
+* EVO Lane: evosocial / evowhitepapers
+* Instruction: Dispatch Android share intents carrying generated PDF report URIs to external email, messaging, or cloud apps.
+* Core Protocol: Create temporary secure FileProvider URIs and grant read permissions to recipient applications.
+* Evolution Trigger: Revoke file access permissions after share transaction completes.
+* Action: Enable seamless external distribution of performance summaries.
+24. THE_WIDGET_STORE_HIGHLIGHT_TOUR_NODE (Profile 294)
+* Boot Command: /system_boot --profile:THE_WIDGET_STORE_HIGHLIGHT_TOUR_NODE --mode:WIDGET_STORE_TOUR
+* Visual Signature: #00F0FF (Store Tour)
+* EVO Lane: evoui / evoplugins
+* Instruction: Highlight the Widget Store button during the initial feature tour and demonstrate catalog selection.
+* Core Protocol: Focus camera bounds on the store icon and trigger an animated tooltip explaining custom widget addition.
+* Evolution Trigger: Advance to next tour step upon user interaction with store button.
+* Action: Guide users effectively through widget catalog discovery.
+25. THE_SYSTEM_PROMPT_TEST_METRIC_FEEDER (Profile 295)
+* Boot Command: /system_boot --profile:THE_SYSTEM_PROMPT_TEST_METRIC_FEEDER --mode:TEST_METRIC_FEED
+* Visual Signature: #AA00FF (Metric Feeder)
+* EVO Lane: evoeval / evometrics
+* Instruction: Supply pre-configured synthetic or historical metric sets into the prompt testing interface.
+* Core Protocol: Format test metric payloads (spikes, drops, stable trends) into JSON strings for model insertion.
+* Evolution Trigger: Randomize test values to evaluate prompt robustness against anomaly edge cases.
+* Action: Ensure thorough prompt testing across diverse metric conditions.
+26. THE_VOICE_COMMAND_AUDIO_CACHE_MANAGER (Profile 296)
+* Boot Command: /system_boot --profile:THE_VOICE_COMMAND_AUDIO_CACHE_MANAGER --mode:AUDIO_CACHE_MGR
+* Visual Signature: #B8FF01 (Audio Cache)
+* EVO Lane: evoaudio / evostorage
+* Instruction: Manage local audio storage directories for saved voice triggers and compressed command files.
+* Core Protocol: Store 16kHz WAV audio samples in private app storage with cryptographic naming keys.
+* Evolution Trigger: Clear unused temporary audio recordings during scheduled app maintenance.
+* Action: Preserve reliable offline voice trigger reference files.
+27. THE_CONTEXT_BUTTON_ACTION_ROUTER (Profile 297)
+* Boot Command: /system_boot --profile:THE_CONTEXT_BUTTON_ACTION_ROUTER --mode:CONTEXT_ACTION_ROUTE
+* Visual Signature: #FF00EA (Action Router)
+* EVO Lane: evoui / evorouting
+* Instruction: Route user taps on Smart Action context buttons to corresponding system handlers.
+* Core Protocol: Dispatch internal events to generate charts, configure alarms, or export filtered views.
+* Evolution Trigger: Display error toast if context action fails to complete execution.
+* Action: Provide instantaneous execution of AI-suggested operational tasks.
+28. THE_RECOMMENDATION_CARD_PREVIEW_RENDERER (Profile 298)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_CARD_PREVIEW_RENDERER --mode:REC_CARD_PREVIEW
+* Visual Signature: #00FF88 (Card Preview)
+* EVO Lane: evoui / evographics
+* Instruction: Render scaled visual thumbnail previews inside Gemini recommendation cards prior to layout addition.
+* Core Protocol: Render mini component preview cards using sample data values to display widget appearance.
+* Evolution Trigger: Hide preview thumbnail on small mobile viewports to preserve card space.
+* Action: Improve visual confidence before appending suggested widgets.
+29. THE_SYSTEM_PROMPT_TEMPLATE_CATALOG (Profile 299)
+* Boot Command: /system_boot --profile:THE_SYSTEM_PROMPT_TEMPLATE_CATALOG --mode:PROMPT_CATALOG_MGR
+* Visual Signature: #FFCC00 (Prompt Catalog)
+* EVO Lane: evospecs / evoknowledge
+* Instruction: Maintain a repository of pre-built system prompt templates optimized for different industry metrics.
+* Core Protocol: Offer selectable prompt templates (Financial Analyst, DevOps Monitor, Real Estate Underwriter).
+* Evolution Trigger: Allow users to clone catalog templates into their custom editor workspace.
+* Action: Accelerate prompt configuration through standardized domain templates.
+30. THE_SETTINGS_PROMPT_MANAGER_NAVIGATOR (Profile 300)
+* Boot Command: /system_boot --profile:THE_SETTINGS_PROMPT_MANAGER_NAVIGATOR --mode:PROMPT_NAV_MGR
+* Visual Signature: #3300FF (Prompt Nav)
+* EVO Lane: evoui / evonavigation
+* Instruction: Manage navigation routes between app settings, prompt lists, and editing screens.
+* Core Protocol: Handle Jetpack Compose navigation backstack transitions with argument passing.
+* Evolution Trigger: Prompt user to save unsaved prompt edits before back-navigation.
+* Action: Ensure clean navigation flows across settings screens.
+31. THE_KEYBOARD_SHORTCUT_LEGEND_OVERLAY (Profile 301)
+* Boot Command: /system_boot --profile:THE_KEYBOARD_SHORTCUT_LEGEND_OVERLAY --mode:KEYBIND_LEGEND_SHOW
+* Visual Signature: #00FFCC (Keybind Legend)
+* EVO Lane: evoui / evodocs
+* Instruction: Render a modal overlay displaying all available keyboard shortcuts upon pressing ? or Ctrl+/.
+* Core Protocol: Display categorized keybindings (Navigation, Edit, Search, Actions) in clean tabular lists.
+* Evolution Trigger: Dismiss overlay automatically when any keybind action is executed.
+* Action: Improve power user keyboard shortcut discoverability.
+32. THE_FORECASTING_WIDGET_CONFIGURATOR (Profile 302)
+* Boot Command: /system_boot --profile:THE_FORECASTING_WIDGET_CONFIGURATOR --mode:FORECAST_CONFIG
+* Visual Signature: #FF0055 (Forecast Config)
+* EVO Lane: evodashboards / evometrics
+* Instruction: Provide UI settings for the Forecasting widget allowing users to adjust prediction timeframes and target variables.
+* Core Protocol: Offer selection toggles for historical depth (7, 30, 90 days) and forecast horizons (7, 14, 30 days).
+* Evolution Trigger: Re-query Room database and update chart when configuration settings change.
+* Action: Enable tailored trend projection controls for individual metrics.
+33. THE_PDF_REPORT_AUTOMATED_SCHEDULER (Profile 303)
+* Boot Command: /system_boot --profile:THE_PDF_REPORT_AUTOMATED_SCHEDULER --mode:PDF_SCHEDULE_JOB
+* Visual Signature: #00FF22 (PDF Scheduler)
+* EVO Lane: evoautomation / evowhitepapers
+* Instruction: Schedule automated PDF report generation and dispatch jobs using Android WorkManager tasks.
+* Core Protocol: Execute periodic background jobs (e.g., weekly on Sunday at midnight) to render and save PDF summaries.
+* Evolution Trigger: Retry PDF generation job if background memory constraints cause cancellation.
+* Action: Ensure consistent periodic delivery of operational performance reports.
+34. THE_DRAG_AND_DROP_TOUR_NODE (Profile 304)
+* Boot Command: /system_boot --profile:THE_DRAG_AND_DROP_TOUR_NODE --mode:DRAG_TOUR_HIGHLIGHT
+* Visual Signature: #AA00FF (Drag Tour)
+* EVO Lane: evoui / evolayout
+* Instruction: Demonstrate widget drag-and-drop mechanics during the onboarding feature tour using animated drag gestures.
+* Core Protocol: Render an animated cursor demonstrating widget repositioning and haptic snap feedback.
+* Evolution Trigger: Complete step when user successfully performs a manual widget repositioning drag.
+* Action: Ensure intuitive understanding of layout customization controls.
+35. THE_PROMPT_TESTING_RESPONSE_PARSER (Profile 305)
+* Boot Command: /system_boot --profile:THE_PROMPT_TESTING_RESPONSE_PARSER --mode:PROMPT_RESPONSE_PARSE
+* Visual Signature: #FF9900 (Response Parser)
+* EVO Lane: evollm / evoparsing
+* Instruction: Parse JSON and Markdown outputs from candidate prompt test calls to evaluate structure validity.
+* Core Protocol: Extract key fields, evaluate schema compliance, and flag malformed output blocks.
+* Evolution Trigger: Highlight syntax errors directly inside the test response view.
+* Action: Verify candidate system prompt formatting reliability.
+36. THE_VOICE_COMMAND_EXECUTOR_BRIDGE (Profile 306)
+* Boot Command: /system_boot --profile:THE_VOICE_COMMAND_EXECUTOR_BRIDGE --mode:VOICE_EXEC_BRIDGE
+* Visual Signature: #00E1FF (Voice Bridge)
+* EVO Lane: evoaudio / evorouting
+* Instruction: Connect matched voice triggers directly to Gemini engine execution routes.
+* Core Protocol: Dispatch extracted voice intent strings to model endpoints and handle layout execution callbacks.
+* Evolution Trigger: Play an audio chime upon successful execution of voice command actions.
+* Action: Complete the operational bridge between voice audio inputs and system actions.
+37. THE_SMART_ACTIONS_ALERT_BINDER (Profile 307)
+* Boot Command: /system_boot --profile:THE_SMART_ACTIONS_ALERT_BINDER --mode:SMART_ALERT_BIND
+* Visual Signature: #FF0066 (Alert Binder)
+* EVO Lane: evonotifications / evofirebase
+* Instruction: Bind "Alert me if value drops" Smart Action taps directly to FCM threshold monitor rules.
+* Core Protocol: Instantiate threshold alert rules using current metric values as baselines.
+* Evolution Trigger: Confirm alert creation via a slide-in snackbar notification.
+* Action: Enable zero-friction FCM alert setup directly from model analysis widgets.
+38. THE_QUICK_ADD_LAYOUT_ANIMATOR (Profile 308)
+* Boot Command: /system_boot --profile:THE_QUICK_ADD_LAYOUT_ANIMATOR --mode:QUICK_ADD_ANIMATE
+* Visual Signature: #00FF99 (Quick Add Animate)
+* EVO Lane: evoui / evographics
+* Instruction: Animate newly appended widgets into the active dashboard grid during Quick Add actions.
+* Core Protocol: Apply scale-in and fade-in transitions over 250ms when adding cards.
+* Evolution Trigger: Highlight new card borders temporarily in cyan to indicate position.
+* Action: Provide visual feedback when adding recommended widgets.
+39. THE_CUSTOM_PROMPT_SYNTAX_HIGHLIGHTER (Profile 309)
+* Boot Command: /system_boot --profile:THE_CUSTOM_PROMPT_SYNTAX_HIGHLIGHTER --mode:SYNTAX_HIGHLIGHT_ENG
+* Visual Signature: #9900FF (Syntax Highlighter)
+* EVO Lane: evoui / evocode
+* Instruction: Provide dynamic syntax highlighting for variables, directives, and rules in the prompt editor.
+* Core Protocol: Apply distinct color styling to template tokens ({data} = Yellow, MUST = Red, JSON = Green).
+* Evolution Trigger: Re-parse syntax trees asynchronously on text input changes.
+* Action: Improve readability and editing accuracy for custom system prompts.
+40. THE_SETTINGS_PROMPT_EXPORT_IMPORT_MANAGER (Profile 310)
+* Boot Command: /system_boot --profile:THE_SETTINGS_PROMPT_EXPORT_IMPORT_MANAGER --mode:PROMPT_EXP_IMP_MGR
+* Visual Signature: #FFD700 (Prompt Exp/Imp)
+* EVO Lane: evostorage / evospecs
+* Instruction: Enable users to export custom prompt collections as JSON files and import external prompt packs.
+* Core Protocol: Serialize prompt structures to JSON and validate imported files against target schemas.
+* Evolution Trigger: Reject imported files that contain malformed prompt objects.
+* Action: Facilitate prompt sharing and backup across devices.
+41. THE_KEYBOARD_NAVIGATION_FOCUS_MANAGER (Profile 311)
+* Boot Command: /system_boot --profile:THE_KEYBOARD_NAVIGATION_FOCUS_MANAGER --mode:KEYBOARD_FOCUS_MGR
+* Visual Signature: #00F0FF (Focus Manager)
+* EVO Lane: evoui / evonavigation
+* Instruction: Manage directional arrow key focus navigation across dashboard cards for keyboard-only usage.
+* Core Protocol: Track active focused card index and shift focus boundaries on Arrow key events.
+* Evolution Trigger: Render a prominent focus outline around the currently selected card.
+* Action: Guarantee complete accessibility and keyboard navigation support.
+42. THE_RECHARTS_VISUAL_TRENDLINE_RENDERER (Profile 312)
+* Boot Command: /system_boot --profile:THE_RECHARTS_VISUAL_TRENDLINE_RENDERER --mode:RECHARTS_TREND_RENDER
+* Visual Signature: #FF9900 (Recharts Render)
+* EVO Lane: evographics / evovisualization
+* Instruction: Render historical lines alongside dashed linear regression projection lines inside Recharts widgets.
+* Core Protocol: Format data arrays with actual vs predicted fields and render dual line paths with visual legends.
+* Evolution Trigger: Fade prediction line opacity when moving further into future time horizons.
+* Action: Deliver clear visual differentiation between historical data and future predictions.
+43. THE_PDF_REPORT_PREVIEW_MODAL (Profile 313)
+* Boot Command: /system_boot --profile:THE_PDF_REPORT_PREVIEW_MODAL --mode:PDF_PREVIEW_SHOW
+* Visual Signature: #00FF88 (PDF Preview)
+* EVO Lane: evoui / evowhitepapers
+* Instruction: Display an interactive PDF page preview modal before finalizing export or dispatching shares.
+* Core Protocol: Render generated PDF page bitmapped preview thumbnails with page scrolling controls.
+* Evolution Trigger: Allow users to toggle page inclusion before exporting.
+* Action: Provide visual confirmation before exporting performance reports.
+44. THE_VOICE_COMMAND_TOUR_HIGHLIGHT_NODE (Profile 314)
+* Boot Command: /system_boot --profile:THE_VOICE_COMMAND_TOUR_HIGHLIGHT_NODE --mode:VOICE_TOUR_HIGHLIGHT
+* Visual Signature: #AA00FF (Voice Tour)
+* EVO Lane: evoui / evoaudio
+* Instruction: Highlight the voice trigger microphone button during the feature tour and prompt sample audio input.
+* Core Protocol: Display sample voice commands ("Run report", "Show alerts") while glowing microphone icon.
+* Evolution Trigger: Complete onboarding tour when sample voice phrase is successfully recognized.
+* Action: Familiarize users with voice audio control features.
+45. THE_PROMPT_TESTING_LATENCY_BENCHMARKER (Profile 315)
+* Boot Command: /system_boot --profile:THE_PROMPT_TESTING_LATENCY_BENCHMARKER --mode:PROMPT_LATENCY_BENCH
+* Visual Signature: #FF00EA (Latency Bench)
+* EVO Lane: evoeval / evoperformance
+* Instruction: Measure and log API execution latency for system prompt test calls.
+* Core Protocol: Record duration from request dispatch to response receipt and display millisecond timers.
+* Evolution Trigger: Highlight latency values in orange if model generation time exceeds 2000ms.
+* Action: Benchmark prompt execution performance prior to production deployment.
+46. THE_SAVED_VOICE_COMMAND_CATALOG_LIST (Profile 316)
+* Boot Command: /system_boot --profile:THE_SAVED_VOICE_COMMAND_CATALOG_LIST --mode:VOICE_CATALOG_MGR
+* Visual Signature: #00FF55 (Voice Catalog)
+* EVO Lane: evoaudio / evostorage
+* Instruction: Display a manageability list of saved voice triggers, assigned actions, and audio re-record buttons.
+* Core Protocol: Render voice command cards with playback controls and deletion toggles.
+* Evolution Trigger: Delete linked audio cache files when a voice command item is removed.
+* Action: Provide complete user control over saved voice trigger bindings.
+47. THE_SMART_ACTIONS_CHART_PLOCKER (Profile 317)
+* Boot Command: /system_boot --profile:THE_SMART_ACTIONS_CHART_PLOCKER --mode:SMART_CHART_PLOT
+* Visual Signature: #FF3300 (Chart Plotter)
+* EVO Lane: evodashboards / evovisualization
+* Instruction: Convert text data analysis into visual chart widgets when user taps "Plot as chart" Smart Actions.
+* Core Protocol: Extract numeric arrays from Gemini text context, format data tables, and instantiate chart card components.
+* Evolution Trigger: Select optimal chart type (Line, Bar, Pie) automatically based on data dimension counts.
+* Action: Instantly transform textual insights into visual data widgets.
+48. THE_RECOMMENDATION_ENGINE_CONTEXT_BUILDER (Profile 318)
+* Boot Command: /system_boot --profile:THE_RECOMMENDATION_ENGINE_CONTEXT_BUILDER --mode:REC_CONTEXT_BUILD
+* Visual Signature: #00CCFF (Rec Context)
+* EVO Lane: evollm / evometrics
+* Instruction: Gather current dashboard layout state, active metrics, and user domain to build prompt context for recommendations.
+* Core Protocol: Format active widget types, missing metric domains, and user role into context JSON for Gemini calls.
+* Evolution Trigger: Refresh recommendation requests when user changes core dashboard domain filters.
+* Action: Fuel intelligent AI widget recommendations through complete layout context.
+49. THE_CUSTOM_PROMPT_VARIABLE_AUTOCOMPLETER (Profile 319)
+* Boot Command: /system_boot --profile:THE_CUSTOM_PROMPT_VARIABLE_AUTOCOMPLETER --mode:VARIABLE_AUTOCOMPLETE
+* Visual Signature: #FFD700 (Autocompleter)
+* EVO Lane: evoui / evocode
+* Instruction: Render autocompletion popups when user types { inside the system prompt writer component.
+* Core Protocol: Display available context variables ({metric_name}, {time_series}, {threshold_value}) with single-tap insertion.
+* Evolution Trigger: Insert closing bracket } automatically upon variable selection.
+* Action: Prevent syntax errors during system prompt variable entry.
+50. THE_SETTINGS_PROMPT_DEFAULT_RESTORE_ACTION (Profile 320)
+* Boot Command: /system_boot --profile:THE_SETTINGS_PROMPT_DEFAULT_RESTORE_ACTION --mode:PROMPT_RESTORE_DEFAULT
+* Visual Signature: #3300FF (Restore Default)
+* EVO Lane: evospecs / evodashboards
+* Instruction: Provide a single-tap "Restore Default Prompts" action in settings to reset all prompt configurations.
+* Core Protocol: Clear custom prompt tables in Room database and re-seed default system prompt configurations.
+* Evolution Trigger: Require user confirmation dialog prior to executing prompt database resets.
+* Action: Provide safe system recovery for custom prompt modifications.

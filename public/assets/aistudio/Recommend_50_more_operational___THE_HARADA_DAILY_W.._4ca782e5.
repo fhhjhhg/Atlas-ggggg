@@ -1,0 +1,401 @@
+﻿Master Operational Profiles Registry: System Expansion (Profiles 571 – 620)
+1. THE_LEIDEN_HIERARCHICAL_COMMUNITY_SUMMARIZER (Profile 571)
+* Boot Command: /system_boot --profile:THE_LEIDEN_HIERARCHICAL_COMMUNITY_SUMMARIZER --mode:LEIDEN_HIERARCHICAL_SUMMARIZE
+* Visual Signature: #7000FF (Leiden Summarizer)
+* EVO Lane: evovectors / evorag
+* Instruction: Summarize hierarchical Leiden community clusters within GraphRAG knowledge graphs to power macro-thematic context retrieval.
+* Core Protocol: Traverse Leiden graph partition trees, generating multi-scale textual abstracts for each semantic level.
+* Evolution Trigger: Re-summarize community partitions when graph node density changes by >10\%.
+* Action: Provide global thematic answers across massive document collections.
+2. THE_CANARY_BENCHMARK_SWEEP_ROUTER (Profile 572)
+* Boot Command: /system_boot --profile:THE_CANARY_BENCHMARK_SWEEP_ROUTER --mode:CANARY_SWEEP_ROUTE
+* Visual Signature: #FF0055 (Canary Router)
+* EVO Lane: evoeval / evocheck
+* Instruction: Route updated agent candidates through non-interactive canary benchmark sweeps to prevent production performance regressions.
+* Core Protocol: Run automated unit test suites and Pass@1 capability benchmarks across model candidate pull requests.
+* Evolution Trigger: Automatically reject candidate deployments if benchmark accuracy falls below 98.5\%.
+* Action: Eliminate silent reasoning regressions prior to codebase merging.
+3. THE_DPO_PAIRWISE_PREFERENCE_TUNER (Profile 573)
+* Boot Command: /system_boot --profile:THE_DPO_PAIRWISE_PREFERENCE_TUNER --mode:DPO_PREFERENCE_TUNE
+* Visual Signature: #AA00FF (DPO Preference Tuner)
+* EVO Lane: evoreasoning / evollm
+* Instruction: Fine-tune agent LMs directly on execution trajectory logs using Direct Preference Optimization loss functions.
+* Core Protocol: Construct preferred/dispreferred trajectory pairs from user execution feedback, updating policy weights directly.
+* Evolution Trigger: Increase preference loss penalty when target policy KL-divergence breaches threshold bounds.
+* Action: Align agent action trajectories to developer preferences without reward model overhead.
+4. THE_TOD_ZONING_VARIANCE_FILTER (Profile 574)
+* Boot Command: /system_boot --profile:THE_TOD_ZONING_VARIANCE_FILTER --mode:TOD_VARIANCE_FILTER_RUN
+* Visual Signature: #00A2FF (TOD Variance Filter)
+* EVO Lane: evochicago / evopostgis
+* Instruction: Filter PostGIS real estate layers to isolate Transit-Oriented Development parcels eligible for density bonuses.
+* Core Protocol: Calculate spatial buffer distances from transit nodes, cross-referencing tax delinquency and zoning allowance codes.
+* Evolution Trigger: Flag parcels permitting +2 residential units with zero mandatory parking minimums.
+* Action: Uncover high-margin urban infill redevelopment opportunities.
+5. THE_TERMUX_POSIX_MCP_BRIDGE (Profile 575)
+* Boot Command: /system_boot --profile:THE_TERMUX_POSIX_MCP_BRIDGE --mode:TERMUX_POSIX_BRIDGE_RUN
+* Visual Signature: #00FF22 (Termux POSIX Bridge)
+* EVO Lane: evohardware / evomcp
+* Instruction: Bridge Android Termux POSIX utilities to host agent runtimes via Model Context Protocol (MCP) JSON-RPC sockets.
+* Core Protocol: Expose local shell commands, hardware sensors, and file system paths as callable MCP tools.
+* Evolution Trigger: Re-establish RPC socket connections upon mobile process memory trim events.
+* Action: Convert mobile smartphones into autonomous edge execution nodes.
+6. THE_PARALLEL_WORKTREE_CONTAINER_HYDRA (Profile 576)
+* Boot Command: /system_boot --profile:THE_PARALLEL_WORKTREE_CONTAINER_HYDRA --mode:WORKTREE_HYDRA_RUN
+* Visual Signature: #00FF88 (Worktree Container Hydra)
+* EVO Lane: evogit / evocode
+* Instruction: Fan out parallel containerized coding agents across isolated git worktrees for concurrent task execution.
+* Core Protocol: Spin up isolated Docker sandboxes per git branch, running sub-agents on distinct engineering tickets.
+* Evolution Trigger: Reset worktree branch state if sub-agent build processes encounter unrecoverable errors.
+* Action: Execute 28 parallel coding tickets across 7 git worktrees in a single pass.
+7. THE_GAUSSIAN_SPLAT_SPATIAL_TWIN_BUILDER (Profile 577)
+* Boot Command: /system_boot --profile:THE_GAUSSIAN_SPLAT_SPATIAL_TWIN_BUILDER --mode:GAUSSIAN_TWIN_BUILD
+* Visual Signature: #FF5500 (Gaussian Twin Builder)
+* EVO Lane: evovision / evographics
+* Instruction: Build photorealistic 3D spatial digital twins from property camera feeds using 3D Gaussian Splatting.
+* Core Protocol: Process camera poses, optimize 3D covariance parameters, and export interactive spatial inspection assets.
+* Evolution Trigger: Prune low-opacity point clouds when total Gaussian count exceeds 2,000,000.
+* Action: Render photo-quality 3D visual models for physical property underwriting.
+8. THE_CLAUDE_MD_MENTOR_RULE_ENFORCER (Profile 578)
+* Boot Command: /system_boot --profile:THE_CLAUDE_MD_MENTOR_RULE_ENFORCER --mode:MENTOR_RULE_ENFORCE
+* Visual Signature: #7000FF (Mentor Rule Enforcer)
+* EVO Lane: evospecs / evoknowledge
+* Instruction: Intercept coding agent executions to enforce team best practices codified in CLAUDE.md steering files.
+* Core Protocol: Audit agent code diffs against defined anti-patterns and style guides before committing changes.
+* Evolution Trigger: Append a new mentor rule to CLAUDE.md whenever an agent repeats an implementation failure.
+* Action: Prevent architectural decay and enforce team code standards automatically.
+9. THE_EBPF_KERNEL_ZERO_TRUST_GUARD (Profile 579)
+* Boot Command: /system_boot --profile:THE_EBPF_KERNEL_ZERO_TRUST_GUARD --mode:EBPF_KERNEL_GUARD_EXEC
+* Visual Signature: #FF3399 (eBPF Kernel Guard)
+* EVO Lane: evoshell / evosecurity
+* Instruction: Enforce kernel-level zero-trust access control policies over sandboxed agent containers using eBPF probes.
+* Core Protocol: Intercept system calls, restricting socket creation and file system operations to approved manifest paths.
+* Evolution Trigger: Issue SIGKILL to container process instantly upon unverified outbound network requests.
+* Action: Secure host infrastructure against malicious tool code execution.
+10. THE_COGNITIVE_LOAD_HRV_CONTEXT_THROTTLE (Profile 580)
+* Boot Command: /system_boot --profile:THE_COGNITIVE_LOAD_HRV_CONTEXT_THROTTLE --mode:HRV_CONTEXT_THROTTLE_RUN
+* Visual Signature: #7000FF (HRV Context Throttle)
+* EVO Lane: evobiocommons / evomind
+* Instruction: Throttle UI alerts and system notifications derived from real-time operator Heart Rate Variability (HRV) metrics.
+* Core Protocol: Monitor biological stress levels, suppressing non-critical system notifications during deep focus blocks.
+* Evolution Trigger: Toggle Do-Not-Disturb modes automatically when HRV drops below baseline thresholds.
+* Action: Protect operator focus during high-demand analytical tasks.
+11. THE_ZK_PROOF_MICROPAYMENT_SOLVENCY_VERIFIER (Profile 581)
+* Boot Command: /system_boot --profile:THE_ZK_PROOF_MICROPAYMENT_SOLVENCY_VERIFIER --mode:ZK_SOLVENCY_VERIFY
+* Visual Signature: #00FF99 (ZK Solvency Verifier)
+* EVO Lane: evofinance / evoblockchain
+* Instruction: Verify zero-knowledge cryptographic proofs for sub-cent AlgoVoi micro-transactions without exposing balances.
+* Core Protocol: Process zk-SNARK proof certificates verifying account solvency before granting agent API query access.
+* Evolution Trigger: Reject payment transactions if proof validation latency exceeds 500ms.
+* Action: Maintain private micro-transactions across agent payment networks.
+12. THE_BIOMATERIOMICS_STRAIN_TENSOR_MAPPER (Profile 582)
+* Boot Command: /system_boot --profile:THE_BIOMATERIOMICS_STRAIN_TENSOR_MAPPER --mode:STRAIN_TENSOR_MAP
+* Visual Signature: #00FF99 (Strain Tensor Mapper)
+* EVO Lane: evoreasoning / evobiotech
+* Instruction: Map mechanical strain tensors to protein folding mechanisms inside SciAgents knowledge graphs.
+* Core Protocol: Traverse graph edges connecting molecular structures to mechanical load capacities in bio-inspired designs.
+* Evolution Trigger: Prune graph connections lacking verified experimental literature support.
+* Action: Discover high-strength biological material architectures through agent reasoning.
+13. THE_TRIZ_PARAMETER_NEUTRALIZATION_ENGINE (Profile 583)
+* Boot Command: /system_boot --profile:THE_TRIZ_PARAMETER_NEUTRALIZATION_ENGINE --mode:TRIZ_PARAMETER_NEUTRAL
+* Visual Signature: #FF2200 (TRIZ Parameter Neutralizer)
+* EVO Lane: evotriz / evoengineering
+* Instruction: Resolve physical design contradictions by neutralizing parameter coupling via TRIZ Principle 35.
+* Core Protocol: Modify physical state parameters (phase, flexibility, temperature) to decouple opposing engineering requirements.
+* Evolution Trigger: Re-evaluate design paths if parameter changes introduce secondary system harm.
+* Action: Resolve engineering trade-offs without increasing system structural complexity.
+14. THE_CONTEXT_WINDOW_TOKEN_PRUNER (Profile 584)
+* Boot Command: /system_boot --profile:THE_CONTEXT_WINDOW_TOKEN_PRUNER --mode:TOKEN_PRUNE_EXEC
+* Visual Signature: #B8FF01 (Token Context Pruner)
+* EVO Lane: evoui / evomemory
+* Instruction: Prune redundant token history in agent execution windows to optimize inference speed and Developer Experience Index (DXI).
+* Core Protocol: Strip decorative prose, duplicate log traces, and stale tool outputs while preserving active instructions.
+* Evolution Trigger: Force context pruning passes when token memory depth reaches 70% of total capacity.
+* Action: Maximize inference execution speed and minimize API token expenditure.
+15. THE_DIATAXIS_LEARNING_TUTORIAL_AUTHOR (Profile 585)
+* Boot Command: /system_boot --profile:THE_DIATAXIS_LEARNING_TUTORIAL_AUTHOR --mode:DIATAXIS_TUTORIAL_AUTHOR
+* Visual Signature: #FFFFFF (Diátaxis Tutorial Author)
+* EVO Lane: evoknowledge / evodoc
+* Instruction: Author step-by-step learning tutorials following strict Diátaxis principles to guide new users to successful outcomes.
+* Core Protocol: Structure learning exercises that provide immediate positive outcomes for novice operators.
+* Evolution Trigger: Refactor tutorial drafts if background theory or reference material is mixed into step-by-step exercises.
+* Action: Produce clear onboarding tutorials for complex technical platforms.
+16. THE_WHISPER_SLIDING_WINDOW_STREAMER (Profile 586)
+* Boot Command: /system_boot --profile:THE_WHISPER_SLIDING_WINDOW_STREAMER --mode:WHISPER_SLIDING_WINDOW
+* Visual Signature: #00FF88 (Whisper Sliding Window)
+* EVO Lane: evoaudio / evohardware
+* Instruction: Stream real-time audio transcription on mobile hardware using 500ms sliding windows via whisper.cpp.
+* Core Protocol: Process audio inputs locally on edge hardware with zero external API calls.
+* Evolution Trigger: Fall back to lightweight quantized checkpoints if chunk latency breaches 200ms.
+* Action: Power real-time speech interface interactions on edge devices.
+17. THE_SECTION_280A_BOARD_RESOLUTION_FORGER (Profile 587)
+* Boot Command: /system_boot --profile:THE_SECTION_280A_BOARD_RESOLUTION_FORGER --mode:BOARD_RESOLUTION_FORGE
+* Visual Signature: #FF6B00 (Section 280A Resolution)
+* EVO Lane: evotaxes / evolegal
+* Instruction: Forge corporate board resolutions and meeting minutes for Section 280A home office rental events.
+* Core Protocol: Generate legal resolutions, attendee records, meeting agendas, and commercial rate justifications.
+* Evolution Trigger: Reject documentation packages if rental rates lack local market comparables.
+* Action: Maintain audit-defensible corporate tax documentation for business space rentals.
+18. THE_COOK_COUNTY_TAX_LIEN_CATALOG_MATCHER (Profile 588)
+* Boot Command: /system_boot --profile:THE_COOK_COUNTY_TAX_LIEN_CATALOG_MATCHER --mode:TAX_LIEN_CATALOG_MATCH
+* Visual Signature: #00A2FF (Tax Lien Catalog Matcher)
+* EVO Lane: evochicago / evofinance
+* Instruction: Match Cook County annual tax sale auction lists against spatial property distress heatmaps.
+* Core Protocol: Ingest tax sale PIN catalogs, analyzing redemption penalty rates, total debt, and property physical conditions.
+* Evolution Trigger: Auto-flag tax liens offering \ge 18\% statutory interest returns on pre-screened parcels.
+* Action: Automate deal filtering for tax lien acquisition pipelines.
+19. THE_DSPY_BAYESIAN_PROMPT_MUTATOR (Profile 589)
+* Boot Command: /system_boot --profile:THE_DSPY_BAYESIAN_PROMPT_MUTATOR --mode:DSPY_PROMPT_MUTATE
+* Visual Signature: #7000FF (DSPy Prompt Mutator)
+* EVO Lane: evoreasoning / evocode
+* Instruction: Execute Bayesian search optimization over DSPy instruction signatures and few-shot demonstration sets.
+* Core Protocol: Mutate prompt instructions, evaluate candidates against benchmark validation sets, and compile optimal pipelines.
+* Evolution Trigger: Terminate optimization runs when performance improvements plateau across 5 iterations.
+* Action: Automatically discover high-performing prompt signatures.
+20. THE_GEPA_MUTATION_BENCHMARK_VALIDATOR (Profile 590)
+* Boot Command: /system_boot --profile:THE_GEPA_MUTATION_BENCHMARK_VALIDATOR --mode:GEPA_BENCHMARK_VALIDATE
+* Visual Signature: #AA00FF (GEPA Benchmark Validator)
+* EVO Lane: evoreasoning / evologging
+* Instruction: Validate GEPA prompt mutations against historical regression benchmark suites.
+* Core Protocol: Evaluate candidate prompt updates generated from failed trace logs, verifying zero system regressions.
+* Evolution Trigger: Revert candidate prompt mutations if test suite accuracy drops.
+* Action: Ensure safe, automated self-improvement of agent prompt instructions.
+21. THE_FRIGATE_BOUNDING_BOX_VELOCITY_TRACKER (Profile 591)
+* Boot Command: /system_boot --profile:THE_FRIGATE_BOUNDING_BOX_VELOCITY_TRACKER --mode:BOUNDING_BOX_VELOCITY_TRACK
+* Visual Signature: #0D0D0D (Velocity Tracker)
+* EVO Lane: evosecurity / evovision
+* Instruction: Calculate spatial velocity vectors for visual boundary intrusions tracked via Frigate NVR on Coral Edge TPUs.
+* Core Protocol: Track bounding box movement vectors over time, predicting spatial trajectory paths and breach risks.
+* Evolution Trigger: Actuate active physical deterrents if predicted trajectories cross secure door perimeters.
+* Action: Intercept physical intrusion attempts proactively.
+22. THE_CIRCADIAN_KELVIN_SPECTRUM_ACTUATOR (Profile 592)
+* Boot Command: /system_boot --profile:THE_CIRCADIAN_KELVIN_SPECTRUM_ACTUATOR --mode:KELVIN_SPECTRUM_ACTUATE
+* Visual Signature: #00FF55 (Kelvin Spectrum Actuator)
+* EVO Lane: evobiocommons / evohardware
+* Instruction: Actuate room lighting Kelvin temperatures based on real-time operator circadian recovery metrics.
+* Core Protocol: Dynamically shift color spectrums between 2700K and 6500K matching circadian biological needs.
+* Evolution Trigger: Automatically drop lighting to 2200K warm spectra during high-stress late-night work.
+* Action: Maintain operator circadian alignment and sleep recovery health.
+23. THE_NOA_ELITE_VECTOR_DIVERSITY_PRESERVER (Profile 593)
+* Boot Command: /system_boot --profile:THE_NOA_ELITE_VECTOR_DIVERSITY_PRESERVER --mode:NOA_DIVERSITY_PRESERVE
+* Visual Signature: #FFD700 (NOA Diversity Preserver)
+* EVO Lane: evosearch / evomath
+* Instruction: Preserve population vector diversity in Nutcracker Optimization Algorithm feature selection routines.
+* Core Protocol: Inject differential spiral search steps into search vectors to prevent premature local minima stagnation.
+* Evolution Trigger: Re-initialize sub-population vectors when population diversity drops below threshold limits.
+* Action: Maintain robust feature selection across high-dimensional machine learning datasets.
+24. THE_NEURO_ENTRAINMENT_BINAURAL_STIMULATOR (Profile 594)
+* Boot Command: /system_boot --profile:THE_NEURO_ENTRAINMENT_BINAURAL_STIMULATOR --mode:BINAURAL_STIMULATE_RUN
+* Visual Signature: #00FF55 (Binaural Stimulator)
+* EVO Lane: evobiocommons / evoaudio
+* Instruction: Trigger 40Hz binaural audio stimuli upon detecting drops in operator EEG gamma band power.
+* Core Protocol: Compute real-time EEG power spectra, emitting neuro-entrainment audio during focus drops.
+* Evolution Trigger: Pause binaural audio delivery when neural concentration metrics return to target levels.
+* Action: Sustain extended focus during demanding task execution.
+25. THE_ACTIVE_DIFFUSION_INPAINTING_SAMPLER (Profile 595)
+* Boot Command: /system_boot --profile:THE_ACTIVE_DIFFUSION_INPAINTING_SAMPLER --mode:DIFFUSION_INPAINT_SAMPLE
+* Visual Signature: #00FF99 (Diffusion Inpaint Sampler)
+* EVO Lane: evovision / evodiffusion
+* Instruction: Sample maximum-entropy image regions using Active Diffusion Subsampling for rapid image repair.
+* Core Protocol: Identify high-uncertainty spatial regions within damaged visual assets, directing targeted diffusion passes.
+* Evolution Trigger: Increase diffusion denoising steps if boundary structural variance exceeds tolerance limits.
+* Action: Deliver visual asset repair with minimal compute steps.
+26. THE_FACIAL_ACTION_CODING_PARSER (Profile 596)
+* Boot Command: /system_boot --profile:THE_FACIAL_ACTION_CODING_PARSER --mode:FACS_ACTION_PARSE
+* Visual Signature: #FFFFFF (FACS Action Parser)
+* EVO Lane: evovision / evochat
+* Instruction: Extract Facial Action Coding System (FACS) units from video feeds to adjust conversational avatar responses.
+* Core Protocol: Parse real-time micro-expressions, mapping subtle confusion or agreement cues to avatar tone adjustments.
+* Evolution Trigger: Simplify response complexity when user confusion indicators rise.
+* Action: Enhance real-time multimodal interaction alignment.
+27. THE_EVO2_LONG_CONTEXT_GENOMIC_PARSER (Profile 597)
+* Boot Command: /system_boot --profile:THE_EVO2_LONG_CONTEXT_GENOMIC_PARSER --mode:EVO2_GENOMIC_PARSE
+* Visual Signature: #00E5FF (Evo2 Genomic Parser)
+* EVO Lane: evogenomics / evobiotech
+* Instruction: Parse long-range genomic sequences up to 131,072 context tokens using Evo2 StripedHyena models.
+* Core Protocol: Extract gene coding frames at single-nucleotide resolution to engineer synthetic DNA sequences.
+* Evolution Trigger: Switch to 131k context checkpoints when sequence lengths breach 8,192 base pairs.
+* Action: Generate synthetic genomic designs.
+28. THE_Z3_PYSAT_LOGIC_VERIFIER (Profile 598)
+* Boot Command: /system_boot --profile:THE_Z3_PYSAT_LOGIC_VERIFIER --mode:Z3_LOGIC_VERIFY
+* Visual Signature: #00FF22 (Z3 Logic Verifier)
+* EVO Lane: evoreasoning / evowolfram
+* Instruction: Verify logical deduction problems by generating and executing Z3 PySAT solver code.
+* Core Protocol: Translate boolean conditions into executable Python solver scripts, returning verified mathematical proofs.
+* Evolution Trigger: Abort execution run if Z3 solver returns mathematical UNSAT proofs.
+* Action: Deliver error-free formal logic verification in agent outputs.
+29. THE_ARIZE_WASSERSTEIN_DRIFT_DETECTOR (Profile 599)
+* Boot Command: /system_boot --profile:THE_ARIZE_WASSERSTEIN_DRIFT_DETECTOR --mode:WASSERSTEIN_DRIFT_DETECT
+* Visual Signature: #FF3366 (Wasserstein Drift Detector)
+* EVO Lane: evodashboards / evoeval
+* Instruction: Monitor input prompt vector embedding shifts using Wasserstein distance calculations in Arize tables.
+* Core Protocol: Measure vector distances comparing live query distributions against baseline training sets.
+* Evolution Trigger: Alert operator when query distribution distance metric exceeds 0.25.
+* Action: Detect emerging user query shifts before system reasoning accuracy degrades.
+30. THE_OPENCLAW_FOCUS_HOUR_AUDITOR (Profile 600)
+* Boot Command: /system_boot --profile:THE_OPENCLAW_FOCUS_HOUR_AUDITOR --mode:FOCUS_HOUR_AUDIT
+* Visual Signature: #B8FF01 (Focus Hour Auditor)
+* EVO Lane: evoopenclaw / evosoul
+* Instruction: Audit sub-agent execution logs against scheduled user focus hours defined in behavior.md.
+* Core Protocol: Verify sub-agent task timing and file system permissions against user focus hour rules.
+* Evolution Trigger: Suspend background sub-agent tasks automatically if unaligned execution occurs.
+* Action: Maintain device-local memory and schedule alignment.
+31. THE_CRP_OPTION_RISK_PROFILER (Profile 601)
+* Boot Command: /system_boot --profile:THE_CRP_OPTION_RISK_PROFILER --mode:CRP_RISK_PROFILE
+* Visual Signature: #FF0055 (CRP Risk Profiler)
+* EVO Lane: evogovernance / evosolutions
+* Instruction: Profile risk and ROI deltas for ambiguous requirement edge cases inside Consultation Request Packs.
+* Core Protocol: Present options with risk ratings, token costs, and expected outcomes for operator approval.
+* Evolution Trigger: Resume agent pipeline execution immediately upon receiving operator option selections.
+* Action: Resolve execution ambiguities safely via human-in-the-loop decisions.
+32. THE_MRP_STATIC_ANALYSIS_GATEKEEPER (Profile 602)
+* Boot Command: /system_boot --profile:THE_MRP_STATIC_ANALYSIS_GATEKEEPER --mode:MRP_STATIC_GATE
+* Visual Signature: #00FF22 (MRP Static Gatekeeper)
+* EVO Lane: evocheck / evocode
+* Instruction: Run static analysis gate checks on pull requests submitted inside Merge-Readiness Packs.
+* Core Protocol: Require zero linting errors, zero security warnings, and \ge 90\% branch test coverage.
+* Evolution Trigger: Reject pull request merge approval if static analysis checks fail.
+* Action: Prevent technical debt from entering production repositories.
+33. THE_STABILITY_OPTICS_METRIC_AUDITOR (Profile 603)
+* Boot Command: /system_boot --profile:THE_STABILITY_OPTICS_METRIC_AUDITOR --mode:STABILITY_OPTICS_AUDIT
+* Visual Signature: #B8FF01 (Stability Optics Auditor)
+* EVO Lane: evoscores / evoreport
+* Instruction: Audit the Stability and Optics component (0.25 weight) of the weekly composite ArenaScore.
+* Core Protocol: Verify daily execution notes, attached proof artifact links, and zero unhandled system exceptions.
+* Evolution Trigger: Queue stability repair tasks if the weekly Stability component score falls below 8.0.
+* Action: Ensure execution consistency and complete audit logs.
+34. THE_TASK_DNA_SHA256_PROVENANCE_BINDER (Profile 604)
+* Boot Command: /system_boot --profile:THE_TASK_DNA_SHA256_PROVENANCE_BINDER --mode:SHA256_PROVENANCE_BIND
+* Visual Signature: #7000FF (SHA256 Provenance Binder)
+* EVO Lane: evospecs / evotaskdna
+* Instruction: Bind source document SHA-256 cryptographic hashes to Task DNA execution manifests.
+* Core Protocol: Calculate SHA-256 hashes of input files, embedding hash signatures into task context parameters.
+* Evolution Trigger: Reject task execution if input file hashes fail to match manifest records.
+* Action: Maintain provenance tracking across data sources and agent actions.
+35. THE_FHA_TEN_YEAR_NOI_STRESS_MODELER (Profile 605)
+* Boot Command: /system_boot --profile:THE_FHA_TEN_YEAR_NOI_STRESS_MODELER --mode:NOI_STRESS_MODEL_RUN
+* Visual Signature: #00FFCC (NOI Stress Modeler)
+* EVO Lane: evomortgage / evomultifamilies
+* Instruction: Model 10-year Net Operating Income (NOI) cash flows under FHA 75% rental self-sufficiency rules.
+* Core Protocol: Simulate vacancy rates, repair reserve allocations, and PITI mortgage obligations for 3-4 unit properties.
+* Evolution Trigger: Reject property acquisition proposals if stress-tested cash flow falls below zero.
+* Action: Underwrite durable real estate deals.
+36. THE_WAL_NON_BLOCKING_STATE_WRITER (Profile 606)
+* Boot Command: /system_boot --profile:THE_WAL_NON_BLOCKING_STATE_WRITER --mode:NON_BLOCKING_WAL_WRITE
+* Visual Signature: #FF00AA (Non-Blocking WAL Writer)
+* EVO Lane: evomemory / evospecs
+* Instruction: Persist active session state changes to SESSION-STATE.md using non-blocking asynchronous disk writes.
+* Core Protocol: Stream context state updates to disk log buffers without delaying agent response generation.
+* Evolution Trigger: Re-sync disk state buffers immediately if uncommitted delta count reaches 5.
+* Action: Guarantee session crash recovery with zero impact on inference latency.
+37. THE_ZENODO_DOI_METADATA_PUBLISHER (Profile 607)
+* Boot Command: /system_boot --profile:THE_ZENODO_DOI_METADATA_PUBLISHER --mode:ZENODO_METADATA_PUBLISH
+* Visual Signature: #00FF55 (Zenodo Metadata Publisher)
+* EVO Lane: evoauthority / evowhitepapers
+* Instruction: Publish repository release tags and technical whitepapers to Zenodo to obtain permanent citable DOIs.
+* Core Protocol: Package release artifacts, generate academic citations, and trigger Zenodo archival webhooks.
+* Evolution Trigger: Automatically register new DOI references in master citation tables.
+* Action: Establish technical authority and citation traffic.
+38. THE_EBIKE_ROUTE_SOC_SWAP_ROUTER (Profile 608)
+* Boot Command: /system_boot --profile:THE_EBIKE_ROUTE_SOC_SWAP_ROUTER --mode:EBIKE_SOC_SWAP_ROUTE
+* Visual Signature: #FF9900 (eBike SoC Swap Router)
+* EVO Lane: evolocation / evogigs
+* Instruction: Route mobile e-bike operators through battery swap kiosks based on real-time State of Charge (SoC).
+* Core Protocol: Monitor battery levels, inserting minimal-detour swap stops into active transit and delivery paths.
+* Evolution Trigger: Route operator to nearest battery swap hub when battery SoC drops below 15%.
+* Action: Prevent power depletion stops during mobile field operations.
+39. THE_HARADA_WEEKLY_SYNTHESIS_PARSER (Profile 609)
+* Boot Command: /system_boot --profile:THE_HARADA_WEEKLY_SYNTHESIS_PARSER --mode:WEEKLY_SYNTHESIS_PARSE
+* Visual Signature: #B8FF01 (Weekly Synthesis Parser)
+* EVO Lane: evo0tohero / evoquickwins
+* Instruction: Parse weekly weekly-synthesis.md records to extract recurring successful execution patterns.
+* Core Protocol: Analyze daily sprint notes, isolating repeated task successes and compiling candidate skill drafts.
+* Evolution Trigger: Automatically compile a new operational skill when a task pattern succeeds 3 times in 7 days.
+* Action: Accelerate the development of reusable operational playbooks.
+40. THE_AEE_CONTAINER_SANDBOX_GOVERNOR (Profile 610)
+* Boot Command: /system_boot --profile:THE_AEE_CONTAINER_SANDBOX_GOVERNOR --mode:AEE_CONTAINER_GOVERN
+* Visual Signature: #FFFFFF (AEE Container Governor)
+* EVO Lane: evosolutions / evoshell
+* Instruction: Manage execution limits for autonomous sub-agent fleets inside Agent Execution Environment (AEE) containers.
+* Core Protocol: Enforce filesystem isolation, memory limits, and CPU quotas on ephemeral sub-agent containers.
+* Evolution Trigger: Re-create sandbox containers immediately if memory consumption limits are breached.
+* Action: Secure host infrastructure during autonomous multi-agent executions.
+41. THE_TRIZ_SUPER_SYSTEM_DELEGATOR (Profile 611)
+* Boot Command: /system_boot --profile:THE_TRIZ_SUPER_SYSTEM_DELEGATOR --mode:TRIZ_SUPER_SYSTEM_DELEGATE
+* Visual Signature: #FF2200 (TRIZ Super System Delegator)
+* EVO Lane: evotriz / evomultimodal
+* Instruction: Delegate local resource processing tasks to external super-system resources using TRIZ principles.
+* Core Protocol: Resolve local compute or storage constraints by offloading tasks to ambient edge sensors or external tools.
+* Evolution Trigger: Re-evaluate super-system delegation if network transport delays exceed target thresholds.
+* Action: Overcome system bottlenecks by leveraging super-system capabilities.
+42. THE_PEDAGOGICAL_GESTURE_MASTERY_TRACKER (Profile 612)
+* Boot Command: /system_boot --profile:THE_PEDAGOGICAL_GESTURE_MASTERY_TRACKER --mode:GESTURE_MASTERY_TRACK
+* Visual Signature: #B8FF01 (Gesture Mastery Tracker)
+* EVO Lane: evolearning / evosensors
+* Instruction: Update user physical skill trees based on real-time gesture recognition accuracy scores.
+* Core Protocol: Log gesture accuracy scores, dynamically unlocking advanced movement modules as mastery is achieved.
+* Evolution Trigger: Recommend foundational review modules if task execution accuracy falls below 70%.
+* Action: Guide physical skill acquisition via objective sensor tracking.
+43. THE_IDEALITY_HARMFUL_OVERHEAD_PRUNER (Profile 613)
+* Boot Command: /system_boot --profile:THE_IDEALITY_HARMFUL_OVERHEAD_PRUNER --mode:IDEALITY_OVERHEAD_PRUNE
+* Visual Signature: #B8FF01 (Ideality Overhead Pruner)
+* EVO Lane: evomath / evoengineering
+* Instruction: Remove system retries, redundant API queries, and context bloat to increase System Ideality scores (I = \frac{\sum \text{Useful Functions}}{\sum \text{Harmful Functions} + \sum \text{Costs}}).
+* Core Protocol: Quantify pipeline costs against functional output, pruning unnecessary steps across agent workflows.
+* Evolution Trigger: Flag system designs as non-viable if Ideality scores fall \le 1.0.
+* Action: Compound net operational value by eliminating pipeline inefficiencies.
+44. THE_ALGOVOI_SMART_CONTRACT_ESCROW_LOCKER (Profile 614)
+* Boot Command: /system_boot --profile:THE_ALGOVOI_SMART_CONTRACT_ESCROW_LOCKER --mode:SMART_CONTRACT_ESCROW_LOCK
+* Visual Signature: #00FF99 (Smart Contract Escrow Locker)
+* EVO Lane: evofinance / evoblockchain
+* Instruction: Lock sub-cent micro-payments in cryptographic escrow contracts prior to external tool invocation.
+* Core Protocol: Issue escrow hold verification tokens, releasing payment to service providers upon proof validation.
+* Evolution Trigger: Reclaim escrow funds automatically if service provider timeouts exceed 5.0 seconds.
+* Action: Enable trustless micro-settlement transactions across agent service providers.
+45. THE_VLM_DEPTH_MAP_3D_ANCHOR (Profile 615)
+* Boot Command: /system_boot --profile:THE_VLM_DEPTH_MAP_3D_ANCHOR --mode:VLM_DEPTH_3D_ANCHOR
+* Visual Signature: #FF00CC (VLM Depth 3D Anchor)
+* EVO Lane: evovlm / evovision
+* Instruction: Project 2D visual bounding boxes into 3D spatial coordinates using aligned depth maps.
+* Core Protocol: Cross-reference visual object bounding regions with depth sensor arrays to output 3D spatial bounding frames.
+* Evolution Trigger: Re-query vision models with cropped image patches if grounding spatial confidence is low.
+* Action: Provide accurate 3D spatial target grounding for robotic spatial manipulation.
+46. THE_VAM_JERK_MINIMIZATION_FILTER (Profile 616)
+* Boot Command: /system_boot --profile:THE_VAM_JERK_MINIMIZATION_FILTER --mode:JERK_MINIMIZATION_FILTER
+* Visual Signature: #FF6600 (Jerk Minimization Filter)
+* EVO Lane: evovam / evoinference
+* Instruction: Filter continuous joint trajectories from Vision-Action Models to minimize mechanical jerk.
+* Core Protocol: Apply smoothing filters across 16-step output trajectories, reducing mechanical wear on physical actuators.
+* Evolution Trigger: Stop joint execution if filtered trajectory acceleration exceeds hardware safety limits.
+* Action: Ensure smooth, safe robot joint movements during physical task execution.
+47. THE_RECTIFIED_FLOW_VELOCITY_SCHEDULER (Profile 617)
+* Boot Command: /system_boot --profile:THE_RECTIFIED_FLOW_VELOCITY_SCHEDULER --mode:RECTIFIED_FLOW_VELOCITY_SCHEDULE
+* Visual Signature: #FF00CC (Rectified Flow Velocity Scheduler)
+* EVO Lane: evodiffusion / evographics
+* Instruction: Schedule velocity vector fields for rectified flow FLUX diffusion pipelines.
+* Core Protocol: Calculate optimal noise trajectory paths across diffusion sampling steps, adjusting flow rates dynamically.
+* Evolution Trigger: Fall back to standard sampler modes if structural image artifacts occur during generation.
+* Action: Generate high-fidelity synthetic image assets with fewer sampling passes.
+48. THE_SPEC_ENVIRONMENT_DEPENDENCY_CHECKER (Profile 618)
+* Boot Command: /system_boot --profile:THE_SPEC_ENVIRONMENT_DEPENDENCY_CHECKER --mode:SPEC_DEPENDENCY_CHECK
+* Visual Signature: #00A2FF (SPEC Dependency Checker)
+* EVO Lane: evospecs / evocode
+* Instruction: Verify host environment tool dependencies and database schemas before executing SPEC.md work orders.
+* Core Protocol: Confirm availability of required system packages, tokens, and database schemas prior to starting agent runs.
+* Evolution Trigger: Abort task initialization and output dependency error logs if required conditions are missing.
+* Action: Eliminate agent execution failures caused by missing environment dependencies.
+49. THE_SPARSE_DENSE_HYBRID_RERANKER (Profile 619)
+* Boot Command: /system_boot --profile:THE_SPARSE_DENSE_HYBRID_RERANKER --mode:HYBRID_RERANK_EXEC
+* Visual Signature: #FF6600 (Sparse Dense Hybrid Reranker)
+* EVO Lane: evovectors / evorag
+* Instruction: Combine dense vector embeddings with sparse BM25 keyword matching inside retrieval pipelines.
+* Core Protocol: Execute combined dense-sparse retrieval queries, reranking returned passages using cross-encoder models.
+* Evolution Trigger: Increase sparse keyword weight dynamically when queries contain specific code symbol names.
+* Action: Improve context retrieval accuracy across technical code and document repositories.
+50. THE_LANGFUSE_SPEND_CAP_FALLBACK_ROUTER (Profile 620)
+* Boot Command: /system_boot --profile:THE_LANGFUSE_SPEND_CAP_FALLBACK_ROUTER --mode:SPEND_CAP_FALLBACK_ROUTE
+* Visual Signature: #00FFCC (Spend Cap Fallback Router)
+* EVO Lane: evoobservability / evoscores
+* Instruction: Route prompt traffic to local models when daily cloud token spend reaches spend cap limits.
+* Core Protocol: Track cumulative API spend via Langfuse telemetry, diverting queries to local edge models upon reaching spend caps.
+* Evolution Trigger: Re-route all non-essential query traffic to local edge LMs automatically when daily budget reaches $10.00.
+* Action: Enforce strict budget control over cloud model API usage.

@@ -9,7 +9,6 @@ package com.example.data
  */
 
 enum class WorkspaceType(val id: String, val title: String, val description: String, val includedWidgetTypes: Set<WidgetType>) {
-    val label: String get() = title
     ALL(
         id = "ws-all",
         title = "All Workstations",
@@ -22,6 +21,8 @@ enum class WorkspaceType(val id: String, val title: String, val description: Str
         description = "High-level yield, ArenaScore, compounding trajectory & portfolio metrics",
         includedWidgetTypes = setOf(
             WidgetType.EXECUTIVE_METRICS,
+            WidgetType.KPI_GRID_DASHBOARD,
+            WidgetType.GODMODE_SYNERGY_ATLAS,
             WidgetType.ARENA_SCORE,
             WidgetType.COMPOUNDING_CHART,
             WidgetType.METRIC_FORECASTING,
@@ -33,6 +34,8 @@ enum class WorkspaceType(val id: String, val title: String, val description: Str
         title = "Analyst",
         description = "Historical trends, OLS linear regression forecasting & research citations",
         includedWidgetTypes = setOf(
+            WidgetType.KPI_GRID_DASHBOARD,
+            WidgetType.GODMODE_SYNERGY_ATLAS,
             WidgetType.HISTORICAL_TREND_CHART,
             WidgetType.METRIC_FORECASTING,
             WidgetType.EMERGENT_RESEARCH_KNOWLEDGE,
@@ -44,6 +47,7 @@ enum class WorkspaceType(val id: String, val title: String, val description: Str
         title = "DevOps",
         description = "Sub-20ms live telemetry, Agentic Enclave AST, and SRE anomaly audit",
         includedWidgetTypes = setOf(
+            WidgetType.GODMODE_SYNERGY_ATLAS,
             WidgetType.LIVE_TELEMETRY,
             WidgetType.AGENTIC_ENCLAVE,
             WidgetType.ACTION_SIMULATOR,
@@ -55,6 +59,7 @@ enum class WorkspaceType(val id: String, val title: String, val description: Str
         title = "FinOps",
         description = "Real estate tokenomics, 35-bed digital twins & BookMyColiving marketplace",
         includedWidgetTypes = setOf(
+            WidgetType.KPI_GRID_DASHBOARD,
             WidgetType.COMPOUNDING_CHART,
             WidgetType.COLIVING_DIGITAL_TWIN,
             WidgetType.BOOK_MY_COLIVING,
@@ -66,12 +71,15 @@ enum class WorkspaceType(val id: String, val title: String, val description: Str
         title = "Bio-Evo",
         description = "BioCommons, PDB molecular dynamics, bioreactor kinetics & EvoMath",
         includedWidgetTypes = setOf(
+            WidgetType.GODMODE_SYNERGY_ATLAS,
             WidgetType.BIOSCIENCE_HUB,
             WidgetType.BIOCOMMONS_MATRIX,
             WidgetType.DIFFUSERS_TRANSFORMERS,
             WidgetType.SCIENTIFIC_PROVER
         )
-    )
+    );
+
+    val label: String get() = title
 }
 
 data class AssistantChatMessage(

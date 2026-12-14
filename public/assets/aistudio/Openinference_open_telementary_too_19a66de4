@@ -1,0 +1,98 @@
+﻿Adding OpenTelemetry (OTel) and OpenInference establishes the foundational observability layer underneath your entire sovereign stack—replacing legacy print() debugging, flat text logs in Termux/QPython scripts, and vendor-locked telemetry wrappers with portable, end-to-end distributed traces across your Android edge (Kai 9000, Horus, Hermes Mobile) and Docker/FastAPI "One Endpoint Brain".
+1. Division of Labor: Transport vs. AI Semantic Conventions
+Observability Layer
+	Core Role in Your Stack
+	Key Primitives & Standards
+	OpenTelemetry (OTel)
+	Vendor-neutral transport, context propagation, span hierarchies, and OTLP export so instrumentation is never locked to one backend.
+	Traces, spans, W3C baggage/context headers, OTLP HTTP/gRPC exporters, and OpenTelemetry Collectors.
+	OpenInference
+	AI-native semantic conventions built on top of OTel that encode prompts, retrieval chunks, tool arguments, and token economics into standard span attributes.
+	Required openinference.span.kind taxonomy (LLM, AGENT, TOOL, RETRIEVER, RERANKER, EMBEDDING, CHAIN, GUARDRAIL, EVALUATOR, PROMPT) + attribute keys (llm.input_messages, llm.token_count.prompt, llm.token_count.total).
+	2. Updated Stack Slot (#18) & Priority SDKs to Install
+In your 30-item stack, Slot #18 upgrades from standalone dashboard wrappers to OpenTelemetry + OpenInference Auto-Instrumentors + OTel Collector, piping unified traces simultaneously into Arize Phoenix and self-hosted Langfuse:
+1. Core OTel Transport (opentelemetry-api, opentelemetry-sdk, opentelemetry-exporter-otlp-proto-http) — Initializes the global TracerProvider and streams protobuf spans over HTTP/gRPC with zero vendor lock-in.
+2. MCP Trace Context Bridge (openinference-instrumentation-mcp) — Injects and extracts OpenTelemetry trace context across Model Context Protocol (MCP) clients and servers so tool calls invoked by Hermes Mobile, OpenClaw, or OpenCode link cleanly under a single parent AGENT trace.
+3. DSPy & Optimization Tracer (openinference-instrumentation-dspy) — Auto-instruments ChainOfThought, Predict, and compiled DSPy teleprompter modules to expose exact intermediate reasoning steps.
+4. Model & Router Instrumentors (openinference-instrumentation-litellm, openinference-instrumentation-openai) — Captures model names, prompt/completion token counts, and latency across OpenRouter, Gemini, DeepSeek, and local Ollama / llama.cpp endpoints.
+5. One Endpoint Brain Wrapper (openinference-instrumentation-fastapi) — Auto-traces incoming HTTP requests across /log, /score, /underwrite, /whisper, /cards, and /v1/dspy/execute.
+6. Multi-Agent Framework Instrumentors — Add openinference-instrumentation-agno, openinference-instrumentation-claude-agent-sdk, openinference-instrumentation-openai-agents, openinference-instrumentation-langchain, or openinference-instrumentation-llama-index (plus @arizeai/openinference-instrumentation-mcp and @arizeai/openinference-vercel for TypeScript/Node gateways) to match active agent runtimes.
+3. Zero-Blind-Spot Code & Multi-Backend Fan-Out
+Python Initialization Blueprint (FastAPI + MCP + DSPy + LiteLLM)
+Initialize TracerProvider and call .instrument() before importing dspy, litellm, mcp, or fastapi so every module and MCP header is intercepted from startup:
+import os
+from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+
+from openinference.instrumentation.mcp import MCPInstrumentor
+from openinference.instrumentation.dspy import DSPyInstrumentor
+from openinference.instrumentation.litellm import LiteLLMInstrumentor
+from openinference.instrumentation.fastapi import FastAPIInstrumentor
+
+# 1. Initialize OTel TracerProvider before importing AI frameworks
+resource = Resource.create({"service.name": os.getenv("OTEL_SERVICE_NAME", "evo-one-endpoint-brain")})
+provider = TracerProvider(resource=resource)
+trace.set_tracer_provider(provider)
+
+otlp_endpoint = os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "http://otel-collector:4318/v1/traces")
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=otlp_endpoint)))
+
+# 2. Activate OpenInference auto-instrumentors (MCP context propagation + LLM/DSPy spans)
+MCPInstrumentor().instrument(tracer_provider=provider)
+DSPyInstrumentor().instrument(tracer_provider=provider)
+LiteLLMInstrumentor().instrument(tracer_provider=provider)
+
+# 3. Import FastAPI & DSPy after instrumentation is active
+import dspy
+from fastapi import FastAPI
+
+app = FastAPI(title="Sovereign Digital Twin - Traced Brain")
+FastAPIInstrumentor.instrument_app(app, tracer_provider=provider)
+
+Container Environment Variables & Multi-Sink otel-collector-config.yaml
+Set these environment variables in your Docker Compose VFS manifest so all services export standard OTel + OpenInference payloads:
+OTEL_SERVICE_NAME=evo-one-endpoint-brain
+OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
+OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://otel-collector:4318/v1/traces
+OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true
+OPENINFERENCE_ENABLE_GENAI_SEMCONV=true
+
+Use a standalone OpenTelemetry Collector (otel/opentelemetry-collector-contrib:latest) to fan out a single OTLP trace stream simultaneously to local Arize Phoenix (:6006) for RAG/embedding evals and self-hosted Langfuse (:3000) for token-cost dashboards:
+receivers:
+ otlp:
+   protocols:
+     grpc:
+       endpoint: 0.0.0.0:4317
+     http:
+       endpoint: 0.0.0.0:4318
+
+processors:
+ memory_limiter:
+   check_interval: 1s
+   limit_percentage: 80
+   spike_limit_percentage: 20
+ batch:
+   send_batch_size: 4096
+   timeout: 1s
+
+exporters:
+ otlphttp/phoenix:
+   endpoint: "http://arize-phoenix:6006/v1/traces"
+ otlphttp/langfuse:
+   endpoint: "http://langfuse-server:3000/api/otel/v1/traces"
+
+service:
+ pipelines:
+   traces:
+     receivers: [otlp]
+     processors: [memory_limiter, batch]
+     exporters: [otlphttp/phoenix, otlphttp/langfuse]
+
+4. How OTel + OpenInference Compounds Your Agentic Workflows
+* Agentic RAG & Citation Auditing (LightRAG / OntologyRAG): RETRIEVER and RERANKER spans log the exact vector chunks pulled from /data/atlas_vfs/, similarity scores, and discarded context—preventing silent context pollution and feeding OpenPlanter's verifiable citation chains.
+* Self-Healing ACE Playbooks (Reflector \rightarrow Curator): When a TOOL span fails validation or triggers the ReAct doom-loop breaker (5+ consecutive read calls), structured error traces feed directly into your Reflector-Curator DeltaBatch mutations (ADD, UPDATE, TAG, REMOVE) and DSPy / TextGrad prompt optimization.
+* Token Arbitrage & Budget Guardrails: Aggregating llm.token_count.prompt and llm.token_count.completion across local llama.cpp nodes and OpenRouter endpoints lets your dispatcher automatically downgrade model tiers before breaching your $30/day GrayOps budget ceiling.
+Tracing MCP Clients and Servers with OpenInference — This walkthrough demonstrates how OpenInference propagates OpenTelemetry trace context across Model Context Protocol clients and servers so distributed tool calls unify under a single agent trace.

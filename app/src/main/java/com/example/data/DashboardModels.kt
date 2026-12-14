@@ -10,6 +10,8 @@ enum class WidgetCategory(val title: String) {
 
 enum class WidgetType {
     EXECUTIVE_METRICS,
+    KPI_GRID_DASHBOARD,
+    GODMODE_SYNERGY_ATLAS,
     ARENA_SCORE,
     LIVE_TELEMETRY,
     COMPOUNDING_CHART,
@@ -36,7 +38,31 @@ data class DashboardWidget(
     val category: WidgetCategory,
     val widgetType: WidgetType,
     val isEnabled: Boolean = true,
-    val order: Int
+    val order: Int,
+    val name: String = title,
+    val tags: List<String> = listOf("metric", "dashboard", "realtime"),
+    val colorHex: String = "#00F0FF",
+    val createdDate: String = "2026-10-01",
+    val lastAuditDate: String = "2026-10-25",
+    val operationalCostUsd: Double = 49.0,
+    val estimatedSavingsUsd: Double = 350.0,
+    val documentationUrl: String = "https://dashmetric.yourcompany.com/docs/widgets",
+    val apiEndpointUrl: String = "https://api.dashmetric.yourcompany.com/v1/telemetry"
+)
+
+data class WidgetFolder(
+    val id: String,
+    val name: String,
+    val colorHex: String = "#00F0FF",
+    val category: String = "OPERATIONAL",
+    val tags: List<String> = listOf("workspace", "layout", "production"),
+    val createdDate: String = "2026-10-25",
+    val budgetCostUsd: Double = 120.0,
+    val documentationUrl: String = "https://dashmetric.yourcompany.com/docs/folders",
+    val externalUrl: String = "https://dashmetric.yourcompany.com",
+    val widgetIds: List<String> = emptyList(),
+    val isCollapsed: Boolean = false,
+    val createdAt: Long = System.currentTimeMillis()
 )
 
 data class AssetSku(

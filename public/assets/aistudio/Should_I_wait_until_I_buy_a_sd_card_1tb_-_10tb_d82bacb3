@@ -1,0 +1,19 @@
+﻿No—start building immediately on your phone's 128 GB internal storage, and cap your future microSD purchase at 1 TB to 2 TB (not 10 TB).
+1. Why You Should Not Wait
+Your TCL 50 XL NXTPAPER 5G ships with 128 GB of internal storage (~105 GB usable out of the box). Even after reserving 6 GB for Virtual RAM expansion, you have roughly 95+ GB of fast internal flash—more than enough to stand up your entire edge architecture today:
+* Core Runtimes & Sandboxes (~2–4 GB): Your APKs (Kai 9000, Horus, Hermes Mobile, PocketClaw, SDAI), the ~3 MB Alpine Linux proot enclave, OpenCode, and Python/Node SDKs (OpenTelemetry, OpenInference, FastMCP, DSPy) take minimal space.
+* Starter Edge Models (~4–6 GB): Because your 6 GB physical RAM ceiling restricts local inference to quantized 1.5B–3B models, you can easily store 2–3 core weights right now (Gemma 4 E2B, Qwen2.5-VL-3B Q4_K_M, and whisper base.en at ~1–2.5 GB each) without crowding your OS.
+* Cloud-Bursting & SQLite Buffering (<1 GB): Routing heavy multi-hop RAG, VLM parsing, and trace visualization to your Docker gateway (Arize Phoenix / Langfuse) and cloud endpoints (OpenRouter, Vertex AI, Google Colab) keeps local disk footprint tiny while buffering telemetry in local SQLite Central Nervous System (cns.db) logs.
+2. Hardware Reality Check: The 2 TB Ceiling & "10 TB" Warning
+* Hardware Slot Limit (2 TB Max): The TCL 50 XL NXTPAPER 5G's dedicated microSDXC slot supports cards up to 2 TB maximum.
+* Avoid "4 TB – 10 TB" MicroSD Listings: Consumer microSDXC cards top out at 1 TB – 2 TB. Any microSD card sold online claiming 4 TB to 10 TB is a counterfeit firmware-spoofed card that will silently overwrite and corrupt your model weights and vector databases.
+* Exact Card Spec to Buy: Target a 512 GB or 1 TB (up to 2 TB max) MicroSDXC card explicitly rated Application Performance Class A2, UHS-I U3, V30 (such as a SanDisk Extreme or Samsung PRO Plus). The A2 rating is critical for random read/write IOPS so GGUF weights and ChromaDB/FAISS indexes load cleanly into RAM.
+* Where 10 TB+ Belongs: Multi-terabyte archives (raw 4D video sweeps, full genomic/corpus snapshots, and long-term trace lakes) belong on a desktop/basecamp RAID/ZFS drive array synced automatically over Wi-Fi via Syncthing.
+3. Zero-Rework Setup Strategy (Build Today, Migrate Later)
+Configure your storage paths using environment variables from Day 1 so moving to a 1 TB A2 card later takes 30 seconds instead of a rebuild:
+1. Create a Unified Root Path on Internal Storage Today:
+mkdir -p /sdcard/atlas_vfs/{proto_home,scratch,models,vectors,otel_queue}
+export PROTO_HOME=/sdcard/atlas_vfs/proto_home
+export OPENDEV_SCRATCH=/sdcard/atlas_vfs/scratch
+(Directory abstraction adapted from.)
+2. Format & Mount When the Card Arrives: Insert your 512 GB–2 TB A2 card, format it as Portable Storage (exFAT) in Android Settings so files larger than 4 GB are supported, copy /sdcard/atlas_vfs/ over to /storage/XXXX-XXXX/atlas_vfs/, and update those two export lines in your shell profile.
