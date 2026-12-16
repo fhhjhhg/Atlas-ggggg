@@ -30,9 +30,11 @@ import androidx.compose.ui.unit.sp
 import com.example.data.TelemetryChartMetric
 import com.example.data.TelemetryChartWindow
 import com.example.data.TelemetryEvent
+import com.example.data.TelemetryPersonaOption
 import com.example.data.TelemetrySeverity
 import com.example.ui.DashboardUiState
 import com.example.ui.components.MultiDeviceTelemetryVicoChart
+import com.example.ui.components.TelemetryHealthAssessmentCard
 import com.example.ui.theme.CyberBg
 import com.example.ui.theme.CyberSurfaceBorder
 import com.example.ui.theme.CyberSurfaceVariant
@@ -53,6 +55,11 @@ fun LiveTelemetryWidget(
     onToggleDeviceFilter: (String) -> Unit = {},
     onToggleLive: () -> Unit = {},
     onTriggerSampleTick: () -> Unit = {},
+    onRunTelemetryAssessment: () -> Unit = {},
+    onSelectTelemetryPersona: (TelemetryPersonaOption) -> Unit = {},
+    onToggleAutoTelemetryAssessment: () -> Unit = {},
+    onToggleTelemetryHealthExpanded: () -> Unit = {},
+    onDismissTelemetryAssessmentError: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -106,6 +113,23 @@ fun LiveTelemetryWidget(
             onToggleDeviceFilter = onToggleDeviceFilter,
             onToggleLive = onToggleLive,
             onTriggerSampleTick = onTriggerSampleTick
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Automated Firebase Gemini Telemetry Stream Health Assessment Card
+        TelemetryHealthAssessmentCard(
+            assessment = state.latestTelemetryHealthAssessment,
+            isAnalyzing = state.isAnalyzingTelemetryStream,
+            errorMessage = state.telemetryAssessmentError,
+            selectedPersona = state.selectedTelemetryAssessmentPersona,
+            isAutoAssessmentEnabled = state.isAutoTelemetryAssessmentEnabled,
+            isExpanded = state.isTelemetryHealthCardExpanded,
+            onRunAssessment = onRunTelemetryAssessment,
+            onSelectPersona = onSelectTelemetryPersona,
+            onToggleAutoAssessment = onToggleAutoTelemetryAssessment,
+            onToggleExpanded = onToggleTelemetryHealthExpanded,
+            onDismissError = onDismissTelemetryAssessmentError
         )
 
         Spacer(modifier = Modifier.height(10.dp))

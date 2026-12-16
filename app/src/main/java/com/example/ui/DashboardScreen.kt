@@ -117,9 +117,11 @@ import com.example.ui.components.ColivingLeaseHubDialog
 import com.example.ui.widgets.ColivingDigitalTwinWidget
 import com.example.ui.components.BookMyColivingDialog
 import com.example.ui.widgets.BookMyColivingWidget
+import com.example.data.TelemetryPersonaOption
 import com.example.ui.components.EmergentResearchDialog
 import com.example.ui.components.MindmapCanvasScreen
 import com.example.ui.components.MultiDeviceTelemetryVicoChart
+import com.example.ui.components.TelemetryHealthAssessmentCard
 import com.example.ui.widgets.EcosystemMindmapWidget
 import com.example.ui.widgets.EmergentResearchWidget
 import androidx.compose.material.icons.filled.MenuBook
@@ -547,7 +549,12 @@ fun DashboardScreen(
                     onSelectTelemetryWindow = { viewModel.selectTelemetryChartWindow(it) },
                     onToggleTelemetryDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
                     onToggleTelemetryLive = { viewModel.toggleMultiDeviceTelemetryLive() },
-                    onTriggerTelemetrySampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
+                    onTriggerTelemetrySampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() },
+                    onRunTelemetryAssessment = { viewModel.analyzeActiveTelemetryStream() },
+                    onSelectTelemetryPersona = { viewModel.selectTelemetryAssessmentPersona(it) },
+                    onToggleAutoTelemetryAssessment = { viewModel.toggleAutoTelemetryAssessment() },
+                    onToggleTelemetryHealthExpanded = { viewModel.toggleTelemetryHealthCardExpanded() },
+                    onDismissTelemetryAssessmentError = { viewModel.dismissTelemetryAssessmentError() }
                 )
             }
 
@@ -948,7 +955,12 @@ fun DashboardScreen(
                             onSelectWindow = { viewModel.selectTelemetryChartWindow(it) },
                             onToggleDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
                             onToggleLive = { viewModel.toggleMultiDeviceTelemetryLive() },
-                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
+                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() },
+                            onRunTelemetryAssessment = { viewModel.analyzeActiveTelemetryStream() },
+                            onSelectTelemetryPersona = { viewModel.selectTelemetryAssessmentPersona(it) },
+                            onToggleAutoTelemetryAssessment = { viewModel.toggleAutoTelemetryAssessment() },
+                            onToggleTelemetryHealthExpanded = { viewModel.toggleTelemetryHealthCardExpanded() },
+                            onDismissTelemetryAssessmentError = { viewModel.dismissTelemetryAssessmentError() }
                         )
                         WidgetType.HISTORICAL_TREND_CHART -> HistoricalTrendChartWidget(
                             state = state,
@@ -973,7 +985,12 @@ fun DashboardScreen(
                             onSelectWindow = { viewModel.selectTelemetryChartWindow(it) },
                             onToggleDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
                             onToggleLive = { viewModel.toggleMultiDeviceTelemetryLive() },
-                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
+                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() },
+                            onRunTelemetryAssessment = { viewModel.analyzeActiveTelemetryStream() },
+                            onSelectTelemetryPersona = { viewModel.selectTelemetryAssessmentPersona(it) },
+                            onToggleAutoTelemetryAssessment = { viewModel.toggleAutoTelemetryAssessment() },
+                            onToggleTelemetryHealthExpanded = { viewModel.toggleTelemetryHealthCardExpanded() },
+                            onDismissTelemetryAssessmentError = { viewModel.dismissTelemetryAssessmentError() }
                         )
                     }
                 }
@@ -1331,7 +1348,12 @@ private fun CustomizableWidgetsView(
                             onSelectWindow = { viewModel.selectTelemetryChartWindow(it) },
                             onToggleDeviceFilter = { viewModel.toggleTelemetryDeviceFilter(it) },
                             onToggleLive = { viewModel.toggleMultiDeviceTelemetryLive() },
-                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() }
+                            onTriggerSampleTick = { viewModel.triggerMultiDeviceTelemetrySampleTick() },
+                            onRunTelemetryAssessment = { viewModel.analyzeActiveTelemetryStream() },
+                            onSelectTelemetryPersona = { viewModel.selectTelemetryAssessmentPersona(it) },
+                            onToggleAutoTelemetryAssessment = { viewModel.toggleAutoTelemetryAssessment() },
+                            onToggleTelemetryHealthExpanded = { viewModel.toggleTelemetryHealthCardExpanded() },
+                            onDismissTelemetryAssessmentError = { viewModel.dismissTelemetryAssessmentError() }
                         )
                     }
                 }
@@ -1902,7 +1924,12 @@ private fun FullTelemetryLogView(
     onSelectTelemetryWindow: (com.example.data.TelemetryChartWindow) -> Unit = {},
     onToggleTelemetryDeviceFilter: (String) -> Unit = {},
     onToggleTelemetryLive: () -> Unit = {},
-    onTriggerTelemetrySampleTick: () -> Unit = {}
+    onTriggerTelemetrySampleTick: () -> Unit = {},
+    onRunTelemetryAssessment: () -> Unit = {},
+    onSelectTelemetryPersona: (TelemetryPersonaOption) -> Unit = {},
+    onToggleAutoTelemetryAssessment: () -> Unit = {},
+    onToggleTelemetryHealthExpanded: () -> Unit = {},
+    onDismissTelemetryAssessmentError: () -> Unit = {}
 ) {
     val analyzerSettings = state.geminiAnalyzerSettings
     LazyColumn(
@@ -1995,6 +2022,23 @@ private fun FullTelemetryLogView(
                 onToggleDeviceFilter = onToggleTelemetryDeviceFilter,
                 onToggleLive = onToggleTelemetryLive,
                 onTriggerSampleTick = onTriggerTelemetrySampleTick
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            TelemetryHealthAssessmentCard(
+                assessment = state.latestTelemetryHealthAssessment,
+                isAnalyzing = state.isAnalyzingTelemetryStream,
+                errorMessage = state.telemetryAssessmentError,
+                selectedPersona = state.selectedTelemetryAssessmentPersona,
+                isAutoAssessmentEnabled = state.isAutoTelemetryAssessmentEnabled,
+                isExpanded = state.isTelemetryHealthCardExpanded,
+                onRunAssessment = onRunTelemetryAssessment,
+                onSelectPersona = onSelectTelemetryPersona,
+                onToggleAutoAssessment = onToggleAutoTelemetryAssessment,
+                onToggleExpanded = onToggleTelemetryHealthExpanded,
+                onDismissError = onDismissTelemetryAssessmentError,
+                modifier = Modifier.padding(bottom = 6.dp)
             )
 
             Spacer(modifier = Modifier.height(12.dp))

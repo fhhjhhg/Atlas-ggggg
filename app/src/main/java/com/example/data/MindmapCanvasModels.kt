@@ -505,6 +505,34 @@ object MindmapCanvasSeed {
                 tags = listOf("stable-diffusion", "sdxl", "renders")
             ),
             MindmapNode(
+                id = "diffusers_js",
+                title = "Diffusers.js (WebGPU)",
+                subtitle = "In-Browser Zero-API Diffusion",
+                cluster = MindmapCluster.MULTIMODAL_GENAI,
+                x = 1580f,
+                y = 1660f,
+                tierBadge = "WEBGPU",
+                endpointUrl = "https://huggingface.co/blog/diffusersjs",
+                operationalLayer = "_diffusers (L4)",
+                masteryLevel = "L3: TIME",
+                formulaOrSpec = "Client-side WebGPU diffusion with zero server/API overhead (huggingface.co/blog/diffusersjs).",
+                tags = listOf("diffusers.js", "webgpu", "dit", "zero-api", "huggingface")
+            ),
+            MindmapNode(
+                id = "livespace_spatial",
+                title = "LiveSpace 3D Memory",
+                subtitle = "Streaming Spatial Intelligence",
+                cluster = MindmapCluster.MULTIMODAL_GENAI,
+                x = 1720f,
+                y = 1640f,
+                tierBadge = "SPATIAL",
+                endpointUrl = "https://huggingface.co/papers/2612.18693",
+                operationalLayer = "_proof (L8)",
+                masteryLevel = "L4: SYNERGY",
+                formulaOrSpec = "Online spatial memory and real-time reasoning for streaming spatial intelligence (arXiv:2612.18693).",
+                tags = listOf("livespace", "spatial-memory", "3d", "arxiv:2612.18693", "vlm")
+            ),
+            MindmapNode(
                 id = "notebook_lm",
                 title = "NotebookLM",
                 subtitle = "Grounded Source Synthesis & Briefings",

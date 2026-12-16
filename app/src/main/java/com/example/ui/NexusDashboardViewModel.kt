@@ -114,6 +114,15 @@ data class DashboardUiState(
     val deviceTelemetryHistory: Map<String, List<Double>> = emptyMap(),
     val deviceTelemetrySeries: List<com.example.data.DeviceTelemetrySeries> = emptyList(),
 
+    // Automated Gemini Telemetry Stream Summaries & Health Assessment
+    val isAnalyzingTelemetryStream: Boolean = false,
+    val latestTelemetryHealthAssessment: com.example.data.TelemetryStreamHealthAssessment? = null,
+    val telemetryAssessmentError: String? = null,
+    val selectedTelemetryAssessmentPersona: com.example.data.TelemetryPersonaOption = com.example.data.TelemetryPersonaOption.EXECUTIVE_SRE,
+    val isAutoTelemetryAssessmentEnabled: Boolean = true,
+    val lastTelemetryAssessmentTimestamp: Long = 0L,
+    val isTelemetryHealthCardExpanded: Boolean = true,
+
     // User-Defined Performance Metrics (Room Local Storage)
     val userPerformanceMetrics: List<com.example.data.local.UserPerformanceMetric> = emptyList(),
     val isMetricEditorDialogOpen: Boolean = false,
@@ -474,6 +483,10 @@ class NexusDashboardViewModel(
                     state.marketCagr,
                     state.fixedDebtAnnual,
                     state.opexRatio
+                ),
+                latestTelemetryHealthAssessment = com.example.data.TelemetryStreamHealthAssessment(
+                    analyzedEventCount = initialTelemetry.size,
+                    connectedDeviceCount = 1
                 )
             )
             updateMultiDeviceTelemetryState(seededState, appendSample = true, nowMs = now)
@@ -831,6 +844,15 @@ class NexusDashboardViewModel(
             updateMultiDeviceTelemetryState(nextState, appendSample = state.isMultiDeviceTelemetryLive, nowMs = now)
         }
         publishLiveTelemetryIfAuthenticated(newEvent)
+
+        // Automated periodic stream assessment if enabled and at least 90 seconds have elapsed
+        val currentUi = _uiState.value
+        if (currentUi.isAutoTelemetryAssessmentEnabled &&
+            !currentUi.isAnalyzingTelemetryStream &&
+            (now - currentUi.lastTelemetryAssessmentTimestamp) >= 90_000L
+        ) {
+            analyzeActiveTelemetryStream(silent = true)
+        }
     }
 
     fun setRefreshInterval(seconds: Int) {
@@ -1049,6 +1071,75 @@ class NexusDashboardViewModel(
         }
         publishLiveTelemetryIfAuthenticated(newEvent)
         recordActivity("Sampled multi-device telemetry tick (+1 sample)", "CHART")
+    }
+
+    // Automated Gemini Telemetry Stream Health Assessment
+    fun analyzeActiveTelemetryStream(
+        persona: com.example.data.TelemetryPersonaOption? = null,
+        silent: Boolean = false
+    ) {
+        val targetPersona = persona ?: _uiState.value.selectedTelemetryAssessmentPersona
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isAnalyzingTelemetryStream = true,
+                    telemetryAssessmentError = null,
+                    selectedTelemetryAssessmentPersona = targetPersona
+                )
+            }
+            val state = _uiState.value
+            val summary = "Active devices: ${state.deviceTelemetrySeries.size}, Primary Metric: ${state.selectedTelemetryChartMetric.label}, Total stream events: ${state.totalLiveEventsCount}"
+            val result = com.example.ai.GeminiAiService.analyzeTelemetryStream(
+                events = state.telemetryFeed,
+                deviceSeries = state.deviceTelemetrySeries,
+                selectedMetric = state.selectedTelemetryChartMetric,
+                persona = targetPersona,
+                systemSummary = summary
+            )
+            result.onSuccess { assessment ->
+                _uiState.update {
+                    it.copy(
+                        isAnalyzingTelemetryStream = false,
+                        latestTelemetryHealthAssessment = assessment,
+                        lastTelemetryAssessmentTimestamp = System.currentTimeMillis(),
+                        telemetryAssessmentError = null
+                    )
+                }
+                if (!silent) {
+                    recordActivity("Gemini evaluated telemetry stream [${assessment.healthRating.label}]: ${assessment.headlineSummary.take(60)}", "AI")
+                }
+            }.onFailure { err ->
+                _uiState.update {
+                    it.copy(
+                        isAnalyzingTelemetryStream = false,
+                        telemetryAssessmentError = err.localizedMessage ?: "Telemetry stream assessment failed."
+                    )
+                }
+                if (!silent) {
+                    recordActivity("Telemetry stream evaluation failed: ${err.message?.take(50)}", "AI")
+                }
+            }
+        }
+    }
+
+    fun selectTelemetryAssessmentPersona(persona: com.example.data.TelemetryPersonaOption) {
+        _uiState.update { it.copy(selectedTelemetryAssessmentPersona = persona) }
+        recordActivity("Switched telemetry assessment persona to ${persona.displayName}", "SETTINGS")
+        analyzeActiveTelemetryStream(persona = persona)
+    }
+
+    fun toggleAutoTelemetryAssessment() {
+        val next = !_uiState.value.isAutoTelemetryAssessmentEnabled
+        _uiState.update { it.copy(isAutoTelemetryAssessmentEnabled = next) }
+        recordActivity("Auto telemetry assessment ${if (next) "Enabled" else "Disabled"}", "SETTINGS")
+    }
+
+    fun toggleTelemetryHealthCardExpanded() {
+        _uiState.update { it.copy(isTelemetryHealthCardExpanded = !it.isTelemetryHealthCardExpanded) }
+    }
+
+    fun dismissTelemetryAssessmentError() {
+        _uiState.update { it.copy(telemetryAssessmentError = null) }
     }
 
     // User-Defined Performance Metrics (Room Persistence)

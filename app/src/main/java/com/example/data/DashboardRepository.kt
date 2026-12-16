@@ -1206,6 +1206,51 @@ TIMESTAMP: ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.getDefault()).form
                 thoughtLeader = "Alex Vance (Nexus Operator)",
                 topics = listOf("MCP", "RAG", "Skills", "Toolkits"),
                 directUrl = "https://www.emergentmind.com/papers/mcp-rag-ontology"
+            ),
+            EmergentPaper(
+                id = "paper-livespace-2026",
+                title = "LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence",
+                authors = listOf("Hugging Face Spatial AI", "LiveSpace Consortium", "Tsinghua / Stanford VLM Lab"),
+                publishedDate = "2026-12-16",
+                arxivId = "arXiv:2612.18693",
+                abstractText = "Online streaming spatial memory tracking 3D object instances, histories, and camera trajectories with query-aware reasoning over video streams. Employs real-time spatial memory representation for continuous 4D habitat monitoring and micro-audits.",
+                worksCitedCount = 512,
+                emergentScore = 99.5,
+                thoughtLeader = "Dr. Marcus Thorne (LiveSpace Core)",
+                topics = listOf("Spatial Intelligence", "Streaming Memory", "3D Object Tracking", "VLM/VAM", "WebGPU"),
+                directUrl = "https://huggingface.co/papers/2612.18693",
+                githubRepoUrl = "https://github.com/huggingface/livespace",
+                worksCited = listOf("arXiv:2612.18693 (LiveSpace)", "Diffusers.js (Dec 2026)", "Qwen2.5-VL Edge (2026)")
+            ),
+            EmergentPaper(
+                id = "paper-diffusers-js-2026",
+                title = "Diffusers.js: Client-Side WebGPU Diffusion with Zero Server/API Overhead",
+                authors = listOf("Hugging Face Web AI Team", "W3C WebGPU Working Group"),
+                publishedDate = "2026-12-15",
+                arxivId = "HF-Blog:diffusersjs",
+                abstractText = "Executes state-of-the-art diffusion models (SD 3.5, FLUX.1-lite, Stable Audio) natively inside WebGPU browsers and edge runtimes with zero server/API costs, pipeline caching, and memory recycling.",
+                worksCitedCount = 684,
+                emergentScore = 99.1,
+                thoughtLeader = "Elena Rostova (Hugging Face / OpenPlanter)",
+                topics = listOf("WebGPU", "Client-Side Diffusion", "Diffusers.js", "FLUX.1", "Zero-API"),
+                directUrl = "https://huggingface.co/blog/diffusersjs",
+                githubRepoUrl = "https://github.com/huggingface/diffusers.js",
+                worksCited = listOf("Diffusers.js WebGPU (Dec 15, 2026)", "Stable Diffusion 3.5", "W3C WebGPU Specification")
+            ),
+            EmergentPaper(
+                id = "paper-philai-embeddings-2026",
+                title = "philai-embeddings-v1.1: 1024-d Semantic Retrieval & Adversarial Beat AI Benchmarking",
+                authors = listOf("David Bourget (PhilPapers)", "PhilPeople AI Working Group"),
+                publishedDate = "2026-11-28",
+                arxivId = "Bourget:philai-v1.1",
+                abstractText = "1024-dimensional philosophical semantic embeddings trained with DenoisingAutoEncoderLoss and TripletEvaluator. Paired with PhilPeople Beat AI anchor, substitute, and decoy triplets to test conceptual equivalence against lexical traps.",
+                worksCitedCount = 379,
+                emergentScore = 98.6,
+                thoughtLeader = "David Bourget (PhilPapers / Western University)",
+                topics = listOf("Philosophical Twin", "Beat AI", "Adversarial Triplets", "Epistemic Auditor", "1024-d"),
+                directUrl = "https://philpeople.org/beatai",
+                githubRepoUrl = "https://huggingface.co/dbourget/philai-embeddings-v1.1",
+                worksCited = listOf("dbourget/philai-embeddings-v1.1", "philpeople.org/beatai", "BAAI/bge-large-en-v1.5")
             )
         )
     }
