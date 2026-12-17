@@ -331,7 +331,8 @@ data class DashboardUiState(
 
     // Biometric Security Gateway State (Fingerprint / Face ID)
     val biometricSecurity: com.example.data.BiometricSecurityConfig = com.example.data.BiometricSecurityConfig(),
-    val isBiometricSettingsDialogOpen: Boolean = false
+    val isBiometricSettingsDialogOpen: Boolean = false,
+    val isWorkflowDispatchDialogOpen: Boolean = false
 ) {
     val isLockedByBiometrics: Boolean
         get() = biometricSecurity.isBiometricSecurityEnabled &&
@@ -2385,6 +2386,16 @@ ANOMALIES INJECTION: ${scenario.simulatedAnomaly ?: "None"}
 
     fun dismissAiAssistant() {
         _uiState.update { it.copy(isAiAssistantOpen = false) }
+    }
+
+    // Machine-Parseable Agent Workflow Handoff & Export Panel
+    fun openWorkflowDispatchDialog() {
+        _uiState.update { it.copy(isWorkflowDispatchDialogOpen = true) }
+        recordActivity("Opened Agent Workflow Handoff & Export panel", "AGENT")
+    }
+
+    fun dismissWorkflowDispatchDialog() {
+        _uiState.update { it.copy(isWorkflowDispatchDialogOpen = false) }
     }
 
     fun sendChatMessage(userQuery: String) {

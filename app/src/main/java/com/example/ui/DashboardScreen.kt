@@ -66,10 +66,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Context
 import android.hardware.SensorManager
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -355,11 +365,27 @@ fun DashboardScreen(
         }
     }
 
+    var isBarsMinimizedByScroll by remember { mutableStateOf(false) }
+    val nestedScrollConnection = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                val delta = available.y
+                if (delta < -10f) {
+                    isBarsMinimizedByScroll = true
+                } else if (delta > 10f) {
+                    isBarsMinimizedByScroll = false
+                }
+                return Offset.Zero
+            }
+        }
+    }
+
     Box(modifier = modifier.fillMaxSize()) {
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing)
+            .nestedScroll(nestedScrollConnection)
             .focusRequester(focusRequester)
             .focusable()
             .onPreviewKeyEvent { event ->
@@ -448,6 +474,8 @@ fun DashboardScreen(
                         }
                     )
                 },
+                isScrollMinimized = isBarsMinimizedByScroll,
+                onOpenWorkflowDispatch = { viewModel.openWorkflowDispatchDialog() },
                 onTriggerRefresh = { viewModel.triggerManualRefresh() },
                 onToggleAutoRefresh = { viewModel.toggleAutoRefresh() },
                 onSelectInterval = { viewModel.setRefreshInterval(it) },
@@ -474,49 +502,62 @@ fun DashboardScreen(
             )
         },
         bottomBar = {
-            NavigationBar(
-                containerColor = CyberSurface,
-                tonalElevation = 8.dp,
+            val density = LocalDensity.current
+            val navBarHeightPx = with(density) { 96.dp.toPx() }
+            val bottomBarTranslationY by animateFloatAsState(
+                targetValue = if (isBarsMinimizedByScroll) navBarHeightPx else 0f,
+                animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
+                label = "bottomBarTranslation"
+            )
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.navigationBars)
-                    .testTag("bottom_nav_bar")
+                    .graphicsLayer { translationY = bottomBarTranslationY }
             ) {
-                NavigationBarItem(
-                    selected = state.activeTab == 0,
-                    onClick = { viewModel.setActiveTab(0) },
-                    icon = { Icon(Icons.Default.Dashboard, contentDescription = "Dashboard") },
-                    label = { Text("Dashboard", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
-                    colors = navigationBarItemColors()
-                )
-                NavigationBarItem(
-                    selected = state.activeTab == 1,
-                    onClick = { viewModel.setActiveTab(1) },
-                    icon = { Icon(Icons.Default.Biotech, contentDescription = "Bioscience Hub") },
-                    label = { Text("Bioscience", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
-                    colors = navigationBarItemColors()
-                )
-                NavigationBarItem(
-                    selected = state.activeTab == 2,
-                    onClick = { viewModel.setActiveTab(2) },
-                    icon = { Icon(Icons.Default.Dataset, contentDescription = "Asset Registry") },
-                    label = { Text("Registry", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
-                    colors = navigationBarItemColors()
-                )
-                NavigationBarItem(
-                    selected = state.activeTab == 3,
-                    onClick = { viewModel.setActiveTab(3) },
-                    icon = { Icon(Icons.Default.ShowChart, contentDescription = "Compounding Engine") },
-                    label = { Text("Compound", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
-                    colors = navigationBarItemColors()
-                )
-                NavigationBarItem(
-                    selected = state.activeTab == 4,
-                    onClick = { viewModel.setActiveTab(4) },
-                    icon = { Icon(Icons.Default.Terminal, contentDescription = "Telemetry Stream") },
-                    label = { Text("Telemetry", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
-                    colors = navigationBarItemColors()
-                )
+                NavigationBar(
+                    containerColor = CyberSurface,
+                    tonalElevation = 8.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .windowInsetsPadding(WindowInsets.navigationBars)
+                        .testTag("bottom_nav_bar")
+                ) {
+                    NavigationBarItem(
+                        selected = state.activeTab == 0,
+                        onClick = { viewModel.setActiveTab(0) },
+                        icon = { Icon(Icons.Default.Dashboard, contentDescription = "Dashboard") },
+                        label = { Text("Dashboard", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
+                        colors = navigationBarItemColors()
+                    )
+                    NavigationBarItem(
+                        selected = state.activeTab == 1,
+                        onClick = { viewModel.setActiveTab(1) },
+                        icon = { Icon(Icons.Default.Biotech, contentDescription = "Bioscience Hub") },
+                        label = { Text("Bioscience", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
+                        colors = navigationBarItemColors()
+                    )
+                    NavigationBarItem(
+                        selected = state.activeTab == 2,
+                        onClick = { viewModel.setActiveTab(2) },
+                        icon = { Icon(Icons.Default.Dataset, contentDescription = "Asset Registry") },
+                        label = { Text("Registry", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
+                        colors = navigationBarItemColors()
+                    )
+                    NavigationBarItem(
+                        selected = state.activeTab == 3,
+                        onClick = { viewModel.setActiveTab(3) },
+                        icon = { Icon(Icons.Default.ShowChart, contentDescription = "Compounding Engine") },
+                        label = { Text("Compound", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
+                        colors = navigationBarItemColors()
+                    )
+                    NavigationBarItem(
+                        selected = state.activeTab == 4,
+                        onClick = { viewModel.setActiveTab(4) },
+                        icon = { Icon(Icons.Default.Terminal, contentDescription = "Telemetry Stream") },
+                        label = { Text("Telemetry", fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
+                        colors = navigationBarItemColors()
+                    )
+                }
             }
         }
     ) { innerPadding ->
@@ -1044,6 +1085,55 @@ fun DashboardScreen(
                 }
             )
         }
+    }
+
+    // Floating Restore Pill when Navigation & Header are minimized by scrolling
+    AnimatedVisibility(
+        visible = isBarsMinimizedByScroll,
+        enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+        exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(bottom = 12.dp)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = CyberSurface.copy(alpha = 0.94f),
+            border = BorderStroke(1.dp, NeonCyan.copy(alpha = 0.6f)),
+            shadowElevation = 8.dp,
+            modifier = Modifier
+                .clickable { isBarsMinimizedByScroll = false }
+                .testTag("btn_restore_bottom_nav")
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.KeyboardArrowUp,
+                    contentDescription = "Enlarge Navigation",
+                    tint = NeonCyan,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "ENLARGE TABS",
+                    color = NeonCyan,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+        }
+    }
+
+    // Machine-Parseable Agent Workflow Handoff & Dispatch Dialog
+    if (state.isWorkflowDispatchDialogOpen) {
+        com.example.ui.components.WorkflowDispatchDialog(
+            state = state,
+            onDismiss = { viewModel.dismissWorkflowDispatchDialog() }
+        )
     }
 
     // Dedicated Full-Screen Gemini Telemetry Analyzer Settings Screen

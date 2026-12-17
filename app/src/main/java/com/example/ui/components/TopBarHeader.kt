@@ -55,6 +55,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
@@ -66,6 +67,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -114,6 +116,7 @@ fun TopBarHeader(
     currentUserEmail: String? = null,
     cloudSyncStatus: String = "Local Storage",
     databaseSyncState: DatabaseSyncState = DatabaseSyncState.SYNCED,
+    isScrollMinimized: Boolean = false,
     onSignInGoogle: () -> Unit = {},
     onSignOut: () -> Unit = {},
     onTriggerRefresh: () -> Unit,
@@ -132,6 +135,7 @@ fun TopBarHeader(
     onOpenGeminiAnalyzerSettings: () -> Unit = {},
     onOpenMindmapCanvas: () -> Unit = {},
     onOpenShortcutsCheatSheet: () -> Unit = {},
+    onOpenWorkflowDispatch: () -> Unit = {},
     isDemoModeActive: Boolean = false,
     onToggleDemoMode: () -> Unit = {},
     isBiometricLocked: Boolean = false,
@@ -146,9 +150,22 @@ fun TopBarHeader(
     val haptic = LocalHapticFeedback.current
     val density = LocalDensity.current
 
-    // Resizable Header State: Default is compact (small), with continuous drag or 1-tap expansion
+    // Resizable Header State: Default is compact (small), with continuous drag, 1-tap expansion, or scroll minimize/enlarge
     var isExpanded by remember { mutableStateOf(false) }
-    var currentHeightDp by remember { mutableFloatStateOf(52f) }
+    var currentHeightDp by remember { mutableFloatStateOf(48f) }
+
+    // React to scroll behaviors: minimize on scroll-down, enlarge on scroll-up
+    LaunchedEffect(isScrollMinimized) {
+        if (isScrollMinimized) {
+            isExpanded = false
+            currentHeightDp = 46f
+        } else {
+            // Restore comfortable view when enlarged by scrolling up
+            if (currentHeightDp <= 46f) {
+                currentHeightDp = if (isExpanded) 180f else 52f
+            }
+        }
+    }
 
     // Pulsating animation for live telemetry indicator
     val infiniteTransition = rememberInfiniteTransition(label = "pulse")
@@ -386,7 +403,9 @@ fun TopBarHeader(
                             color = NeonViolet,
                             fontSize = 9.5.sp,
                             fontWeight = FontWeight.Bold,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
@@ -589,6 +608,25 @@ fun TopBarHeader(
                             Icon(Icons.Default.Tune, contentDescription = "AI Config", tint = NeonViolet, modifier = Modifier.size(13.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("AI Config", color = NeonViolet, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        }
+
+                        // Agent Workflow Handoff & Export Payload Button
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(NeonCyan.copy(alpha = 0.18f))
+                                .border(1.dp, NeonCyan.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
+                                .clickable {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onOpenWorkflowDispatch()
+                                }
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .testTag("open_workflow_dispatch_button")
+                        ) {
+                            Icon(Icons.Default.Send, contentDescription = "Export Payload", tint = NeonCyan, modifier = Modifier.size(13.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Export Payload", color = NeonCyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         }
 
                         // Atlas Godmode Mindmap Canvas Button
