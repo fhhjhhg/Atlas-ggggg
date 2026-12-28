@@ -51,6 +51,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -88,6 +90,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.runtime.DisposableEffect
 import com.example.data.WidgetType
 import com.example.ui.components.ActivityLogDialog
+import com.example.ui.components.AtlasGodmodeCockpitView
 import com.example.ui.components.DiagnosticReportDialog
 import com.example.ui.components.MetricDataStreamChart
 import com.example.ui.components.MetricEditorDialog
@@ -1858,20 +1861,80 @@ private fun InteractiveCompoundingView(
     state: DashboardUiState,
     viewModel: NexusDashboardViewModel
 ) {
+    var compoundingMode by remember { mutableIntStateOf(0) }
     val currencyFormat = NumberFormat.getCurrencyInstance(Locale.US).apply {
         maximumFractionDigits = 0
     }
 
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .testTag("interactive_compounding_view"),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .testTag("interactive_compounding_view")
     ) {
-        item {
-            Text(
-                text = "15-YEAR WEALTH VELOCITY ENGINE",
+        Surface(
+            color = CyberSurface,
+            border = BorderStroke(1.dp, CyberSurfaceBorder),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (compoundingMode == 0) NeonCyan.copy(alpha = 0.2f) else CyberSurfaceVariant,
+                    border = BorderStroke(1.dp, if (compoundingMode == 0) NeonCyan else CyberSurfaceBorder),
+                    modifier = Modifier
+                        .weight(1.2f)
+                        .clickable { compoundingMode = 0 }
+                        .testTag("btn_mode_master_cockpit")
+                ) {
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
+                        Text(
+                            text = "ATLAS MASTER COCKPIT",
+                            color = if (compoundingMode == 0) NeonCyan else TextSecondary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Black,
+                            fontFamily = FontFamily.Monospace
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (compoundingMode == 1) NeonViolet.copy(alpha = 0.2f) else CyberSurfaceVariant,
+                    border = BorderStroke(1.dp, if (compoundingMode == 1) NeonViolet else CyberSurfaceBorder),
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { compoundingMode = 1 }
+                        .testTag("btn_mode_15yr_velocity")
+                ) {
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
+                        Text(
+                            text = "15-YR VELOCITY",
+                            color = if (compoundingMode == 1) NeonViolet else TextSecondary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Black,
+                            fontFamily = FontFamily.Monospace
+                        )
+                    }
+                }
+            }
+        }
+
+        if (compoundingMode == 0) {
+            AtlasGodmodeCockpitView(modifier = Modifier.fillMaxSize())
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                item {
+                    Text(
+                        text = "15-YEAR WEALTH VELOCITY ENGINE",
                 color = TextPrimary,
                 fontWeight = FontWeight.Black,
                 fontSize = 18.sp
@@ -2004,6 +2067,8 @@ private fun InteractiveCompoundingView(
             }
         }
     }
+}
+}
 }
 
 @Composable

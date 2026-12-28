@@ -1,0 +1,26 @@
+"ATLAS GODMODE — M00–M12 Breakeven, Dual-LLC Tax & Deployment Cockpit",,,,,,,,,,,
+"Dec 28, 2026 Master v3 | Unified 16-Tab Model: M00–M12 P&L + Dual-LLC Tax + 122-Opp Matrix + Chicago OZ 2.0 Ramp | Zero #VALUE! Errors",,,,,,,,,,,
+,,,,,,,,,,,
+13-Mo External Rev,,13-Mo Infra OpEx,,13-Mo Net CF (Pre-Tax),,2027 Tax Shield (Base),,REPS Hrs (TY2027),,Dev QRE Hrs (TY2027),
+"$129,345",,"$8,505",,"$68,381",,"$29,151",,780,,444,
+,,,,,,,,,,,
+Integrated Headline Verification — Live Formula Rollup (Change Scenario on M00_M12_Breakeven!D5),,,,,,,2027 Tax Shield Scenario Comparison,,,,
+Executive Metric,Current Value,Target / Benchmark,Status / Notes,,,,Mechanism,Low ($),Base ($),High ($),Entity
+Active Scenario Selected,Base,Low / Base / High,Dropdown on M00_M12_Breakeven!D5,,,,§41 R&D (Fed+IL),"$4,585","$6,355","$20,625",OpCo #2
+Routing Strategy Selected,Wildcard_53,Wildcard_53,"Saves $18,519.86/yr vs 1,711 apex",,,,Class 6b Prop Tax,"$2,500","$3,500","$4,500",AssetCo #1
+Total Domains / Unique Hubs,"1,711",53 Routing Targets,SKU 764 | AFF 692 | LSE 255,,,,§168(k) Cost Seg*,"$1,320","$10,080","$28,000",AssetCo #1
+13-Mo Digital + Pathway + HaaS,"$57,135",OpCo Ext Streams,Excl. IC 10% mgmt fee to avoid 2x count,,,,§280A Augusta Rule,$550,$924,"$1,344",OpCo #2
+13-Mo AssetCo RE Gross Rent,"$72,210",0 -> 15 beds @ $830,"Bldg 1 M04, Bldg 2 M08–M10",,,,§1256 60/40 Spread,$504,"$1,620","$7,650",OpCo/Pers
+13-Mo 0% APR + Debt Service,"$33,343",$45k / 18 mo = $2.5k,Plus AssetCo mortgage P&I,,,,Solo 401(k) + HSA,"$3,113","$6,672","$23,488",OpCo/Pers
+REPS Share % (TY2027),52.2%,> 50.0% & >= 750 hrs,PASS BOTH,,,,TOTAL DIRECT SHIELD,"$12,572","$29,151","$85,607",Combined
+2027 §41 R&D Credit (Base),"$6,354.76",10% Fed + 6.5% IL,Linked to 444 dev hrs + cloud + BOM,,,,MEMO: QOZ/10yr Accr,"$3,500","$6,000","$8,500",AssetCo #1
+Total Direct 2027 Shield (Base),"$29,150.76",Low $12.6k | High $85.6k,Excl. $60k QOZ exit & $8k DPP grant,,,,MEMO: DPP Grant,"$6,000","$8,000","$10,000",AssetCo #1
+,,,,,,,MEMO: §1031 Deferral,$0,$0,"$100,000",AssetCo #1
+,,,,,,,,,,,
+OZ 2.0 Compounding Engine & 122-Opportunity Matrix (Live Links),,,,,,,Portfolio Audit Health & Live Benchmarks,,,,
+Active OZ 2.0 Scenario,Base_Synergized,,Dropdown on OZ2_Model_Controls!D5,,,OZ-14 Steady-State Annual,OZ-14 Steady-State Ann.,"$477,840",,,LIVE ✓
+Active Y1 Modeled ($),"$209,055",,Scales w/ Ramp & Synergy sliders,,,OZ-14 Dup (8) / Add (6) Split,OZ-14 Dup(8) / Add(6),"$223,440 / $254,400",,,LIVE ✓
+36-Mo Cum (Syn+Tax),"$1,471,317",,M01–M36 S-Curve + Base Tax Shield,,,122-Matrix Total Annual ($),122-Matrix Annual ($),"$3,692,040",,,LIVE ✓
+OZ 2.0 $1M PV Sav,"$77,937",,"Rural QROF PV Sav: $113,507",,,Ops CFM (vs Phase-1 Sw$),Ops CFM (Phase-1 Sw$),41.62×,,,LIVE ✓
+DPA Safe Band (INC-05/06),"$5,000–$10,000",,Non-stacked; check owner-occ title,,,Edge Sun Hrs (Win/Sum),Edge Sun Hrs (Win/Sum),2.5 / 5.0,,,LIVE ✓
+122-Matrix Mean Score,72.41,,Up from 71.84 (108 base),,,OZ-14 Ranked Top 10 / Top 20,OZ-14 in Top 20,5 / 14,,,LIVE ✓

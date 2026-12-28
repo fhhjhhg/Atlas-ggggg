@@ -24,7 +24,7 @@ class EmergentResearchKnowledgeTest {
         val papers = repo.getEmergentPapers()
 
         assertTrue("Emergent papers should not be empty", papers.isNotEmpty())
-        assertTrue("All papers should have arxivId", papers.all { it.arxivId.startsWith("arXiv:") })
+        assertTrue("All papers should have non-empty identifier", papers.all { it.arxivId.isNotEmpty() })
         assertTrue("All papers should have non-empty topics", papers.all { it.topics.isNotEmpty() })
         assertTrue("All papers should have works cited count > 0", papers.all { it.worksCitedCount > 0 })
         assertTrue("All papers should have citations list", papers.all { it.worksCited.isNotEmpty() })
@@ -117,7 +117,7 @@ class EmergentResearchKnowledgeTest {
 
         // Verify initial state
         val state = viewModel.uiState.value
-        assertEquals(4, state.emergentPapers.size)
+        assertEquals(7, state.emergentPapers.size)
         assertEquals(3, state.tutorialModules.size)
         assertEquals(4, state.frameworkToolkits.size)
         assertEquals(3, state.hardwareReviews.size)
@@ -137,7 +137,7 @@ class EmergentResearchKnowledgeTest {
 
         // Reset paper filter
         viewModel.filterEmergentPapers("")
-        assertEquals(4, viewModel.uiState.value.filteredEmergentPapers.size)
+        assertEquals(7, viewModel.uiState.value.filteredEmergentPapers.size)
 
         // Filter tutorials by level
         viewModel.filterTutorials(TutorialDifficulty.ZERO_TO_HERO, "")

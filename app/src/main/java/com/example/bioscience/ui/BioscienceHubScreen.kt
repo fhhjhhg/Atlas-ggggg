@@ -83,6 +83,7 @@ import com.example.bioscience.model.ChemicalDescriptor
 import com.example.bioscience.model.GodmodeInferenceResult
 import com.example.bioscience.model.MolecularDynamicsFrame
 import com.example.bioscience.model.SecondaryStructure
+import com.example.ui.components.AtlasGodmodeCockpitView
 import com.example.ui.theme.CyberBg
 import com.example.ui.theme.CyberSurface
 import com.example.ui.theme.CyberSurfaceBorder
@@ -109,7 +110,8 @@ fun BioscienceHubScreen(
         "🔬 Mol Dynamics",
         "🧪 Chemistry",
         "🌐 Bio Databases",
-        "⚡ Bio-Evo & AI"
+        "⚡ Bio-Evo & AI",
+        "🚀 BioROI & BioVLM"
     )
 
     Column(
@@ -224,6 +226,7 @@ fun BioscienceHubScreen(
                 2 -> CheminformaticsTabContent()
                 3 -> BiologicalDatabasesTabContent()
                 4 -> BioAiStackTabContent()
+                5 -> AtlasGodmodeCockpitView(modifier = Modifier.fillMaxSize())
             }
         }
     }
