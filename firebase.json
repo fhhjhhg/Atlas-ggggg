@@ -2,7 +2,8 @@
   "firestore": [
     {
       "database": "ai-studio-android-dashmetr-69bcfbff-ae6a-4506-814f-b06133c9d19e",
-      "rules": "firestore.rules"
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
     }
   ],
   "emulators": {

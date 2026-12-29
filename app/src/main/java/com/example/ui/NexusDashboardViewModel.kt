@@ -544,6 +544,8 @@ class NexusDashboardViewModel(
             telemetrySessionsObserveJob?.cancel()
             telemetryEventsObserveJob?.cancel()
             telemetrySnapshotObserveJob?.cancel()
+            firestoreRepo?.clearSessionCache()
+            telemetrySyncService?.clearSessionCache()
             firestoreRepo = null
             telemetrySyncService = null
         }
@@ -553,16 +555,15 @@ class NexusDashboardViewModel(
         telemetrySyncService = syncService
         _uiState.update { it.copy(localSessionId = syncService.localSessionId) }
         viewModelScope.launch {
-            syncService.registerOrHeartbeatSession(
-                status = com.example.data.firestore.FirestoreTelemetrySyncService.STATUS_ONLINE
-            )
             val snapshotState = _uiState.value
-            syncService.publishTelemetrySnapshot(
+            syncService.syncTelemetryBundle(
+                event = null,
                 grossRevenue = snapshotState.grossAnnualRevenue,
                 hoursSaved = snapshotState.totalWeeklyHoursSaved,
                 swarmThroughput = snapshotState.totalLiveEventsCount.toDouble(),
                 arenaScore = snapshotState.compositeArenaScore.toDouble(),
-                activeWidgetsCount = snapshotState.widgets.count { it.isEnabled }
+                activeWidgetsCount = snapshotState.widgets.count { it.isEnabled },
+                status = com.example.data.firestore.FirestoreTelemetrySyncService.STATUS_ONLINE
             )
         }
         observeTelemetrySessions(syncService)
@@ -599,7 +600,9 @@ class NexusDashboardViewModel(
     private fun observeRemoteTelemetryEvents(syncService: com.example.data.firestore.FirestoreTelemetrySyncService) {
         telemetryEventsObserveJob?.cancel()
         telemetryEventsObserveJob = viewModelScope.launch {
-            syncService.observeTelemetryEvents(limit = 40L)
+            syncService.observeTelemetryEvents(
+                limit = com.example.data.firestore.FirestoreTelemetrySyncService.DEFAULT_EVENTS_LIMIT
+            )
                 .catch { error ->
                     if (error is CancellationException) throw error
                     _uiState.update {
@@ -631,6 +634,29 @@ class NexusDashboardViewModel(
                             databaseSyncState = com.example.data.DatabaseSyncState.SYNCED
                         )
                         updateMultiDeviceTelemetryState(nextState, appendSample = state.isMultiDeviceTelemetryLive)
+                    }
+                }
+        }
+    }
+
+    fun loadOlderTelemetryEvents(limit: Long = com.example.data.firestore.FirestoreTelemetrySyncService.DEFAULT_EVENTS_LIMIT) {
+        val syncService = telemetrySyncService ?: return
+        val oldestTs = _uiState.value.telemetryFeed.minOfOrNull { it.timestamp } ?: return
+        viewModelScope.launch {
+            syncService.loadOlderTelemetryEvents(beforeTimestampMs = oldestTs, limit = limit)
+                .onSuccess { olderEvents ->
+                    if (olderEvents.isNotEmpty()) {
+                        val mapped = olderEvents.map { it.toDomainTelemetryEvent() }
+                        _uiState.update { state ->
+                            val mergedById = LinkedHashMap<String, TelemetryEvent>()
+                            (state.telemetryFeed + mapped)
+                                .sortedByDescending { it.timestamp }
+                                .forEach { ev -> mergedById.putIfAbsent(ev.id, ev) }
+                            state.copy(
+                                telemetryFeed = mergedById.values.toList(),
+                                syncedTelemetryEventsCount = mergedById.size
+                            )
+                        }
                     }
                 }
         }
@@ -732,15 +758,48 @@ class NexusDashboardViewModel(
 
     private fun syncWidgetsToFirestore(widgets: List<DashboardWidget>) {
         val repo = firestoreRepo ?: return
-        val uid = _uiState.value.currentUserId ?: return
+        if (_uiState.value.currentUserId == null) return
         viewModelScope.launch {
             try {
                 repo.saveAllWidgetConfigs(widgets)
                 _uiState.update { it.copy(cloudSyncStatus = "Firestore Synced") }
                 recordActivity("Sync successful", "SYNC")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.update { it.copy(cloudSyncStatus = "Sync Queued") }
                 recordActivity("Sync queued / offline", "SYNC")
+            }
+        }
+    }
+
+    private fun updateWidgetEnabledInFirestore(widgetId: String, isEnabled: Boolean) {
+        val repo = firestoreRepo ?: return
+        if (_uiState.value.currentUserId == null) return
+        viewModelScope.launch {
+            try {
+                repo.updateWidgetEnabled(widgetId, isEnabled)
+                _uiState.update { it.copy(cloudSyncStatus = "Firestore Synced") }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Fallback to full upsert if document doesn't exist yet in Firestore
+                syncWidgetsToFirestore(_uiState.value.widgets)
+            }
+        }
+    }
+
+    private fun updateWidgetOrdersInFirestore(ordersByWidgetId: Map<String, Int>) {
+        val repo = firestoreRepo ?: return
+        if (_uiState.value.currentUserId == null || ordersByWidgetId.isEmpty()) return
+        viewModelScope.launch {
+            try {
+                repo.updateWidgetOrders(ordersByWidgetId)
+                _uiState.update { it.copy(cloudSyncStatus = "Firestore Synced") }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                syncWidgetsToFirestore(_uiState.value.widgets)
             }
         }
     }
@@ -791,15 +850,13 @@ class NexusDashboardViewModel(
         val currentState = _uiState.value
         if (currentState.currentUserId == null) return
         viewModelScope.launch {
-            syncService.publishTelemetryEvent(event)
-            syncService.publishTelemetrySnapshot(
+            syncService.syncTelemetryBundle(
+                event = event,
                 grossRevenue = currentState.grossAnnualRevenue,
                 hoursSaved = currentState.totalWeeklyHoursSaved,
                 swarmThroughput = currentState.totalLiveEventsCount.toDouble(),
                 arenaScore = currentState.compositeArenaScore.toDouble(),
-                activeWidgetsCount = currentState.widgets.count { it.isEnabled }
-            )
-            syncService.registerOrHeartbeatSession(
+                activeWidgetsCount = currentState.widgets.count { it.isEnabled },
                 status = com.example.data.firestore.FirestoreTelemetrySyncService.STATUS_ONLINE
             )
         }
@@ -880,19 +937,21 @@ class NexusDashboardViewModel(
     // Customizable Widget System
     fun toggleWidget(widgetId: String) {
         val target = _uiState.value.widgets.find { it.id == widgetId }
+        val nextEnabled = !(target?.isEnabled ?: false)
         val actionText = if (target?.isEnabled == true) "Widget hidden: $widgetId" else "Widget added: $widgetId"
         recordActivity(actionText, "WIDGET")
         _uiState.update { state ->
             val updated = state.widgets.map { widget ->
                 if (widget.id == widgetId) widget.copy(isEnabled = !widget.isEnabled) else widget
             }
-            syncWidgetsToFirestore(updated)
             state.copy(widgets = updated)
         }
+        updateWidgetEnabledInFirestore(widgetId, nextEnabled)
     }
 
     fun moveWidgetUp(widgetId: String) {
         recordActivity("Widget reordered: $widgetId", "WIDGET")
+        var changedOrders: Map<String, Int> = emptyMap()
         _uiState.update { state ->
             val list = state.widgets.toMutableList()
             val index = list.indexOfFirst { it.id == widgetId }
@@ -901,14 +960,19 @@ class NexusDashboardViewModel(
                 list[index] = list[index - 1]
                 list[index - 1] = temp
                 val reordered = list.mapIndexed { idx, w -> w.copy(order = idx) }
-                syncWidgetsToFirestore(reordered)
+                changedOrders = mapOf(
+                    reordered[index - 1].id to index - 1,
+                    reordered[index].id to index
+                )
                 state.copy(widgets = reordered)
             } else state
         }
+        updateWidgetOrdersInFirestore(changedOrders)
     }
 
     fun moveWidgetDown(widgetId: String) {
         recordActivity("Widget reordered: $widgetId", "WIDGET")
+        var changedOrders: Map<String, Int> = emptyMap()
         _uiState.update { state ->
             val list = state.widgets.toMutableList()
             val index = list.indexOfFirst { it.id == widgetId }
@@ -917,24 +981,32 @@ class NexusDashboardViewModel(
                 list[index] = list[index + 1]
                 list[index + 1] = temp
                 val reordered = list.mapIndexed { idx, w -> w.copy(order = idx) }
-                syncWidgetsToFirestore(reordered)
+                changedOrders = mapOf(
+                    reordered[index].id to index,
+                    reordered[index + 1].id to index + 1
+                )
                 state.copy(widgets = reordered)
             } else state
         }
+        updateWidgetOrdersInFirestore(changedOrders)
     }
 
     fun moveWidgetByIndex(fromIndex: Int, toIndex: Int) {
         if (fromIndex == toIndex) return
+        var changedOrders: Map<String, Int> = emptyMap()
         _uiState.update { state ->
             val list = state.widgets.sortedBy { it.order }.toMutableList()
             if (fromIndex in list.indices && toIndex in list.indices) {
                 val item = list.removeAt(fromIndex)
                 list.add(toIndex, item)
                 val reordered = list.mapIndexed { idx, w -> w.copy(order = idx) }
-                syncWidgetsToFirestore(reordered)
+                val start = minOf(fromIndex, toIndex)
+                val end = maxOf(fromIndex, toIndex)
+                changedOrders = reordered.subList(start, end + 1).associate { it.id to it.order }
                 state.copy(widgets = reordered)
             } else state
         }
+        updateWidgetOrdersInFirestore(changedOrders)
         recordActivity("Dragged widget position ($fromIndex -> $toIndex)", "WIDGET")
     }
 
@@ -2875,20 +2947,18 @@ Answer clearly and concisely (1-3 sentences).
             if (syncService != null && state.currentUserId != null) {
                 try {
                     firestoreRepo?.saveAllWidgetConfigs(state.widgets)
-                    val heartbeatRes = syncService.registerOrHeartbeatSession(
-                        status = com.example.data.firestore.FirestoreTelemetrySyncService.STATUS_ONLINE
-                    )
                     val pulseEvent = state.telemetryFeed.firstOrNull()
                         ?: repository.generateLiveTelemetryEvent()
-                    val eventRes = syncService.publishTelemetryEvent(pulseEvent)
-                    val snapRes = syncService.publishTelemetrySnapshot(
+                    val bundleRes = syncService.syncTelemetryBundle(
+                        event = pulseEvent,
                         grossRevenue = state.grossAnnualRevenue,
                         hoursSaved = state.totalWeeklyHoursSaved,
                         swarmThroughput = state.totalLiveEventsCount.toDouble(),
                         arenaScore = state.compositeArenaScore.toDouble(),
-                        activeWidgetsCount = state.widgets.count { it.isEnabled }
+                        activeWidgetsCount = state.widgets.count { it.isEnabled },
+                        status = com.example.data.firestore.FirestoreTelemetrySyncService.STATUS_ONLINE
                     )
-                    val allSucceeded = heartbeatRes.isSuccess && eventRes.isSuccess && snapRes.isSuccess
+                    val allSucceeded = bundleRes.isSuccess
                     _uiState.update {
                         it.copy(
                             databaseSyncState = if (allSucceeded) com.example.data.DatabaseSyncState.SYNCED else com.example.data.DatabaseSyncState.SYNC_ERROR,

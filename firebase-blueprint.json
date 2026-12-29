@@ -48,7 +48,7 @@
           "description": "Server timestamp when widget config was last modified (FieldValue.serverTimestamp())"
         }
       },
-      "required": ["widgetId", "title", "category", "widgetType", "isEnabled", "order", "userId"]
+      "required": ["widgetId", "title", "category", "widgetType", "isEnabled", "order", "userId", "createdAt", "updatedAt"]
     },
     "DeviceSession": {
       "title": "DeviceSession",

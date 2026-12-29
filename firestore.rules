@@ -20,7 +20,7 @@ service cloud.firestore {
     }
 
     function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
+      return isSignedIn() && userId.size() > 0 && request.auth.uid == userId;
     }
 
     function isValidId(id) {
@@ -28,15 +28,19 @@ service cloud.firestore {
     }
 
     function isValidWidgetConfig(data) {
-      return data.keys().hasAll(['widgetId', 'title', 'category', 'widgetType', 'isEnabled', 'order', 'userId'])
-        && data.widgetId is string && data.widgetId.size() > 0 && data.widgetId.size() <= 100
+      return data.keys().hasAll(['widgetId', 'title', 'category', 'widgetType', 'isEnabled', 'order', 'userId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['widgetId', 'title', 'subtitle', 'category', 'widgetType', 'isEnabled', 'order', 'userId', 'createdAt', 'updatedAt'])
+        && isValidId(data.widgetId)
+        && data.widgetId.size() <= 100
         && data.title is string && data.title.size() > 0 && data.title.size() <= 100
         && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 300))
         && data.category is string && data.category.size() > 0 && data.category.size() <= 100
         && data.widgetType is string && data.widgetType.size() > 0 && data.widgetType.size() <= 100
         && data.isEnabled is bool
         && data.order is int && data.order >= 0 && data.order <= 100
-        && data.userId is string && data.userId == request.auth.uid;
+        && data.userId is string && data.userId == request.auth.uid
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
     }
 
     function isValidDeviceSession(data) {
@@ -87,10 +91,20 @@ service cloud.firestore {
     }
 
     match /users/{userId}/widgetConfigs/{widgetId} {
-      allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && isValidWidgetConfig(incoming());
-      allow update: if isOwner(userId) && isValidWidgetConfig(incoming());
-      allow delete: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(widgetId);
+      allow create: if isOwner(userId)
+        && isValidId(widgetId)
+        && incoming().widgetId == widgetId
+        && isValidWidgetConfig(incoming());
+      allow update: if isOwner(userId)
+        && isValidId(widgetId)
+        && isValidWidgetConfig(incoming())
+        && incoming().userId == existing().userId
+        && incoming().widgetId == existing().widgetId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'subtitle', 'category', 'widgetType', 'isEnabled', 'order', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(widgetId);
     }
 
     match /users/{userId}/deviceSessions/{sessionId} {
