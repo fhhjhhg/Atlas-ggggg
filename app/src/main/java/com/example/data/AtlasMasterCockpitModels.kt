@@ -33,6 +33,47 @@ data class AtlasExecutiveSummary(
     val oz2PvSavings1M: Double = 77937.30
 )
 
+data class AtlasExecutiveSummaryV4(
+    val buildingClosePlan: String = "M16_Apr2028",
+    val preCloseBuildWindowMonths: Int = 16,
+    val preCloseExtRev: Double = 75855.0,
+    val preCloseInfraOpEx: Double = 4217.64,
+    val preCloseOpExPercentOfRev: Double = 5.56,
+    val preClosePreTaxNetCf: Double = 71371.43,
+    val afterTaxWarChestM01M15: Double = 53293.94,
+    val stageAbBomPlusPitia: Double = 45313.75,
+    val consolidated25MoExtRev: Double = 221625.0,
+    val consolidated25MoPreTaxNetCf: Double = 162209.0,
+    val ty2027TaxShieldBase: Double = 15570.76,
+    val ty2028TaxShieldBase: Double = 29150.76,
+    val ty2028RepsWeeklyTargetHours: Double = 19.23,
+    val matrix136MeanScore: Double = 72.79,
+    val matrix136TotalAnnual: Double = 4248600.0,
+    val growthMode: String = "Conservative_Flat_M12",
+    val routingStrategy: String = "Wildcard_53",
+    val uniqueRoutingTargets: Int = 53,
+    val dnsArbitrageSavingsAnnual: Double = 18519.86,
+    val preCloseDeskSensorKitOnly: Double = 265.93,
+    val preCloseDebtService: Double = 0.0
+)
+
+data class StrategicShiftComparisonRow(
+    val metric: String,
+    val oldM04Model: String,
+    val newM16Plan: String,
+    val deltaShift: String,
+    val flag: String, // GAIN, SAVED, HIGHER, DEFERRED, PASS
+    val note: String
+)
+
+data class StatutoryAlertItem(
+    val alertNumber: Int,
+    val title: String,
+    val details: String,
+    val category: String, // REGULATORY, TAX, HARDWARE, AGENTIC, LEGAL
+    val severity: String // CRITICAL, WARNING, INFO
+)
+
 data class OzScenarioConfig(
     val id: String,
     val name: String,
@@ -152,6 +193,93 @@ data class BioVlmInferencePrompt(
 object AtlasCockpitRepository {
 
     val executiveSummary = AtlasExecutiveSummary()
+    val executiveSummaryV4 = AtlasExecutiveSummaryV4()
+
+    val strategicShiftComparison = listOf(
+        StrategicShiftComparisonRow(
+            metric = "Pre-Close Build Window (0 Bldgs)",
+            oldM04Model = "4 mos (M00–M03)",
+            newM16Plan = "16 mos (M00–M15)",
+            deltaShift = "+12 mos (4x runway)",
+            flag = "GAIN",
+            note = "Zero-debt software/media/credit sprint"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "Core Digital Revenue (Base)",
+            oldM04Model = "$52,785.00",
+            newM16Plan = "$75,855.00",
+            deltaShift = "+$23,070.00",
+            flag = "GAIN",
+            note = "Flat M12 ($7,690/mo) held M13–M15"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "RE Rent + HaaS + IC Mgmt (Pre-Close)",
+            oldM04Model = "$83,619.00",
+            newM16Plan = "$0.00",
+            deltaShift = "($83,619.00)",
+            flag = "DEFERRED",
+            note = "All RE/HaaS/IC shifts cleanly to M16 post-close"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "Infra OpEx (Wildcard_53)",
+            oldM04Model = "$8,504.83",
+            newM16Plan = "$4,217.64",
+            deltaShift = "($4,287.19)",
+            flag = "SAVED",
+            note = "Stays T2; saves $8,320 vs T3 M08–M15"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "OpEx % of Core Digital",
+            oldM04Model = "13.20%",
+            newM16Plan = "5.56%",
+            deltaShift = "-7.64%",
+            flag = "PASS",
+            note = "PASSES 12.5% cap across all M01–M15"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "Debt + 0% APR + RE OpEx + HW",
+            oldM04Model = "$52,459.21",
+            newM16Plan = "$265.93",
+            deltaShift = "($52,193.28)",
+            flag = "SAVED",
+            note = "1-unit desk sensor kit only; $0 debt/mortgage"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "Pre-Tax Net Cash Flow",
+            oldM04Model = "$68,380.96",
+            newM16Plan = "$71,371.43",
+            deltaShift = "+$2,990.47",
+            flag = "HIGHER",
+            note = "More net cash with ZERO leverage"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "TY2027 Direct Tax Shield (Base)",
+            oldM04Model = "$29,150.76",
+            newM16Plan = "$15,570.76",
+            deltaShift = "($13,580.00)",
+            flag = "DEFERRED",
+            note = "$13,580 (6b+§168k) defers to TY2028"
+        ),
+        StrategicShiftComparisonRow(
+            metric = "TY2027 REPS Test (§469(c)(7))",
+            oldM04Model = "780h / 52.2% (PASS)",
+            newM16Plan = "Deferred -> TY2028",
+            deltaShift = "39-wk sprint",
+            flag = "DEFERRED",
+            note = "Apr 1–Dec 31 '28: ~19.23 hrs/wk (750h min)"
+        )
+    )
+
+    val statutoryAlerts = listOf(
+        StatutoryAlertItem(1, "Chicago Phase 3 Codes Mandatory", "Chicago Phase 3 Construction Codes mandatory Dec 1, 2026. STC-50+ acoustic separation and low-voltage conduit compliance active.", "REGULATORY", "CRITICAL"),
+        StatutoryAlertItem(2, "Cook County Annual Tax Sale", "Cook County Annual Tax Sale started Dec 15, 2026 (PA 104-0460). Radar active across South Side corridor parcels.", "TAX", "WARNING"),
+        StatutoryAlertItem(3, "IRS Notice 2026-66 Limits", "IRS 2027 statutory limits: 401(k) employee deferral $25,500 | §415(c) total defined contribution $75,000 | HSA $4,500 individual / $9,000 family.", "TAX", "INFO"),
+        StatutoryAlertItem(4, "OBBBA §168(k) & Notice 2026-40", "OBBBA §168(k) 100% bonus depreciation permanently locked + Notice 2026-40 Opportunity Zones 2.0 57-tract transition.", "TAX", "INFO"),
+        StatutoryAlertItem(5, "Cloudflare R2 Price Adjustment", "CF R2 storage increases from $0.015 to $0.0185/GB-mo (Jan 1 '27 new buckets / Mar 15 PAYG); edge DNS arbitrage preserves >$18.5k/yr.", "HARDWARE", "WARNING"),
+        StatutoryAlertItem(6, "Agentic Protocol Stack 1.0", "A2A 1.0, AG-UI 1.0, A2UI 1.0, MCP 2026-07-28 specification, Open WebUI v0.14.3 deployed to local edge proot node.", "AGENTIC", "INFO"),
+        StatutoryAlertItem(7, "CoPaw 1.0 & Diffusers v0.43", "CoPaw 1.0 / AgentScope 2.0.13, Hugging Face transformers v5.23, diffusers v0.43 WebGPU inference stack operational.", "AGENTIC", "INFO"),
+        StatutoryAlertItem(8, "CPA QRE Substantiation Notice", "CPA Warning: Owner sweat equity ≠ §41 QREs; verify W-2 wage reporting or 65% eligible third-party contractor invoices before filing.", "LEGAL", "CRITICAL")
+    )
 
     val ozScenarios = listOf(
         OzScenarioConfig(
@@ -413,7 +541,7 @@ object AtlasCockpitRepository {
         )
     )
 
-    val top122Opportunities = listOf(
+    val top136Opportunities = listOf(
         OpportunityMatrixItem("OPP-085", "Banks, Lenders & Financing", "DSCR Lender Referral & Broker Partnership Network", 8.7, 5200.0, 62400.0, 9.0, 3.0, 400.00, 89.1, "EXISTING_108", 1, true),
         OpportunityMatrixItem("OPP-086", "Banks, Lenders & Financing", "0% APR Business Credit Card Optimization Affiliate Stack", 8.9, 4400.0, 52800.0, 9.3, 2.0, 507.69, 87.3, "EXISTING_108", 2, true),
         OpportunityMatrixItem("OPP-088", "Banks, Lenders & Financing", "International Student Loan Refinance/Origination Referrals", 8.8, 4600.0, 55200.0, 9.1, 2.5, 424.62, 86.9, "EXISTING_108", 3, true),
@@ -433,8 +561,24 @@ object AtlasCockpitRepository {
         OpportunityMatrixItem("OPP-061", "APIs, Tokens, SaaS & Mobile", "Cost-of-Living Comparison API (City/Campus JSON Feed)", 8.9, 3400.0, 40800.0, 9.5, 3.0, 261.54, 80.6, "EXISTING_108", 17, true),
         OpportunityMatrixItem("OZ-14", "Physical-Asset Synergy", "Own-Balance-Sheet Chicago OZ 2.0 Co-Living + §41 Lab", 8.1, 4150.0, 49800.0, 9.7, 5.0, 191.54, 80.0, "ADD", 18, true),
         OpportunityMatrixItem("OPP-066", "APIs, Tokens, SaaS & Mobile", "Programmatic SEO Landing-Page Generator SaaS", 8.5, 3900.0, 46800.0, 9.2, 4.0, 225.00, 80.0, "EXISTING_108", 19, true),
-        OpportunityMatrixItem("OZ-11", "Marketplace Syndication", "24-Hub Wildcard Corridor Microsites (57 Chicago OZ 2.0)", 9.1, 2900.0, 34800.0, 9.6, 2.0, 334.62, 80.0, "ADD", 20, true)
+        OpportunityMatrixItem("OZ-11", "Marketplace Syndication", "24-Hub Wildcard Corridor Microsites (57 Chicago OZ 2.0)", 9.1, 2900.0, 34800.0, 9.6, 2.0, 334.62, 80.0, "ADD", 20, true),
+        OpportunityMatrixItem("OPP-123", "Agentic Protocols & MCP", "Agentic Protocol Gateway (A2A 1.0 / AG-UI / A2UI API Bridge)", 8.9, 4500.0, 54000.0, 9.5, 3.0, 346.15, 85.5, "ADD", 21, true),
+        OpportunityMatrixItem("OPP-124", "Agentic Protocols & MCP", "CoPaw 1.0 & AgentScope Edge Multi-Agent Enclave Kit", 8.8, 4200.0, 50400.0, 9.4, 2.5, 387.69, 84.8, "ADD", 22, true),
+        OpportunityMatrixItem("OPP-125", "Cloud Infra & DNS Arbitrage", "Cloudflare R2 vs S3 Storage Arbitrage & Egress Minimizer", 9.2, 3600.0, 43200.0, 9.6, 2.0, 415.38, 84.5, "ADD", 23, true),
+        OpportunityMatrixItem("OPP-126", "Real Estate & Tax Sale Radar", "Cook County Annual Tax Sale Scraper & Lien Radar (PA 104-0460)", 8.7, 4800.0, 57600.0, 9.0, 3.5, 316.48, 83.9, "ADD", 24, true),
+        OpportunityMatrixItem("OPP-127", "Compliance & Construction", "Chicago Phase 3 Construction Code Smart Compliance Linter", 8.9, 3900.0, 46800.0, 9.2, 2.5, 360.00, 83.2, "ADD", 25, true),
+        OpportunityMatrixItem("OPP-128", "Tax-Advantaged Simulations", "IRS Notice 2026-66 Solo 401(k) Max-Contribution Tool ($75k limit)", 9.1, 3500.0, 42000.0, 9.5, 2.0, 403.85, 83.0, "ADD", 26, true),
+        OpportunityMatrixItem("OPP-129", "Tax-Advantaged Simulations", "OBBBA §168(k) 100% Bonus Depreciation First-Year Cost Seg Pod", 8.8, 4400.0, 52800.0, 9.3, 3.0, 338.46, 82.5, "ADD", 27, true),
+        OpportunityMatrixItem("OPP-130", "Edge AI & Multimodal SDKs", "HF Transformers v5.23 + Diffusers v0.43 WebGPU Deployment Hub", 8.6, 3800.0, 45600.0, 9.1, 3.0, 292.31, 81.2, "ADD", 28, true),
+        OpportunityMatrixItem("OPP-131", "Edge AI & Multimodal SDKs", "Open WebUI v0.14.3 Private Local LLM Deployment Template ($49 kit)", 9.3, 3100.0, 37200.0, 9.5, 1.5, 476.92, 81.0, "ADD", 29, true),
+        OpportunityMatrixItem("OPP-132", "Agentic Protocols & MCP", "MCP 2026-07-28 High-Dimensional Agentic Tool Index & Registry", 9.0, 3400.0, 40800.0, 9.4, 2.0, 392.31, 80.8, "ADD", 30, true),
+        OpportunityMatrixItem("OPP-133", "BioROI & Edge Sensing", "BioVLM Multimodal Edge Inspection Swarm License ($199/site)", 8.5, 4100.0, 49200.0, 9.2, 3.5, 270.33, 80.5, "ADD", 31, true),
+        OpportunityMatrixItem("OPP-134", "Hardware & Edge Power", "Goal Zero 1,500Wh LiFePO4 Winter/Summer Solar Shed Automator", 8.8, 2800.0, 33600.0, 9.0, 2.0, 323.08, 79.5, "ADD", 32, true),
+        OpportunityMatrixItem("OPP-135", "BioROI & Edge Sensing", "Utility-Tokenized Biophilic Wellness Incentive Protocol", 8.4, 3200.0, 38400.0, 8.9, 2.5, 295.38, 78.8, "ADD", 33, true),
+        OpportunityMatrixItem("OPP-136", "Corporate Firewall & Legal", "Dual-LLC AssetCo/OpCo Firewall Legal & Tax Bundle ($299 kit)", 9.2, 3300.0, 39600.0, 9.4, 1.5, 507.69, 78.5, "ADD", 34, true)
     )
+
+    val top122Opportunities = top136Opportunities
 
     val taxShieldMechanisms = listOf(
         TaxShieldMechanism("§41 R&D Credit (Fed 10% + IL 6.5%)", 4585.0, 6355.0, 20625.0, "OpCo LLC #2", "444 dev hrs + cloud GPU + BOM"),

@@ -107,10 +107,12 @@ fun AtlasGodmodeCockpitView(
     modifier: Modifier = Modifier
 ) {
     var activeSubTab by remember { mutableIntStateOf(0) }
+    var selectedPlanMode by remember { mutableStateOf("M16_PLAN") } // M16_PLAN (v4) vs M04_MODEL (v3)
+
     val subTabs = listOf(
-        "📊 M00–M12 P&L",
+        "📊 M00–M16 Master P&L",
         "🚀 OZ 2.0 Ramp",
-        "🎯 122-Matrix",
+        "🎯 136-Matrix",
         "🧬 BioROI & Tasks",
         "👁️ BioVLM / BioVAM"
     )
@@ -143,7 +145,7 @@ fun AtlasGodmodeCockpitView(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(30.dp)
+                                .size(32.dp)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(NeonCyan.copy(alpha = 0.18f))
                                 .border(1.dp, NeonCyan.copy(alpha = 0.5f), RoundedCornerShape(6.dp)),
@@ -153,7 +155,7 @@ fun AtlasGodmodeCockpitView(
                                 imageVector = Icons.Default.Speed,
                                 contentDescription = "Atlas Cockpit",
                                 tint = NeonCyan,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(20.dp)
                             )
                         }
 
@@ -169,21 +171,24 @@ fun AtlasGodmodeCockpitView(
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Surface(
                                     shape = RoundedCornerShape(4.dp),
-                                    color = NeonEmerald.copy(alpha = 0.15f),
-                                    border = BorderStroke(1.dp, NeonEmerald.copy(alpha = 0.4f))
+                                    color = if (selectedPlanMode == "M16_PLAN") NeonEmerald.copy(alpha = 0.2f) else NeonAmber.copy(alpha = 0.2f),
+                                    border = BorderStroke(1.dp, if (selectedPlanMode == "M16_PLAN") NeonEmerald else NeonAmber)
                                 ) {
                                     Text(
-                                        text = "DEC 28 MASTER v3",
-                                        color = NeonEmerald,
+                                        text = if (selectedPlanMode == "M16_PLAN") "v4 | M16 APR 2028 CLOSE" else "v3 | M04 APR 2027 CLOSE",
+                                        color = if (selectedPlanMode == "M16_PLAN") NeonEmerald else NeonAmber,
                                         fontSize = 9.sp,
                                         fontWeight = FontWeight.Bold,
                                         fontFamily = FontFamily.Monospace,
-                                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
                                     )
                                 }
                             }
                             Text(
-                                text = "M00–M12 Breakeven • Dual-LLC Tax • 122-Opp Matrix • BioROI & Edge VLM",
+                                text = if (selectedPlanMode == "M16_PLAN") 
+                                    "16-Mo Pre-Close Runway • \$75,855 Rev • \$71,371 Net CF • 136-Opp Matrix" 
+                                else 
+                                    "M00–M12 Breakeven • Dual-LLC Tax • 122-Opp Matrix • \$129.3k Rev",
                                 color = TextSecondary,
                                 fontSize = 10.sp,
                                 fontFamily = FontFamily.Monospace
@@ -191,20 +196,70 @@ fun AtlasGodmodeCockpitView(
                         }
                     }
 
-                    // CFM Badge
+                    // CFM Badge & Plan Switcher Pill
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = NeonViolet.copy(alpha = 0.18f),
+                            border = BorderStroke(1.dp, NeonViolet.copy(alpha = 0.5f))
+                        ) {
+                            Text(
+                                text = "CFM 41.62×",
+                                color = NeonViolet,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Plan Mode Toggle Ribbon
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = NeonViolet.copy(alpha = 0.18f),
-                        border = BorderStroke(1.dp, NeonViolet.copy(alpha = 0.5f))
+                        color = if (selectedPlanMode == "M16_PLAN") NeonEmerald.copy(alpha = 0.18f) else CyberSurfaceVariant,
+                        border = BorderStroke(1.dp, if (selectedPlanMode == "M16_PLAN") NeonEmerald else CyberSurfaceBorder),
+                        modifier = Modifier
+                            .weight(1.2f)
+                            .clickable { selectedPlanMode = "M16_PLAN" }
+                            .testTag("toggle_plan_m16_v4")
                     ) {
-                        Text(
-                            text = "CFM 41.62×",
-                            color = NeonViolet,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Black,
-                            fontFamily = FontFamily.Monospace,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 6.dp)) {
+                            Text(
+                                text = "M16 PLAN (APR 2028 CLOSE | v4)",
+                                color = if (selectedPlanMode == "M16_PLAN") NeonEmerald else TextSecondary,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace
+                            )
+                        }
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = if (selectedPlanMode == "M04_MODEL") NeonAmber.copy(alpha = 0.18f) else CyberSurfaceVariant,
+                        border = BorderStroke(1.dp, if (selectedPlanMode == "M04_MODEL") NeonAmber else CyberSurfaceBorder),
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable { selectedPlanMode = "M04_MODEL" }
+                            .testTag("toggle_model_m04_v3")
+                    ) {
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 6.dp)) {
+                            Text(
+                                text = "M04 MODEL (v3 LEGACY)",
+                                color = if (selectedPlanMode == "M04_MODEL") NeonAmber else TextSecondary,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace
+                            )
+                        }
                     }
                 }
 
@@ -241,7 +296,7 @@ fun AtlasGodmodeCockpitView(
 
         // Active Section Content
         when (activeSubTab) {
-            0 -> M00M12BreakevenSection()
+            0 -> M00M16MasterCockpitSection(isV4Mode = selectedPlanMode == "M16_PLAN")
             1 -> OzCompoundingRampSection()
             2 -> OpportunityMatrixSection()
             3 -> BioRoiAndTasksSection()
@@ -251,182 +306,638 @@ fun AtlasGodmodeCockpitView(
 }
 
 // -----------------------------------------------------------------------------------------
-// 1. M00–M12 Revenue, OpEx & Breakeven Cockpit
+// 1. M00–M16 Revenue, OpEx & Breakeven Master Cockpit
 // -----------------------------------------------------------------------------------------
 @Composable
-private fun M00M12BreakevenSection() {
+private fun M00M16MasterCockpitSection(isV4Mode: Boolean) {
     val currencyFormat = remember { NumberFormat.getCurrencyInstance(Locale.US).apply { maximumFractionDigits = 0 } }
-    val summary = AtlasCockpitRepository.executiveSummary
+    val summaryV3 = AtlasCockpitRepository.executiveSummary
+    val summaryV4 = AtlasCockpitRepository.executiveSummaryV4
 
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .testTag("m00_m12_breakeven_section"),
+            .testTag("m00_m16_master_cockpit_section"),
         contentPadding = PaddingValues(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item {
-            // Headline Verification 6-Pack Grid
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                CockpitMetricCard(
-                    title = "13-Mo Ext Rev",
-                    value = currencyFormat.format(summary.externalRevenue13Mo),
-                    subtext = "OpCo + AssetCo",
-                    accentColor = NeonCyan,
-                    modifier = Modifier.weight(1f)
+        if (isV4Mode) {
+            // Master v4 Scorecard (M16 / April 2028 Close)
+            item {
+                Text(
+                    text = "M16 PLAN LIVE EXECUTIVE SCOREBOARD (16-MO RUNWAY)",
+                    color = NeonEmerald,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Black,
+                    fontFamily = FontFamily.Monospace
                 )
-                CockpitMetricCard(
-                    title = "13-Mo Infra OpEx",
-                    value = currencyFormat.format(summary.infraOpEx13Mo),
-                    subtext = "T1→T3 Tiers ($87→$1.3k)",
-                    accentColor = NeonAmber,
-                    modifier = Modifier.weight(1f)
+                Text(
+                    text = "Building 1 Acquisition Shifted to 15 Mos Post-Jan 2027 • Zero Debt Leverage",
+                    color = TextSecondary,
+                    fontSize = 10.sp,
+                    fontFamily = FontFamily.Monospace
                 )
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CockpitMetricCard(
+                        title = "M00–M15 Ext Rev",
+                        value = currencyFormat.format(summaryV4.preCloseExtRev),
+                        subtext = "16 mos pre-close (\$75.8k)",
+                        accentColor = NeonCyan,
+                        modifier = Modifier.weight(1f)
+                    )
+                    CockpitMetricCard(
+                        title = "M00–M15 Infra OpEx",
+                        value = currencyFormat.format(summaryV4.preCloseInfraOpEx),
+                        subtext = "5.56% of rev • PASS 12.5% cap",
+                        accentColor = NeonEmerald,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CockpitMetricCard(
+                        title = "M00–M15 Pre-Tax Net CF",
+                        value = currencyFormat.format(summaryV4.preClosePreTaxNetCf),
+                        subtext = "+\$2,990 vs old • \$0 debt!",
+                        accentColor = NeonEmerald,
+                        modifier = Modifier.weight(1f)
+                    )
+                    CockpitMetricCard(
+                        title = "After-Tax War Chest",
+                        value = currencyFormat.format(summaryV4.afterTaxWarChestM01M15),
+                        subtext = "117.6% covers BOM+PITIA",
+                        accentColor = NeonCyan,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CockpitMetricCard(
+                        title = "25-Mo Consolidated Rev",
+                        value = currencyFormat.format(summaryV4.consolidated25MoExtRev),
+                        subtext = "Full 2-yr runway (M00–M24)",
+                        accentColor = NeonViolet,
+                        modifier = Modifier.weight(1f)
+                    )
+                    CockpitMetricCard(
+                        title = "25-Mo Pre-Tax Net CF",
+                        value = currencyFormat.format(summaryV4.consolidated25MoPreTaxNetCf),
+                        subtext = "\$162,209 cumulative surplus",
+                        accentColor = NeonAmber,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            // Stage A+B Sensors BOM & 6-Mo PITIA Cushion
+            item {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = CyberSurface,
+                    border = BorderStroke(1.dp, NeonEmerald.copy(alpha = 0.5f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "WAR CHEST CAPITAL COVERAGE (ZERO DEBT)",
+                                color = NeonEmerald,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(4.dp),
+                                color = NeonEmerald.copy(alpha = 0.2f),
+                                border = BorderStroke(1.dp, NeonEmerald)
+                            ) {
+                                Text(
+                                    text = "117.6% FUNDED",
+                                    color = NeonEmerald,
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                CockpitMetricCard(
-                    title = "13-Mo Net Cash Flow",
-                    value = currencyFormat.format(summary.netCashFlowPreTax13Mo),
-                    subtext = "Pre-Tax Net Surplus",
-                    accentColor = NeonEmerald,
-                    modifier = Modifier.weight(1f)
-                )
-                CockpitMetricCard(
-                    title = "2027 Direct Tax Shield",
-                    value = currencyFormat.format(summary.taxShieldBase),
-                    subtext = "Low \$12.6k | High \$85.6k",
-                    accentColor = NeonViolet,
-                    modifier = Modifier.weight(1f)
-                )
-            }
+                        Spacer(modifier = Modifier.height(10.dp))
 
-            Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column {
+                                Text("Stage A+B Sensors BOM", color = TextMuted, fontSize = 9.5.sp)
+                                Text("\$40,393.75", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            }
+                            Column {
+                                Text("6-Mo PITIA Cushion", color = TextMuted, fontSize = 9.5.sp)
+                                Text("\$4,920.00", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text("Total Required", color = TextMuted, fontSize = 9.5.sp)
+                                Text("\$45,313.75", color = NeonAmber, fontWeight = FontWeight.Black, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            }
+                        }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                CockpitMetricCard(
-                    title = "REPS Hours (TY2027)",
-                    value = "${summary.repsHoursTY2027} hrs",
-                    subtext = "52.2% (>50% & >=750h) PASS ✓",
-                    accentColor = NeonEmerald,
-                    modifier = Modifier.weight(1f)
-                )
-                CockpitMetricCard(
-                    title = "Dev QRE (§41 Credit)",
-                    value = "${summary.devQreHoursTY2027} hrs",
-                    subtext = "\$33.3k wage basis | \$6.35k credit",
-                    accentColor = NeonCyan,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-        }
+                        Spacer(modifier = Modifier.height(8.dp))
 
-        // Dual-LLC Architecture & Self-Liquidating 0% APR Cascade
-        item {
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = CyberSurface,
-                border = BorderStroke(1.dp, CyberSurfaceBorder),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(14.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
                         Text(
-                            text = "DUAL-LLC CORPORATE FIREWALL",
+                            text = "• M01–M15 After-Tax War Chest accumulation of \$53,293.94 fully covers 100% of the \$45,313.75 hardware BOM and 6-month PITIA reserve, leaving +\$7,980.19 cash surplus buffer before closing Building 1.\n" +
+                                   "• Eliminates reliance on 0% APR card stacks or debt service pre-close (\$0 leverage vs old \$52.4k debt).",
+                            color = TextSecondary,
+                            fontSize = 10.5.sp,
+                            lineHeight = 15.sp
+                        )
+                    }
+                }
+            }
+
+            // Strategic Shift Comparison Table (Old M04 vs New M16)
+            item {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = CyberSurfaceVariant,
+                    border = BorderStroke(1.dp, CyberSurfaceBorder),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text(
+                            text = "STRATEGIC SHIFT: OLD M04 vs. NEW M16 (APR 2028 CLOSE)",
                             color = NeonCyan,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Black,
                             fontFamily = FontFamily.Monospace
                         )
+                        Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "IL Fees: \$150/ea",
-                            color = TextMuted,
-                            fontSize = 10.sp,
+                            text = "+12 Months Pre-Close Runway • Flat M12 (\$7,690/mo) • Zero Mortgage Pre-Close",
+                            color = TextSecondary,
+                            fontSize = 9.5.sp,
                             fontFamily = FontFamily.Monospace
                         )
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        AtlasCockpitRepository.strategicShiftComparison.forEach { row ->
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = CyberSurface,
+                                border = BorderStroke(1.dp, CyberSurfaceBorder.copy(alpha = 0.5f)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 3.dp)
+                            ) {
+                                Column(modifier = Modifier.padding(8.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = row.metric,
+                                            color = TextPrimary,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+
+                                        val badgeColor = when (row.flag) {
+                                            "GAIN", "HIGHER", "PASS" -> NeonEmerald
+                                            "SAVED" -> NeonCyan
+                                            "DEFERRED" -> NeonAmber
+                                            else -> NeonViolet
+                                        }
+
+                                        Surface(
+                                            shape = RoundedCornerShape(4.dp),
+                                            color = badgeColor.copy(alpha = 0.18f),
+                                            border = BorderStroke(1.dp, badgeColor)
+                                        ) {
+                                            Text(
+                                                text = "${row.deltaShift} • ${row.flag}",
+                                                color = badgeColor,
+                                                fontSize = 9.sp,
+                                                fontWeight = FontWeight.Black,
+                                                fontFamily = FontFamily.Monospace,
+                                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                            )
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.height(4.dp))
+
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            text = "Old M04: ${row.oldM04Model}",
+                                            color = TextMuted,
+                                            fontSize = 9.5.sp,
+                                            fontFamily = FontFamily.Monospace
+                                        )
+                                        Text(
+                                            text = "New M16: ${row.newM16Plan}",
+                                            color = NeonCyan,
+                                            fontSize = 9.5.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            fontFamily = FontFamily.Monospace
+                                        )
+                                    }
+
+                                    Text(
+                                        text = row.note,
+                                        color = TextSecondary,
+                                        fontSize = 9.sp
+                                    )
+                                }
+                            }
+                        }
                     }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = "• AssetCo LLC #1 (NAICS 531110): Title holder, clean DTI/LTV, co-living rent (\$830/bed), Class 6b 50–60% property tax cut, §168(k) cost segregation, 0% card debt rule.\n" +
-                                "• OpCo LLC #2 (Atlas Ops, NAICS 541512): 10% intercompany property mgmt fee, HaaS (\$50/bed), Pathway concierge, SaaS, §41 dev QRE wages (\$75/hr).\n" +
-                                "• \$45,000 0% APR Cascade (Building 1, 5 Beds): \$2,715/mo inflows vs \$2,500/mo 18-mo amort = +\$215/mo net surplus (Self-liquidating before promo expires!).",
-                        color = TextSecondary,
-                        fontSize = 11.sp,
-                        lineHeight = 16.sp
-                    )
                 }
             }
-        }
 
-        // 2027 Direct Tax Shield Breakdown Table
-        item {
-            Text(
-                text = "2027 TAX-ADVANTAGED STRATEGY SIMULATIONS",
-                color = TextPrimary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace
-            )
-        }
-
-        items(AtlasCockpitRepository.taxShieldMechanisms) { taxItem ->
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = CyberSurfaceVariant,
-                border = BorderStroke(1.dp, CyberSurfaceBorder.copy(alpha = 0.6f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+            // 8 Live Statutory & Agentic Stack Alerts (Dec 28, 2026)
+            item {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = CyberSurface,
+                    border = BorderStroke(1.dp, NeonAmber.copy(alpha = 0.5f)),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = taxItem.mechanism,
-                            color = TextPrimary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "${taxItem.entity} • ${taxItem.notes}",
-                            color = TextSecondary,
-                            fontSize = 9.5.sp
-                        )
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "DEC 28, 2026 STATUTORY & AGENTIC STACK ALERTS",
+                                color = NeonAmber,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(4.dp),
+                                color = NeonAmber.copy(alpha = 0.2f),
+                                border = BorderStroke(1.dp, NeonAmber)
+                            ) {
+                                Text(
+                                    text = "8 LIVE ALERTS",
+                                    color = NeonAmber,
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        AtlasCockpitRepository.statutoryAlerts.forEach { alert ->
+                            val alertColor = when (alert.severity) {
+                                "CRITICAL" -> NeonRose
+                                "WARNING" -> NeonAmber
+                                else -> NeonCyan
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = CyberSurfaceVariant,
+                                border = BorderStroke(1.dp, alertColor.copy(alpha = 0.4f)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 3.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(8.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.Top
+                                ) {
+                                    Surface(
+                                        shape = RoundedCornerShape(4.dp),
+                                        color = alertColor.copy(alpha = 0.2f),
+                                        border = BorderStroke(1.dp, alertColor)
+                                    ) {
+                                        Text(
+                                            text = "#${alert.alertNumber}",
+                                            color = alertColor,
+                                            fontSize = 9.sp,
+                                            fontWeight = FontWeight.Black,
+                                            fontFamily = FontFamily.Monospace,
+                                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                                        )
+                                    }
+
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Text(
+                                                text = alert.title,
+                                                color = TextPrimary,
+                                                fontSize = 10.5.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                            Surface(
+                                                shape = RoundedCornerShape(3.dp),
+                                                color = CyberSurface,
+                                                border = BorderStroke(1.dp, CyberSurfaceBorder)
+                                            ) {
+                                                Text(
+                                                    text = alert.category,
+                                                    color = TextMuted,
+                                                    fontSize = 8.sp,
+                                                    fontFamily = FontFamily.Monospace,
+                                                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 1.dp)
+                                                )
+                                            }
+                                        }
+                                        Text(
+                                            text = alert.details,
+                                            color = TextSecondary,
+                                            fontSize = 9.sp,
+                                            lineHeight = 13.sp
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
-                    Column(horizontalAlignment = Alignment.End) {
+                }
+            }
+
+            // Direct Tax Shield Comparison (TY2027 vs TY2028)
+            item {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = CyberSurface,
+                    border = BorderStroke(1.dp, CyberSurfaceBorder),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
                         Text(
-                            text = currencyFormat.format(taxItem.baseAmount),
-                            color = NeonEmerald,
-                            fontSize = 12.sp,
+                            text = "2027 vs 2028 DIRECT TAX SHIELD EVOLUTION",
+                            color = NeonViolet,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Black,
                             fontFamily = FontFamily.Monospace
                         )
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = CyberSurfaceVariant,
+                                border = BorderStroke(1.dp, CyberSurfaceBorder),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Column(modifier = Modifier.padding(10.dp)) {
+                                    Text("TY2027 (Pre-Close, 0 Bldg)", color = TextMuted, fontSize = 9.sp)
+                                    Text(
+                                        text = currencyFormat.format(summaryV4.ty2027TaxShieldBase),
+                                        color = NeonViolet,
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Black,
+                                        fontFamily = FontFamily.Monospace
+                                    )
+                                    Text("OpCo/Personal Only: §41 (\$6.35k) + §280A (\$924) + §1256 (\$1.6k) + 401(k)/HSA (\$6.6k)", color = TextSecondary, fontSize = 9.sp)
+                                }
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = CyberSurfaceVariant,
+                                border = BorderStroke(1.dp, NeonEmerald.copy(alpha = 0.5f)),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Column(modifier = Modifier.padding(10.dp)) {
+                                    Text("TY2028 (Bldg 1 Live, 5 Beds)", color = NeonEmerald, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                    Text(
+                                        text = currencyFormat.format(summaryV4.ty2028TaxShieldBase),
+                                        color = NeonEmerald,
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Black,
+                                        fontFamily = FontFamily.Monospace
+                                    )
+                                    Text("Activates Class 6b (\$3.5k) + §168(k) Cost Seg (\$10.08k) + REPS 750h (19.23 h/wk sprint)", color = TextSecondary, fontSize = 9.sp)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Dual-LLC Firewall
+            item {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = CyberSurface,
+                    border = BorderStroke(1.dp, CyberSurfaceBorder),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
                         Text(
-                            text = "Low ${currencyFormat.format(taxItem.lowAmount)} | High ${currencyFormat.format(taxItem.highAmount)}",
-                            color = TextMuted,
-                            fontSize = 9.sp,
+                            text = "DUAL-LLC CORPORATE FIREWALL & NAICS STACK",
+                            color = NeonCyan,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Black,
                             fontFamily = FontFamily.Monospace
                         )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "• AssetCo LLC #1 (NAICS 531110): Title holder, clean DTI/LTV, co-living rent (\$830/bed post-M16), Class 6b tax cut, §168(k) cost seg, $0 card debt rule strictly maintained.\n" +
+                                   "• OpCo LLC #2 (Atlas Ops, NAICS 541512): 10% intercompany property mgmt fee, HaaS (\$50/bed), SaaS, §41 dev QRE wages (\$75/hr), Solo 401(k) / HSA deferrals (\$75k defined contribution limit).\n" +
+                                   "• Year 2 Fleet & Tech LLC #3 (NAICS 485999): Opens after personal guarantee inquiries age for e-bikes, 3D print farm, and acoustic audits.",
+                            color = TextSecondary,
+                            fontSize = 10.5.sp,
+                            lineHeight = 15.sp
+                        )
+                    }
+                }
+            }
+
+        } else {
+            // Legacy Master v3 Scorecard (M04 / April 2027 Close)
+            item {
+                Text(
+                    text = "M04 MODEL EXECUTIVE SCOREBOARD (v3 LEGACY)",
+                    color = NeonAmber,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Black,
+                    fontFamily = FontFamily.Monospace
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CockpitMetricCard(
+                        title = "13-Mo Ext Rev",
+                        value = currencyFormat.format(summaryV3.externalRevenue13Mo),
+                        subtext = "OpCo + AssetCo (\$129.3k)",
+                        accentColor = NeonCyan,
+                        modifier = Modifier.weight(1f)
+                    )
+                    CockpitMetricCard(
+                        title = "13-Mo Infra OpEx",
+                        value = currencyFormat.format(summaryV3.infraOpEx13Mo),
+                        subtext = "T1→T3 Tiers (\$87→\$1.3k)",
+                        accentColor = NeonAmber,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CockpitMetricCard(
+                        title = "13-Mo Net Cash Flow",
+                        value = currencyFormat.format(summaryV3.netCashFlowPreTax13Mo),
+                        subtext = "Pre-Tax Net Surplus",
+                        accentColor = NeonEmerald,
+                        modifier = Modifier.weight(1f)
+                    )
+                    CockpitMetricCard(
+                        title = "2027 Direct Tax Shield",
+                        value = currencyFormat.format(summaryV3.taxShieldBase),
+                        subtext = "Low \$12.6k | High \$85.6k",
+                        accentColor = NeonViolet,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CockpitMetricCard(
+                        title = "REPS Hours (TY2027)",
+                        value = "${summaryV3.repsHoursTY2027} hrs",
+                        subtext = "52.2% (>50% & >=750h) PASS ✓",
+                        accentColor = NeonEmerald,
+                        modifier = Modifier.weight(1f)
+                    )
+                    CockpitMetricCard(
+                        title = "Dev QRE (§41 Credit)",
+                        value = "${summaryV3.devQreHoursTY2027} hrs",
+                        subtext = "\$33.3k wage basis | \$6.35k credit",
+                        accentColor = NeonCyan,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            // Dual-LLC Architecture & Self-Liquidating 0% APR Cascade
+            item {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = CyberSurface,
+                    border = BorderStroke(1.dp, CyberSurfaceBorder),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text(
+                            text = "DUAL-LLC CORPORATE FIREWALL & \$45K 0% CASCADE",
+                            color = NeonCyan,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Black,
+                            fontFamily = FontFamily.Monospace
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "• AssetCo LLC #1 (NAICS 531110): Title holder, clean DTI/LTV, co-living rent (\$830/bed), Class 6b 50–60% property tax cut, §168(k) cost segregation, 0% card debt rule.\n" +
+                                   "• OpCo LLC #2 (Atlas Ops, NAICS 541512): 10% intercompany property mgmt fee, HaaS (\$50/bed), Pathway concierge, SaaS, §41 dev QRE wages (\$75/hr).\n" +
+                                   "• \$45,000 0% APR Cascade (Building 1, 5 Beds): \$2,715/mo inflows vs \$2,500/mo 18-mo amort = +\$215/mo net surplus (Self-liquidating before promo expires!).",
+                            color = TextSecondary,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp
+                        )
+                    }
+                }
+            }
+
+            // Tax Shield Mechanisms Table
+            item {
+                Text(
+                    text = "2027 TAX-ADVANTAGED STRATEGY SIMULATIONS",
+                    color = TextPrimary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+
+            items(AtlasCockpitRepository.taxShieldMechanisms) { taxItem ->
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = CyberSurfaceVariant,
+                    border = BorderStroke(1.dp, CyberSurfaceBorder.copy(alpha = 0.6f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = taxItem.mechanism,
+                                color = TextPrimary,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "${taxItem.entity} • ${taxItem.notes}",
+                                color = TextSecondary,
+                                fontSize = 9.5.sp
+                            )
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text(
+                                text = currencyFormat.format(taxItem.baseAmount),
+                                color = NeonEmerald,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace
+                            )
+                            Text(
+                                text = "Low ${currencyFormat.format(taxItem.lowAmount)} | High ${currencyFormat.format(taxItem.highAmount)}",
+                                color = TextMuted,
+                                fontSize = 9.sp,
+                                fontFamily = FontFamily.Monospace
+                            )
+                        }
                     }
                 }
             }
@@ -687,7 +1198,7 @@ private fun OzCompoundingRampSection() {
 }
 
 // -----------------------------------------------------------------------------------------
-// 3. 122-Opportunity Master Matrix Explorer
+// 3. 136-Opportunity Master Matrix Explorer
 // -----------------------------------------------------------------------------------------
 @Composable
 private fun OpportunityMatrixSection() {
@@ -695,10 +1206,21 @@ private fun OpportunityMatrixSection() {
     var searchQuery by remember { mutableStateOf("") }
     var selectedCategoryFilter by remember { mutableStateOf("ALL") }
 
-    val categories = listOf("ALL", "Banks, Lenders & Financing", "APIs, Tokens, SaaS & Mobile", "Tax-Advantaged Simulations", "Physical-Asset Synergy", "Marketplace Sponsorships")
+    val categories = listOf(
+        "ALL",
+        "Agentic Protocols & MCP",
+        "Cloud Infra & DNS Arbitrage",
+        "Compliance & Construction",
+        "Edge AI & Multimodal SDKs",
+        "Banks, Lenders & Financing",
+        "Tax-Advantaged Simulations",
+        "APIs, Tokens, SaaS & Mobile",
+        "Physical-Asset Synergy",
+        "BioROI & Edge Sensing"
+    )
 
     val filteredList = remember(searchQuery, selectedCategoryFilter) {
-        AtlasCockpitRepository.top122Opportunities.filter { item ->
+        AtlasCockpitRepository.top136Opportunities.filter { item ->
             val matchesCategory = selectedCategoryFilter == "ALL" || item.category.contains(selectedCategoryFilter, ignoreCase = true)
             val matchesSearch = searchQuery.isBlank() || item.opportunity.contains(searchQuery, ignoreCase = true) || item.id.contains(searchQuery, ignoreCase = true)
             matchesCategory && matchesSearch
@@ -715,7 +1237,7 @@ private fun OpportunityMatrixSection() {
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("Search 122-Opportunity Matrix...", color = TextMuted, fontSize = 11.sp) },
+            placeholder = { Text("Search 136-Opportunity Matrix...", color = TextMuted, fontSize = 11.sp) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = NeonCyan, modifier = Modifier.size(16.dp)) },
             modifier = Modifier
                 .fillMaxWidth()
@@ -769,14 +1291,14 @@ private fun OpportunityMatrixSection() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "122-OPP PORTFOLIO: \$3,692,040/YR",
+                text = "136-OPP PORTFOLIO: \$4,248,600/YR",
                 color = TextPrimary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace
             )
             Text(
-                text = "Mean Score: 72.41 | Blended: \$203.73/hr",
+                text = "Mean Score: 72.79 | Blended: \$203.73/hr",
                 color = NeonCyan,
                 fontSize = 10.sp,
                 fontFamily = FontFamily.Monospace
