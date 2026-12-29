@@ -136,6 +136,7 @@ fun TopBarHeader(
     onOpenMindmapCanvas: () -> Unit = {},
     onOpenShortcutsCheatSheet: () -> Unit = {},
     onOpenWorkflowDispatch: () -> Unit = {},
+    onOpenFimPrompt: () -> Unit = {},
     isDemoModeActive: Boolean = false,
     onToggleDemoMode: () -> Unit = {},
     isBiometricLocked: Boolean = false,
@@ -646,6 +647,25 @@ fun TopBarHeader(
                             Icon(Icons.Default.Hub, contentDescription = "Mindmap Canvas", tint = NeonEmerald, modifier = Modifier.size(13.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("Mindmap", color = NeonEmerald, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        }
+
+                        // Fill-In-The-Middle (FIM) Prompt Formatting Engine Button
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(NeonCyan.copy(alpha = 0.18f))
+                                .border(1.dp, NeonCyan.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
+                                .clickable {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onOpenFimPrompt()
+                                }
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .testTag("open_fim_prompt_button")
+                        ) {
+                            Icon(Icons.Default.AutoAwesome, contentDescription = "FIM Prompt Engine", tint = NeonCyan, modifier = Modifier.size(13.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("FIM Engine", color = NeonCyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         }
 
                         // Voice Commands Recorder Button

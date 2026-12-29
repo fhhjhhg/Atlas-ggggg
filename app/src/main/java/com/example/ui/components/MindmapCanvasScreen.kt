@@ -42,7 +42,9 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddLink
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CenterFocusStrong
+import com.example.ai.FimDomain
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Sensors
@@ -151,6 +153,7 @@ fun MindmapCanvasScreen(
     var isConnectEdgeOpen by remember { mutableStateOf(false) }
     var isSearchExpanded by remember { mutableStateOf(false) }
     var isInspectorExpanded by remember { mutableStateOf(true) }
+    var isFimDialogOpen by remember { mutableStateOf(false) }
 
     val query = graphState.searchQuery.trim()
     val visibleNodes = remember(graphState.nodes, graphState.selectedCluster, query) {
@@ -270,6 +273,18 @@ fun MindmapCanvasScreen(
                         }
 
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(
+                                onClick = { isFimDialogOpen = true },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("btn_mindmap_open_fim")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.AutoAwesome,
+                                    contentDescription = "FIM Node Bridge",
+                                    tint = NeonCyan
+                                )
+                            }
                             IconButton(
                                 onClick = { isSearchExpanded = !isSearchExpanded },
                                 modifier = Modifier
@@ -993,6 +1008,13 @@ fun MindmapCanvasScreen(
                     Text("Cancel", color = TextSecondary)
                 }
             }
+        )
+    }
+
+    if (isFimDialogOpen) {
+        FimPromptFormattingDialog(
+            initialDomain = FimDomain.MINDMAPS,
+            onDismiss = { isFimDialogOpen = false }
         )
     }
 }

@@ -495,6 +495,7 @@ fun DashboardScreen(
                 onOpenGeminiAnalyzerSettings = { viewModel.openGeminiAnalyzerSettings() },
                 onOpenMindmapCanvas = { viewModel.openMindmapCanvas() },
                 onOpenShortcutsCheatSheet = { viewModel.openKeyboardShortcutsCheatSheet() },
+                onOpenFimPrompt = { viewModel.openFimPromptDialog() },
                 isDemoModeActive = state.isDemoModeActive,
                 onToggleDemoMode = { viewModel.toggleDemoMode() },
                 isBiometricLocked = state.isLockedByBiometrics,
@@ -881,13 +882,21 @@ fun DashboardScreen(
                 )
             }
 
-            // Threshold Alerts & Local NotificationManagerCompat Dialog
+            // Threshold Alerts, Safe Boundaries & Local NotificationManagerCompat Dialog
             if (state.isAlertThresholdsDialogOpen) {
                 ThresholdAlertsDialog(
                     rules = state.thresholdRules,
+                    safeBoundaryRules = state.safeBoundaryRules,
                     alerts = state.triggeredAlerts,
                     onToggleRule = { viewModel.toggleThresholdRule(it) },
+                    onToggleSafeBoundary = { viewModel.toggleSafeBoundaryRule(it) },
+                    onUpdateSafeBoundary = { id, lower, upper ->
+                        viewModel.updateSafeBoundaryValues(id, lower, upper)
+                    },
                     onTriggerTestFcm = { viewModel.triggerSimulatedFcmAlert(it, context) },
+                    onTriggerTestBoundaryBreach = { rule, breachType ->
+                        viewModel.triggerSimulatedBoundaryBreach(rule, breachType, context)
+                    },
                     onDismiss = { viewModel.dismissAlertThresholdsDialog() },
                     localNotificationsEnabled = state.localNotificationsEnabled,
                     hasNotificationPermission = state.notificationPermissionGranted,
@@ -900,6 +909,17 @@ fun DashboardScreen(
                     },
                     onToggleLocalNotifications = { viewModel.toggleLocalNotifications(it) },
                     onScanAllKpisNow = { viewModel.evaluateKpiThresholdsAndNotify(context) }
+                )
+            }
+
+            // Fill-In-The-Middle (FIM) Prompt Engine & Domain Synthesis Dialog
+            if (state.isFimPromptDialogOpen) {
+                com.example.ui.components.FimPromptFormattingDialog(
+                    initialDomain = com.example.ai.FimDomain.BIOTASKS,
+                    onDismiss = { viewModel.dismissFimPromptDialog() },
+                    onDispatchHandoff = { targetSurface, path ->
+                        viewModel.recordActivity("Dispatched FIM payload to $targetSurface ($path)", "AI")
+                    }
                 )
             }
 

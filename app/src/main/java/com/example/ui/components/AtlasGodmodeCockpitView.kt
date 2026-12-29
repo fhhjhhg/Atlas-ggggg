@@ -73,14 +73,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ai.FimDomain
+import com.example.ai.FimPromptEngine
+import com.example.ai.FimSyntaxFormat
 import com.example.data.AtlasCockpitRepository
 import com.example.data.BioRoiMetrics
 import com.example.data.BioTaskItem
@@ -1544,6 +1550,184 @@ private fun BioRoiAndTasksSection() {
                                 fontFamily = FontFamily.Monospace,
                                 modifier = Modifier.padding(8.dp)
                             )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Fill-In-The-Middle (FIM) Prompt Formatting Card
+        item {
+            var selectedFimDomain by remember { mutableStateOf(FimDomain.BIOTASKS) }
+            var selectedFimFormat by remember { mutableStateOf(FimSyntaxFormat.STARCODER) }
+            var showFimPromptPreview by remember { mutableStateOf(false) }
+            val clipboard = LocalClipboardManager.current
+            val haptic = LocalHapticFeedback.current
+
+            val fimReq = remember(selectedFimDomain, selectedFimFormat) {
+                when (selectedFimDomain) {
+                    FimDomain.BIOTASKS -> FimPromptEngine.getBioTasksDefaultRequest(selectedFimFormat)
+                    FimDomain.BIOCOMPOUNDING_GRAPHS -> FimPromptEngine.getBioCompoundingDefaultRequest(selectedFimFormat)
+                    FimDomain.MINDMAPS -> FimPromptEngine.getMindmapDefaultRequest(selectedFimFormat)
+                }
+            }
+            val fimRes = remember(fimReq) {
+                FimPromptEngine.processFimRequest(fimReq)
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = CyberSurface,
+                border = BorderStroke(1.dp, NeonCyan.copy(alpha = 0.5f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("card_fim_prompt_synthesizer")
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.AutoAwesome, contentDescription = "FIM", tint = NeonCyan, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "FILL-IN-THE-MIDDLE (FIM) PROMPTING",
+                                color = NeonCyan,
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace
+                            )
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(4.dp),
+                            color = NeonEmerald.copy(alpha = 0.15f),
+                            border = BorderStroke(1.dp, NeonEmerald)
+                        ) {
+                            Text(
+                                text = "AI ENGINE",
+                                color = NeonEmerald,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "Format model prompts to interpolate middle tasks, compounding S-curves, and mindmap node bridges.",
+                        color = TextSecondary,
+                        fontSize = 10.5.sp,
+                        lineHeight = 14.sp
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Domain Switcher Chips
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        FimDomain.values().forEach { d ->
+                            val isSel = selectedFimDomain == d
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = if (isSel) NeonCyan.copy(alpha = 0.2f) else CyberBg,
+                                border = BorderStroke(1.dp, if (isSel) NeonCyan else CyberSurfaceBorder),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clickable {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        selectedFimDomain = d
+                                    }
+                            ) {
+                                Text(
+                                    text = when (d) {
+                                        FimDomain.BIOTASKS -> "BioTasks"
+                                        FimDomain.BIOCOMPOUNDING_GRAPHS -> "Compounding"
+                                        FimDomain.MINDMAPS -> "Mindmaps"
+                                    },
+                                    color = if (isSel) NeonCyan else TextSecondary,
+                                    fontSize = 10.sp,
+                                    fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal,
+                                    modifier = Modifier.padding(vertical = 6.dp),
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // Syntax & Quick Copy
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Syntax: ${selectedFimFormat.label}",
+                            color = NeonAmber,
+                            fontSize = 9.5.sp,
+                            fontFamily = FontFamily.Monospace
+                        )
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Button(
+                                onClick = { showFimPromptPreview = !showFimPromptPreview },
+                                colors = ButtonDefaults.buttonColors(containerColor = CyberSurfaceVariant, contentColor = TextPrimary),
+                                shape = RoundedCornerShape(6.dp),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                                modifier = Modifier.height(30.dp)
+                            ) {
+                                Text(if (showFimPromptPreview) "Hide" else "Inspect", fontSize = 10.sp)
+                            }
+
+                            Button(
+                                onClick = {
+                                    clipboard.setText(AnnotatedString(fimRes.toJsonString()))
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = NeonCyan, contentColor = Color.Black),
+                                shape = RoundedCornerShape(6.dp),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                                modifier = Modifier.height(30.dp).testTag("btn_copy_fim_cockpit")
+                            ) {
+                                Icon(Icons.Default.ContentCopy, contentDescription = "Copy JSON", modifier = Modifier.size(11.dp))
+                                Spacer(modifier = Modifier.width(3.dp))
+                                Text("Copy JSON", fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+
+                    if (showFimPromptPreview) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = CyberBg,
+                            border = BorderStroke(1.dp, CyberSurfaceBorder),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(10.dp)) {
+                                Text(
+                                    text = "SYNTHESIZED MIDDLE OUTPUT:",
+                                    color = NeonEmerald,
+                                    fontSize = 9.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = fimRes.synthesizedMiddle,
+                                    color = TextPrimary,
+                                    fontSize = 9.5.sp,
+                                    fontFamily = FontFamily.Monospace,
+                                    lineHeight = 13.sp
+                                )
+                            }
                         }
                     }
                 }

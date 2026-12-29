@@ -12,6 +12,11 @@ enum class AlertSeverity(val label: String) {
     EMERGENCY("Emergency")
 }
 
+enum class BoundaryExcursionType(val label: String, val symbol: String) {
+    LOWER_BREACH("Below Safe Floor", "< [MIN]"),
+    UPPER_BREACH("Exceeds Safe Ceiling", "> [MAX]")
+}
+
 data class MetricThresholdRule(
     val id: String,
     val metricName: String,
@@ -23,6 +28,32 @@ data class MetricThresholdRule(
     val fcmTopic: String = "telemetry_alerts"
 )
 
+data class MetricSafeBoundaryRule(
+    val id: String,
+    val metricName: String,
+    val lowerBoundary: Double,
+    val upperBoundary: Double,
+    val unit: String,
+    val severity: AlertSeverity = AlertSeverity.WARNING,
+    val isEnabled: Boolean = true,
+    val safeEnvelopeDescription: String = "",
+    val recoveryAction: String = "",
+    val fcmTopic: String = "boundary_alerts"
+) {
+    /**
+     * Checks if a measured reading breaches the safe operating envelope [lowerBoundary..upperBoundary].
+     * Returns null if nominal, or BoundaryExcursionType if breached.
+     */
+    fun evaluate(reading: Double): BoundaryExcursionType? {
+        if (!isEnabled) return null
+        return when {
+            reading < lowerBoundary -> BoundaryExcursionType.LOWER_BREACH
+            reading > upperBoundary -> BoundaryExcursionType.UPPER_BREACH
+            else -> null
+        }
+    }
+}
+
 data class TriggeredThresholdAlert(
     val id: String,
     val ruleId: String,
@@ -33,7 +64,11 @@ data class TriggeredThresholdAlert(
     val severity: AlertSeverity,
     val timestamp: Long = System.currentTimeMillis(),
     val message: String,
-    val fcmMessageId: String = "fcm_msg_${System.currentTimeMillis()}"
+    val fcmMessageId: String = "fcm_msg_${System.currentTimeMillis()}",
+    val excursionType: BoundaryExcursionType? = null,
+    val safeFloor: Double? = null,
+    val safeCeiling: Double? = null,
+    val recoveryHint: String? = null
 )
 
 enum class StoreCategory(val label: String) {

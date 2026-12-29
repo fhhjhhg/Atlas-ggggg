@@ -305,10 +305,12 @@ data class DashboardUiState(
     // Power-User Keyboard Shortcuts Cheat Sheet Dialog
     val isKeyboardShortcutsCheatSheetOpen: Boolean = false,
 
-    // Threshold Alerts, Local NotificationManagerCompat & FCM
+    // Threshold Alerts, Safe Boundaries, Local NotificationManagerCompat & FCM
     val thresholdRules: List<com.example.data.MetricThresholdRule> = emptyList(),
+    val safeBoundaryRules: List<com.example.data.MetricSafeBoundaryRule> = emptyList(),
     val triggeredAlerts: List<com.example.data.TriggeredThresholdAlert> = emptyList(),
     val isAlertThresholdsDialogOpen: Boolean = false,
+    val isFimPromptDialogOpen: Boolean = false,
     val lastFcmAlertBanner: String? = null,
     val localNotificationsEnabled: Boolean = true,
     val notificationPermissionGranted: Boolean = false,
@@ -468,6 +470,7 @@ class NexusDashboardViewModel(
                 testScenarios = repository.getPromptTestScenarios(),
                 selectedTestScenario = repository.getPromptTestScenarios().firstOrNull(),
                 thresholdRules = repository.getInitialThresholdRules(),
+                safeBoundaryRules = repository.getInitialSafeBoundaryRules(),
                 triggeredAlerts = repository.getInitialTriggeredAlerts(),
                 storeWidgets = repository.getInitialStoreWidgets(),
                 assistantChatMessages = listOf(
@@ -2571,6 +2574,35 @@ Answer clearly and concisely (1-3 sentences).
         recordActivity("Toggled threshold rule $ruleId", "ALERTS")
     }
 
+    fun toggleSafeBoundaryRule(ruleId: String) {
+        _uiState.update { state ->
+            val updated = state.safeBoundaryRules.map {
+                if (it.id == ruleId) it.copy(isEnabled = !it.isEnabled) else it
+            }
+            state.copy(safeBoundaryRules = updated)
+        }
+        recordActivity("Toggled safe boundary rule $ruleId", "ALERTS")
+    }
+
+    fun updateSafeBoundaryValues(ruleId: String, newLower: Double, newUpper: Double) {
+        _uiState.update { state ->
+            val updated = state.safeBoundaryRules.map {
+                if (it.id == ruleId) it.copy(lowerBoundary = newLower, upperBoundary = newUpper) else it
+            }
+            state.copy(safeBoundaryRules = updated)
+        }
+        recordActivity("Updated safe boundary envelope for $ruleId: [$newLower .. $newUpper]", "ALERTS")
+    }
+
+    fun openFimPromptDialog() {
+        _uiState.update { it.copy(isFimPromptDialogOpen = true) }
+        recordActivity("Opened FIM Prompt Engine Dialog", "AI")
+    }
+
+    fun dismissFimPromptDialog() {
+        _uiState.update { it.copy(isFimPromptDialogOpen = false) }
+    }
+
     fun refreshNotificationPermissionStatus(context: android.content.Context) {
         com.example.notifications.KpiThresholdNotificationHelper.ensureNotificationChannels(context)
         val granted = com.example.notifications.KpiThresholdNotificationHelper.hasPostNotificationsPermission(context)
@@ -2629,6 +2661,63 @@ Answer clearly and concisely (1-3 sentences).
         )
     }
 
+    fun triggerSimulatedBoundaryBreach(
+        rule: com.example.data.MetricSafeBoundaryRule,
+        excursionType: com.example.data.BoundaryExcursionType,
+        context: android.content.Context? = null
+    ) {
+        val simulatedValue = when (excursionType) {
+            com.example.data.BoundaryExcursionType.LOWER_BREACH -> {
+                val offset = (rule.lowerBoundary * 0.18).coerceAtLeast(1.0)
+                rule.lowerBoundary - offset
+            }
+            com.example.data.BoundaryExcursionType.UPPER_BREACH -> {
+                val offset = (rule.upperBoundary * 0.20).coerceAtLeast(1.0)
+                rule.upperBoundary + offset
+            }
+        }
+        val breachSymbol = if (excursionType == com.example.data.BoundaryExcursionType.LOWER_BREACH) "<" else ">"
+        val thresholdBreached = if (excursionType == com.example.data.BoundaryExcursionType.LOWER_BREACH) rule.lowerBoundary else rule.upperBoundary
+        val formattedVal = String.format(Locale.US, "%.1f", simulatedValue)
+        val formattedMin = String.format(Locale.US, "%.1f", rule.lowerBoundary)
+        val formattedMax = String.format(Locale.US, "%.1f", rule.upperBoundary)
+        val recoveryText = if (rule.recoveryAction.isNotBlank()) "\nRecovery Action: ${rule.recoveryAction}" else ""
+
+        val alert = com.example.data.TriggeredThresholdAlert(
+            id = "boundary_sim_${System.currentTimeMillis()}",
+            ruleId = rule.id,
+            metricName = rule.metricName,
+            currentValue = simulatedValue,
+            thresholdValue = thresholdBreached,
+            unit = rule.unit,
+            severity = rule.severity,
+            timestamp = System.currentTimeMillis(),
+            message = "${rule.severity.label} Boundary Excursion: ${rule.metricName} = $formattedVal ${rule.unit} (${excursionType.label} $breachSymbol $thresholdBreached ${rule.unit})\nSafe Envelope: [$formattedMin .. $formattedMax ${rule.unit}]$recoveryText",
+            fcmMessageId = "fcm_boundary_${rule.id}_${System.currentTimeMillis() % 100000}",
+            excursionType = excursionType,
+            safeFloor = rule.lowerBoundary,
+            safeCeiling = rule.upperBoundary,
+            recoveryHint = rule.recoveryAction
+        )
+
+        var dispatchedLocal = false
+        if (context != null && _uiState.value.localNotificationsEnabled) {
+            dispatchedLocal = com.example.notifications.KpiThresholdNotificationHelper.dispatchBoundaryAlert(context, alert)
+        }
+
+        _uiState.update { state ->
+            state.copy(
+                triggeredAlerts = listOf(alert) + state.triggeredAlerts,
+                lastFcmAlertBanner = alert.message
+            )
+        }
+        recordActivity(
+            if (dispatchedLocal) "Dispatched Boundary Alert Notification: ${rule.metricName} (${excursionType.label})"
+            else "Dispatched Boundary Alert: ${rule.metricName} (${excursionType.label})",
+            "ALERTS"
+        )
+    }
+
     fun evaluateKpiThresholdsAndNotify(
         context: android.content.Context? = null,
         customReadings: Map<String, Double>? = null
@@ -2644,6 +2733,13 @@ Answer clearly and concisely (1-3 sentences).
             val occupiedBeds = state.colivingBeds.count { it.occupantName.isNotBlank() }
             put("Coliving Occupancy Rate", (occupiedBeds * 100.0) / totalBeds)
             put("Daily Cloud Spend", state.dailyCloudSpendUsd)
+            put("Ambient CO2", 485.0)
+            put("Ambient TVOC", 9.2)
+            put("Bioreactor Algae Yield", 3400.0)
+            put("Biophilic Air Quality Score", 94.5)
+            put("LiFePO4 SoC Level", 84.0)
+            put("Inverter Temperature", 29.5)
+            put("ArenaScore", 8.725)
             state.kpiCards.forEach { card ->
                 put(card.name, card.currentValue)
                 put(card.title, card.currentValue)
@@ -2653,22 +2749,33 @@ Answer clearly and concisely (1-3 sentences).
             }
         }
 
-        val breaches = com.example.notifications.KpiThresholdNotificationHelper.evaluateRulesAgainstKpis(
+        val singleRuleBreaches = com.example.notifications.KpiThresholdNotificationHelper.evaluateRulesAgainstKpis(
             rules = state.thresholdRules,
             kpiReadings = liveReadings
         )
-        if (breaches.isEmpty()) {
+        val boundaryBreaches = com.example.notifications.KpiThresholdNotificationHelper.evaluateSafeBoundariesAgainstReadings(
+            boundaryRules = state.safeBoundaryRules,
+            readings = liveReadings
+        )
+        val allBreaches = singleRuleBreaches + boundaryBreaches
+
+        if (allBreaches.isEmpty()) {
             _uiState.update {
-                it.copy(reportSubmitSuccessBanner = "KPI scan complete: all monitored thresholds nominal")
+                it.copy(reportSubmitSuccessBanner = "Safe boundary scan complete: all monitored metrics nominal within safe envelope")
             }
-            recordActivity("Scanned KPI thresholds: 0 breaches", "ALERTS")
+            recordActivity("Scanned safe boundaries: 0 excursions", "ALERTS")
             return emptyList()
         }
 
         var dispatchedCount = 0
         if (context != null && state.localNotificationsEnabled) {
-            breaches.forEach { alert ->
+            singleRuleBreaches.forEach { alert ->
                 if (com.example.notifications.KpiThresholdNotificationHelper.dispatchThresholdAlert(context, alert)) {
+                    dispatchedCount++
+                }
+            }
+            boundaryBreaches.forEach { alert ->
+                if (com.example.notifications.KpiThresholdNotificationHelper.dispatchBoundaryAlert(context, alert)) {
                     dispatchedCount++
                 }
             }
@@ -2676,13 +2783,13 @@ Answer clearly and concisely (1-3 sentences).
 
         _uiState.update { current ->
             current.copy(
-                triggeredAlerts = breaches + current.triggeredAlerts,
-                lastFcmAlertBanner = breaches.first().message,
-                reportSubmitSuccessBanner = "${breaches.size} KPI breach(es) detected • $dispatchedCount system notification(s) posted"
+                triggeredAlerts = allBreaches + current.triggeredAlerts,
+                lastFcmAlertBanner = allBreaches.first().message,
+                reportSubmitSuccessBanner = "${allBreaches.size} excursion(s) detected • $dispatchedCount system notification(s) posted"
             )
         }
-        recordActivity("Detected ${breaches.size} KPI breach(es) ($dispatchedCount local notifications)", "ALERTS")
-        return breaches
+        recordActivity("Detected ${allBreaches.size} excursion(s) ($dispatchedCount local notifications)", "ALERTS")
+        return allBreaches
     }
 
     fun updateKpiCardValue(

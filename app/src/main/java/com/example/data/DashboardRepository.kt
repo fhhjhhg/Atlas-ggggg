@@ -1888,6 +1888,121 @@ Prioritize systemic leverage, 1000x time-savings, and zero context-compaction me
         )
     }
 
+    fun getInitialSafeBoundaryRules(): List<MetricSafeBoundaryRule> {
+        return listOf(
+            MetricSafeBoundaryRule(
+                id = "bnd-co2",
+                metricName = "Ambient CO2",
+                lowerBoundary = 350.0,
+                upperBoundary = 800.0,
+                unit = "ppm",
+                severity = AlertSeverity.CRITICAL,
+                safeEnvelopeDescription = "Optimal indoor air quality [350 - 800 ppm]. Higher levels cause cognitive drag.",
+                recoveryAction = "Trigger HVAC booster fan, open fresh air damper, and inspect vertical foliage wall.",
+                fcmTopic = "air_quality_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-tvoc",
+                metricName = "Ambient TVOC",
+                lowerBoundary = 0.0,
+                upperBoundary = 20.0,
+                unit = "ppb",
+                severity = AlertSeverity.WARNING,
+                safeEnvelopeDescription = "Safe volatile organic compounds [0 - 20 ppb]. High readings signal paint/chemical off-gassing.",
+                recoveryAction = "Activate activated-carbon filtration scrubbers and increase exhaust rate.",
+                fcmTopic = "air_quality_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-bioreactor-yield",
+                metricName = "Bioreactor Algae Yield",
+                lowerBoundary = 2000.0,
+                upperBoundary = 5000.0,
+                unit = "$/mo",
+                severity = AlertSeverity.WARNING,
+                safeEnvelopeDescription = "Target phycocyanin & Spirulina harvest envelope [$2,000 - $5,000/mo].",
+                recoveryAction = "Adjust nutrient peristaltic dosage and recalibrate LED circadian lighting curves.",
+                fcmTopic = "bioreactor_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-air-score",
+                metricName = "Biophilic Air Quality Score",
+                lowerBoundary = 85.0,
+                upperBoundary = 100.0,
+                unit = "%",
+                severity = AlertSeverity.WARNING,
+                safeEnvelopeDescription = "Holistic biophilic air index [85% - 100%]. Dropping below 85% signals humidity/circulation imbalance.",
+                recoveryAction = "Cycle hydroponic living wall pumps and inspect HVAC filtration media.",
+                fcmTopic = "biophilic_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-lifepo4-soc",
+                metricName = "LiFePO4 SoC Level",
+                lowerBoundary = 25.0,
+                upperBoundary = 95.0,
+                unit = "%",
+                severity = AlertSeverity.EMERGENCY,
+                safeEnvelopeDescription = "Battery operating envelope [25% floor - 95% ceiling]. Aligned to Profile 433 load-shedding.",
+                recoveryAction = "Engage Profile 433 non-critical load shedding; switch basecamp to grid or solar recharge.",
+                fcmTopic = "edge_power_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-inverter-temp",
+                metricName = "Inverter Temperature",
+                lowerBoundary = 15.0,
+                upperBoundary = 45.0,
+                unit = "°C",
+                severity = AlertSeverity.CRITICAL,
+                safeEnvelopeDescription = "Thermal envelope [15°C - 45°C]. Prevents inverter thermal shutdown during peak load.",
+                recoveryAction = "Ramp cabinet cooling fans and derate continuous inverter throughput to 80%.",
+                fcmTopic = "edge_power_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-ws-latency",
+                metricName = "WebSocket Latency",
+                lowerBoundary = 10.0,
+                upperBoundary = 250.0,
+                unit = "ms",
+                severity = AlertSeverity.WARNING,
+                safeEnvelopeDescription = "Real-time edge event round-trip latency [10 - 250 ms].",
+                recoveryAction = "Switch telemetry buffer to local SQLite WAL queue fallback and drop verbose traces.",
+                fcmTopic = "telemetry_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-dscr",
+                metricName = "DSCR Debt Coverage",
+                lowerBoundary = 1.20,
+                upperBoundary = 5.00,
+                unit = "x",
+                severity = AlertSeverity.EMERGENCY,
+                safeEnvelopeDescription = "AssetCo debt service coverage ratio [1.20x minimum safe floor - 5.00x].",
+                recoveryAction = "Review AssetCo debt coverage cushion, verify co-living rent collections, and throttle CapEx draws.",
+                fcmTopic = "financial_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-arenascore",
+                metricName = "ArenaScore",
+                lowerBoundary = 8.0,
+                upperBoundary = 10.0,
+                unit = "pts",
+                severity = AlertSeverity.CRITICAL,
+                safeEnvelopeDescription = "Executive operational score [8.0 minimum lock - 10.0 max]. Below 8.0 requires Sunday audit stop.",
+                recoveryAction = "Execute ;audit loop, flush WAL logs, and demote/pause any subagent below 6.5.",
+                fcmTopic = "executive_alerts"
+            ),
+            MetricSafeBoundaryRule(
+                id = "bnd-occupancy",
+                metricName = "Coliving Occupancy Rate",
+                lowerBoundary = 70.0,
+                upperBoundary = 100.0,
+                unit = "%",
+                severity = AlertSeverity.WARNING,
+                safeEnvelopeDescription = "Target co-living resident density [70% - 100%]. Below 70% affects breakeven runway.",
+                recoveryAction = "Activate programmatic SEO corridor landing pages and dispatch UChicago grad housing outreach.",
+                fcmTopic = "occupancy_alerts"
+            )
+        )
+    }
+
     fun getInitialTriggeredAlerts(): List<TriggeredThresholdAlert> {
         val now = System.currentTimeMillis()
         return listOf(
