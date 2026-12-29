@@ -21,6 +21,10 @@ class WorkflowDispatchManager(private val context: Context) {
         private const val KEY_LAST_STATUS = "last_status"
         private const val KEY_SELECTED_SURFACE = "selected_surface"
         private const val KEY_HUMAN_CONFIRMED = "human_confirmed"
+        private const val KEY_FRUGAL_SPEND_USD = "frugal_spend_usd"
+        private const val KEY_FRUGAL_TASK_TAG = "frugal_task_tag"
+        private const val KEY_FRUGAL_CONFIDENCE = "frugal_confidence_score"
+        private const val KEY_FRUGAL_ESCALATION = "frugal_escalation_triggered"
         const val MAX_RETRIES = 3
     }
 
@@ -41,30 +45,68 @@ class WorkflowDispatchManager(private val context: Context) {
         prefs.edit().putString(KEY_SELECTED_SURFACE, surface).apply()
     }
 
+    fun getFrugalSpendUsd(): Double = prefs.getFloat(KEY_FRUGAL_SPEND_USD, 0f).toDouble()
+
+    fun setFrugalSpendUsd(spendUsd: Double) {
+        prefs.edit().putFloat(KEY_FRUGAL_SPEND_USD, spendUsd.coerceAtLeast(0.0).toFloat()).apply()
+    }
+
+    fun getFrugalTaskTag(): String = prefs.getString(KEY_FRUGAL_TASK_TAG, "triage") ?: "triage"
+
+    fun setFrugalTaskTag(taskTag: String) {
+        prefs.edit().putString(KEY_FRUGAL_TASK_TAG, taskTag).apply()
+    }
+
+    fun getFrugalConfidenceScore(): Double = prefs.getFloat(KEY_FRUGAL_CONFIDENCE, 0.88f).toDouble()
+
+    fun setFrugalConfidenceScore(score: Double) {
+        prefs.edit().putFloat(KEY_FRUGAL_CONFIDENCE, score.coerceIn(0.0, 1.0).toFloat()).apply()
+    }
+
+    fun isFrugalEscalationTriggered(): Boolean = prefs.getBoolean(KEY_FRUGAL_ESCALATION, false)
+
+    fun setFrugalEscalationTriggered(triggered: Boolean) {
+        prefs.edit().putBoolean(KEY_FRUGAL_ESCALATION, triggered).apply()
+    }
+
     /**
-     * Builds a standardized export envelope from the active dashboard state.
+     * Builds a standardized export envelope from the active dashboard state and FrugalGPT router policy.
      */
     fun buildStandardEnvelope(
         state: DashboardUiState,
         targetSurface: String,
         intentOrMode: String = WorkflowEnvelope.MODE_EXPORT,
-        humanConfirmed: Boolean = false
+        humanConfirmed: Boolean = false,
+        frugalTaskTag: String = getFrugalTaskTag(),
+        frugalSpendUsd: Double = getFrugalSpendUsd(),
+        frugalConfidenceScore: Double = getFrugalConfidenceScore(),
+        frugalEscalationTriggered: Boolean = isFrugalEscalationTriggered()
     ): WorkflowEnvelope {
-        val nowSummary = "Workstation active: ${state.widgets.count { it.isEnabled }}/${state.widgets.size} widgets online, ArenaScore: ${state.compositeArenaScore}%, Heartbeat: ${state.heartbeatSoul.currentBpm} BPM."
-        val whyRationale = "Continuous autonomous monitoring of cyber-physical telemetry, revenue yield ($${state.grossAnnualRevenue}/yr), and compounding time saved (${state.totalWeeklyHoursSaved} hrs/wk)."
+        val policy = FrugalGptRouter.defaultPolicy()
+        val routeDecision = FrugalGptRouter.evaluateRoute(
+            taskTag = frugalTaskTag,
+            currentSpendUsd = frugalSpendUsd,
+            confidenceScore = frugalConfidenceScore,
+            escalationTriggered = frugalEscalationTriggered,
+            humanConfirmed = humanConfirmed,
+            policy = policy
+        )
+
+        val nowSummary = "Workstation active: ${state.widgets.count { it.isEnabled }}/${state.widgets.size} widgets online, ArenaScore: ${state.compositeArenaScore}%, Heartbeat: ${state.heartbeatSoul.currentBpm} BPM, Router Tier ${routeDecision.selectedTier} (${routeDecision.route})."
+        val whyRationale = "Continuous autonomous monitoring of cyber-physical telemetry, revenue yield ($${state.grossAnnualRevenue}/yr), compounding time saved (${state.totalWeeklyHoursSaved} hrs/wk), and ${policy.costCenter} API cap ($${"%.2f".format(frugalSpendUsd)}/$${"%.2f".format(policy.hardCapsUsd.jan2027ApiCapUsd)})."
 
         val endpoint = when (targetSurface) {
             WorkflowEnvelope.SURFACE_OPENCLAW -> "https://openclaw.ai/api/v1/webhook"
             WorkflowEnvelope.SURFACE_FASTAPI -> "https://api.evobioatlas.com/v1/brain/dispatch"
             WorkflowEnvelope.SURFACE_KAI_9000 -> "/data/atlas_vfs/kai_whisper_a2ui.json"
             WorkflowEnvelope.SURFACE_HERMES_AGENT -> "https://hermes.evobioatlas.com/mcp"
-            WorkflowEnvelope.SURFACE_PROOFSTACK -> "/Proofstack/2026-12-17/telemetry_proof.json"
+            WorkflowEnvelope.SURFACE_PROOFSTACK -> "/Proofstack/2026-12-29/telemetry_proof.json"
             else -> "https://api.evobioatlas.com/v1/dispatch"
         }
 
         val targetPath = when (targetSurface) {
             WorkflowEnvelope.SURFACE_KAI_9000 -> "/data/atlas_vfs/hub_state.json"
-            WorkflowEnvelope.SURFACE_PROOFSTACK -> "/Proofstack/2026-12-17/audit_pack.json"
+            WorkflowEnvelope.SURFACE_PROOFSTACK -> "/Proofstack/2026-12-29/audit_pack.json"
             else -> "/data/atlas_vfs/telemetry_export.json"
         }
 
@@ -75,6 +117,8 @@ class WorkflowDispatchManager(private val context: Context) {
             "#a2a",
             "#atlas-vfs",
             "#proofstack",
+            "#${policy.router}",
+            "#tier-${routeDecision.selectedTier}",
             targetSurface
         )
 
@@ -83,7 +127,11 @@ class WorkflowDispatchManager(private val context: Context) {
             "bpm" to state.heartbeatSoul.currentBpm,
             "sync_state" to state.databaseSyncState.name,
             "session_id" to state.localSessionId,
-            "records_count" to state.roomRecordsCount
+            "records_count" to state.roomRecordsCount,
+            "cost_center" to policy.costCenter,
+            "api_spend_usd" to routeDecision.spendUsd,
+            "api_cap_usd" to routeDecision.capUsd,
+            "router_tier" to routeDecision.selectedTier
         )
 
         val kpiMap = mapOf<String, Any?>(
@@ -100,7 +148,13 @@ class WorkflowDispatchManager(private val context: Context) {
             confirmedByHuman = humanConfirmed
         )
 
-        val status = if (humanConfirmed) WorkflowEnvelope.STATUS_OK else WorkflowEnvelope.STATUS_NEEDS_CONFIRMATION
+        val status = when {
+            routeDecision.capHit -> WorkflowEnvelope.STATUS_DEGRADED
+            routeDecision.status == WorkflowEnvelope.STATUS_NEEDS_CONFIRMATION -> WorkflowEnvelope.STATUS_NEEDS_CONFIRMATION
+            routeDecision.softAlertTriggered -> WorkflowEnvelope.STATUS_DEGRADED
+            humanConfirmed -> WorkflowEnvelope.STATUS_OK
+            else -> WorkflowEnvelope.STATUS_NEEDS_CONFIRMATION
+        }
 
         return WorkflowEnvelope(
             schemaVersion = "1.0.0",
@@ -114,10 +168,15 @@ class WorkflowDispatchManager(private val context: Context) {
                 skuLaneTags = skuTags,
                 targetArtifactPath = targetPath,
                 telemetryKpis = kpiMap,
-                operationalData = mapOf("source_device" to "Android NexusForce Client", "firmware_tag" to "1000x-atlas-v4")
+                operationalData = mapOf(
+                    "source_device" to "Android NexusForce Client",
+                    "firmware_tag" to "1000x-atlas-v4",
+                    "frugalgpt_policy" to policy.toMap(),
+                    "frugalgpt_decision" to routeDecision.toMap()
+                )
             ),
             workflowHandoff = handoff,
-            error = null
+            error = routeDecision.error
         )
     }
 
@@ -189,6 +248,10 @@ class WorkflowDispatchManager(private val context: Context) {
         prefs.edit()
             .putInt(KEY_RETRY_COUNT, 0)
             .putBoolean(KEY_HUMAN_CONFIRMED, false)
+            .putFloat(KEY_FRUGAL_SPEND_USD, 0f)
+            .putString(KEY_FRUGAL_TASK_TAG, "triage")
+            .putFloat(KEY_FRUGAL_CONFIDENCE, 0.88f)
+            .putBoolean(KEY_FRUGAL_ESCALATION, false)
             .putString(KEY_LAST_STATUS, WorkflowEnvelope.STATUS_OK)
             .remove(KEY_LAST_PAYLOAD_JSON)
             .apply()

@@ -39,11 +39,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -76,6 +80,7 @@ import com.example.ui.theme.NeonViolet
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
+import com.example.workflow.FrugalGptRouter
 import com.example.workflow.WorkflowDispatchManager
 import com.example.workflow.WorkflowEnvelope
 import com.example.workflow.WorkflowErrorDetails
@@ -88,19 +93,48 @@ fun WorkflowDispatchDialog(
 ) {
     val context = LocalContext.current
     val dispatchManager = remember(context) { WorkflowDispatchManager(context) }
+    val frugalPolicy = remember { FrugalGptRouter.defaultPolicy() }
 
     var selectedSurface by remember { mutableStateOf(dispatchManager.getSelectedSurface()) }
     var selectedMode by remember { mutableStateOf(WorkflowEnvelope.MODE_EXPORT) }
     var humanConfirmed by remember { mutableStateOf(dispatchManager.isHumanConfirmed()) }
     var retryCount by remember { mutableIntStateOf(dispatchManager.getRetryCount()) }
 
-    var currentEnvelope by remember(selectedSurface, selectedMode, humanConfirmed) {
+    var frugalTaskTag by remember { mutableStateOf(dispatchManager.getFrugalTaskTag()) }
+    var frugalSpendUsd by remember { mutableStateOf(dispatchManager.getFrugalSpendUsd()) }
+    var frugalConfidence by remember { mutableStateOf(dispatchManager.getFrugalConfidenceScore()) }
+    var frugalEscalation by remember { mutableStateOf(dispatchManager.isFrugalEscalationTriggered()) }
+
+    val routeDecision = remember(frugalTaskTag, frugalSpendUsd, frugalConfidence, frugalEscalation, humanConfirmed) {
+        FrugalGptRouter.evaluateRoute(
+            taskTag = frugalTaskTag,
+            currentSpendUsd = frugalSpendUsd,
+            confidenceScore = frugalConfidence,
+            escalationTriggered = frugalEscalation,
+            humanConfirmed = humanConfirmed,
+            policy = frugalPolicy
+        )
+    }
+
+    var currentEnvelope by remember(
+        selectedSurface,
+        selectedMode,
+        humanConfirmed,
+        frugalTaskTag,
+        frugalSpendUsd,
+        frugalConfidence,
+        frugalEscalation
+    ) {
         mutableStateOf(
             dispatchManager.buildStandardEnvelope(
                 state = state,
                 targetSurface = selectedSurface,
                 intentOrMode = selectedMode,
-                humanConfirmed = humanConfirmed
+                humanConfirmed = humanConfirmed,
+                frugalTaskTag = frugalTaskTag,
+                frugalSpendUsd = frugalSpendUsd,
+                frugalConfidenceScore = frugalConfidence,
+                frugalEscalationTriggered = frugalEscalation
             )
         )
     }
@@ -168,6 +202,218 @@ fun WorkflowDispatchDialog(
                             contentDescription = "Close",
                             tint = TextMuted,
                             modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // FrugalGPT Threshold Router Panel (key_rd_exp_opco)
+                val capUsd = frugalPolicy.hardCapsUsd.jan2027ApiCapUsd
+                val softAlertUsd = frugalPolicy.hardCapsUsd.softAlertUsd
+                val spendRatio = (frugalSpendUsd / capUsd).coerceIn(0.0, 1.0).toFloat()
+                val routerAccent = when {
+                    routeDecision.capHit -> NeonRose
+                    routeDecision.softAlertTriggered -> NeonAmber
+                    routeDecision.selectedTier == 0 -> NeonEmerald
+                    routeDecision.selectedTier == 3 -> NeonViolet
+                    else -> NeonCyan
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = CyberSurfaceVariant,
+                    border = BorderStroke(1.dp, routerAccent.copy(alpha = 0.55f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("frugalgpt_router_panel")
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "FRUGALGPT ROUTER (${frugalPolicy.costCenter})",
+                                    color = routerAccent,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Black,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                                Text(
+                                    text = "Tier ${routeDecision.selectedTier} • ${routeDecision.route}",
+                                    color = TextPrimary,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = routerAccent.copy(alpha = 0.16f),
+                                border = BorderStroke(1.dp, routerAccent.copy(alpha = 0.6f))
+                            ) {
+                                Text(
+                                    text = if (routeDecision.capHit) "CAP HIT" else if (routeDecision.softAlertTriggered) "SOFT ALERT" else "T${routeDecision.selectedTier} ACTIVE",
+                                    color = routerAccent,
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.Black,
+                                    fontFamily = FontFamily.Monospace,
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        LinearProgressIndicator(
+                            progress = { spendRatio },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(3.dp)),
+                            color = routerAccent,
+                            trackColor = CyberBg
+                        )
+
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = "Spend: $${"%.2f".format(frugalSpendUsd)} / $${"%.2f".format(capUsd)} (Soft $${"%.0f".format(softAlertUsd)})",
+                                color = TextSecondary,
+                                fontSize = 9.sp,
+                                fontFamily = FontFamily.Monospace
+                            )
+                            Text(
+                                text = "Reserve: $${"%.2f".format(frugalPolicy.hardCapsUsd.batteryReserveUsd)}",
+                                color = TextMuted,
+                                fontSize = 9.sp,
+                                fontFamily = FontFamily.Monospace
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            FrugalGptRouter.allTaskTags(frugalPolicy).forEach { tag ->
+                                val isSelected = frugalTaskTag == tag
+                                Surface(
+                                    shape = RoundedCornerShape(6.dp),
+                                    color = if (isSelected) routerAccent.copy(alpha = 0.22f) else CyberBg,
+                                    border = BorderStroke(1.dp, if (isSelected) routerAccent else CyberSurfaceBorder),
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .clickable {
+                                            frugalTaskTag = tag
+                                            dispatchManager.setFrugalTaskTag(tag)
+                                        }
+                                        .testTag("frugal_task_$tag")
+                                ) {
+                                    Text(
+                                        text = tag,
+                                        color = if (isSelected) routerAccent else TextSecondary,
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontFamily = FontFamily.Monospace,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "API Spend Guardrail ($${"%.0f".format(frugalSpendUsd)})",
+                            color = TextSecondary,
+                            fontSize = 9.sp,
+                            fontFamily = FontFamily.Monospace
+                        )
+                        Slider(
+                            value = frugalSpendUsd.toFloat().coerceIn(0f, 550f),
+                            onValueChange = {
+                                val next = it.toDouble()
+                                frugalSpendUsd = next
+                                dispatchManager.setFrugalSpendUsd(next)
+                            },
+                            valueRange = 0f..550f,
+                            colors = SliderDefaults.colors(
+                                thumbColor = routerAccent,
+                                activeTrackColor = routerAccent,
+                                inactiveTrackColor = CyberBg
+                            ),
+                            modifier = Modifier.testTag("slider_frugal_spend")
+                        )
+
+                        Text(
+                            text = "Tier-1 Confidence Score: ${"%.2f".format(frugalConfidence)} (min 0.80)",
+                            color = TextSecondary,
+                            fontSize = 9.sp,
+                            fontFamily = FontFamily.Monospace
+                        )
+                        Slider(
+                            value = frugalConfidence.toFloat().coerceIn(0.5f, 1.0f),
+                            onValueChange = {
+                                val next = it.toDouble()
+                                frugalConfidence = next
+                                dispatchManager.setFrugalConfidenceScore(next)
+                            },
+                            valueRange = 0.5f..1.0f,
+                            colors = SliderDefaults.colors(
+                                thumbColor = NeonCyan,
+                                activeTrackColor = NeonCyan,
+                                inactiveTrackColor = CyberBg
+                            ),
+                            modifier = Modifier.testTag("slider_frugal_confidence")
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Tier 3 Escalation Trigger",
+                                    color = TextPrimary,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = "Models: ${routeDecision.models.joinToString(", ")}",
+                                    color = TextSecondary,
+                                    fontSize = 9.sp,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                            }
+                            Switch(
+                                checked = frugalEscalation,
+                                onCheckedChange = {
+                                    frugalEscalation = it
+                                    dispatchManager.setFrugalEscalationTriggered(it)
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = NeonViolet,
+                                    checkedTrackColor = NeonViolet.copy(alpha = 0.3f),
+                                    uncheckedThumbColor = TextMuted,
+                                    uncheckedTrackColor = CyberSurfaceBorder
+                                ),
+                                modifier = Modifier.testTag("switch_frugal_escalation")
+                            )
+                        }
+
+                        Text(
+                            text = "${routeDecision.action}: ${routeDecision.reason}",
+                            color = routerAccent,
+                            fontSize = 9.sp,
+                            fontFamily = FontFamily.Monospace
                         )
                     }
                 }
@@ -516,12 +762,20 @@ fun WorkflowDispatchDialog(
                             dispatchManager.resetStateAndClearErrors()
                             humanConfirmed = false
                             retryCount = 0
+                            frugalTaskTag = "triage"
+                            frugalSpendUsd = 0.0
+                            frugalConfidence = 0.88
+                            frugalEscalation = false
                             dispatchBannerMessage = null
                             currentEnvelope = dispatchManager.buildStandardEnvelope(
                                 state = state,
                                 targetSurface = selectedSurface,
                                 intentOrMode = selectedMode,
-                                humanConfirmed = false
+                                humanConfirmed = false,
+                                frugalTaskTag = "triage",
+                                frugalSpendUsd = 0.0,
+                                frugalConfidenceScore = 0.88,
+                                frugalEscalationTriggered = false
                             )
                             Toast.makeText(context, "Workflow state & error locks cleared.", Toast.LENGTH_SHORT).show()
                         },
