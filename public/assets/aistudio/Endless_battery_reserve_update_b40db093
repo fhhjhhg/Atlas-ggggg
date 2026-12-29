@@ -1,0 +1,13 @@
+﻿Here is the Endless Battery Reserve Update reconciled with your no-new-battery-spend rule in atlas_m00_m12_breakeven_tax_master_v4 and aligned with Qphython AI Infrastructure and Strategic Operations Playbook:
+1. Budget & Policy Status
+* January 2027 Capex Lock: $0.00 new battery purchase spend remains locked across Options A (620), and C ($700), keeping your API/token and R&D gates clean inside OpCo.
+* Endless Reserve Meaning (Operational, Not Perpetual Physics): Treat "endless battery reserve" as a continuous power-continuity loop—hot-swappable packs + off-shift charging + zero-API local fallback—rather than bypassing thermodynamics or spending on unbudgeted hardware.
+2. Duty-Cycle & Reserve Model (Proxy Check)
+   * Daily Ride & Edge Proxy: At 18 Wh/mi × 45 mi = 810 Wh/day, two 500 Wh swappable packs (1,000 Wh total) give a 1.23× raw buffer before accounting for Chicago winter derating.
+   * Three-Tier Continuity Loop:
+   * Primary (Hardware Cadence): Stagger charging/swaps so one pack is always topped off at 80–90% for storage longevity while the other covers the active shift.
+   * Phone / HUD Continuity: Keep Phone 1 (capture) and Phone 2 (3-Card HUD) on pass-through power/PD bank with thermal-safe charging (no charging hot cells immediately after rides).
+   * Compute Fallback (Tier 0): When battery or API caps trip (75% alert / 100% stop), route to llama.cpp / whisper.cpp and static CSV/WAL snapshots so logging never stalls.
+3. /Proofstack/ & Workbook Hook
+   * Log daily pack state, swap count, cold-weather derating notes, and wal_buffer.json flush % inside /Proofstack/YYYY-MM-DD/manifest.json (with requires_human_confirmation: true before any hardware CapEx exception).
+   * If you want this logged into atlas_m00_m12_breakeven_tax_master_v4, say whether you want a short row appended to Nexus_AI_Studio_Step0 or Atlas_Master_Merge_2026.

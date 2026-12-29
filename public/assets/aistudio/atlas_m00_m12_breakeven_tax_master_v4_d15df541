@@ -1,0 +1,34 @@
+UNIFIED PORTFOLIO MASTER ROLLUP — ASSETCO & OPCO (DEDUPLICATED DEFAULT),,,,,
+"Live Controls: Deduplicated ($42,332.50/mo) vs. Additive ($55,912.50/mo) | 25% STR/Dorm Haircut & 4% Friction Reserve | Phase 1 Agentic Stack",,,,,
+,,,,,
+MASTER PORTFOLIO CONTROLS (Blue Cells = Interactive Inputs / Dropdowns),,,,,
+Control Parameter,Active Value,Allowed / Reference Range,Impact Description,,
+Default_Mode,Deduplicated,Deduplicated | Additive,"Switches OpCo Ecosystem base ($42,332.50 vs $55,912.50/mo)",,
+STR_Dorm_Haircut_Pct,25.0%,0.0% – 50.0% (Default 25.0%),Stress haircut applied to Oakley/Claremont STR/Dorm DSCR CF,,
+Friction_Reserve_Pct,4.0%,0.0% – 15.0% (Default 4.0%),Operating & vacancy friction reserve on Unified Gross Total,,
+Agent_Stack_Mode,Phase_1,Phase_1 | Full_Stack,"Selects Phase 1 ($10,010.00/mo) or Full Stack ($15,210.00/mo) net lift",,
+,,,,,
+ASSETCO ROLLUP (REAL ESTATE & DORM STR CASH FLOW),,,,,
+AssetCo Stream,Status,Monthly ($),Annual ($),Source Tab,Notes
+South Shore NOI,Active,"$2,860.00","$34,320.00",Composite_Lease_Mix,"Baseline LTR/MTR NOI ($2,860.00/mo)"
+Oakley / Claremont 1-Dorm STR DSCR CF,Active,"$6,893.21","$82,718.52",Composite_Lease_Mix,"Default 1-Dorm STR DSCR CF ($6,893.21/mo)"
+Oakley / Claremont 2-Dorm STR DSCR CF,Reference Only,"$9,421.71","$113,060.52",Composite_Lease_Mix,"Upside reference ($9,421.71/mo); excluded from Active Total"
+AssetCo Active Subtotal (SS + 1-Dorm STR),Active Total,"$9,753.21","$117,038.52",Rollup,"$9,753.21/mo ($117,038.52/yr)"
+AssetCo Upside Delta (2-Dorm vs 1-Dorm),Memo,"$2,528.50","$30,342.00",Memo,"+$2,528.50/mo potential if 2-Dorm enabled"
+,,,,,
+OPCO ROLLUP (ECOSYSTEM 17-STREAM & AGENTIC STACK LIFT),,,,,
+OpCo Stream,Status,Monthly ($),Annual ($),Source / Driver,Notes
+Ecosystem 17-Stream (Deduplicated Default),Default Base,"$42,332.50","$507,990.00",Dedup Baseline,"Deduplicated 17-stream OpCo baseline ($42,332.50/mo)"
+Ecosystem 17-Stream (Additive Reference),Reference Only,"$55,912.50","$670,950.00",Additive Ref,"Unadjusted additive reference ($55,912.50/mo)"
+Active Ecosystem Base (Driven by Default_Mode),Active,"$42,332.50","$507,990.00",Control B6,"Switches between Dedup ($42,332.50) & Additive ($55,912.50)"
+Agentic Stack Net Lift (Driven by Agent_Stack_Mode),Active,"$10,010.00","$120,120.00",Agentic_Stack_Governance,"Phase 1 = $10,010.00/mo | Full Stack = $15,210.00/mo"
+OpCo Active Subtotal (Ecosystem + Agentic Lift),Active Total,"$52,342.50","$628,110.00",Rollup,"$52,342.50/mo ($628,110.00/yr) in Default Mode"
+,,,,,
+UNIFIED PORTFOLIO & STRESS-ADJUSTED NET TOTAL,,,,,
+Consolidated Metric,Rule / Basis,Monthly ($),Annual ($),Formula Driver,Executive Note
+Unified Dedup Base (AssetCo + Active Ecosystem),Pre-Lift Base,"$52,085.71","$625,028.52",AssetCo + OpCo Base,"$52,085.71/mo ($625,028.52/yr) in Deduplicated Default"
+Agentic Stack Net Lift,Active Mode,"$10,010.00","$120,120.00",Control B9,"Adds $10,010.00/mo in Phase_1"
+Unified Gross Total (AssetCo + OpCo + Lift),Gross,"$62,095.71","$745,148.52",Sum of Active,"$62,095.71/mo ($745,148.52/yr)"
+Less: STR / Dorm Haircut,25.0%,"($1,723.30)","($20,679.63)",-STR_CF * B7,25.0% stress haircut on Oakley/Claremont 1-Dorm STR
+Less: Portfolio Friction Reserve,4.0%,"($2,483.83)","($29,805.94)",-Gross * B8,4.0% operating & vacancy reserve on Unified Gross
+Stress-Adjusted Net Portfolio Total,Net Stress,"$57,888.58","$694,662.95",Gross - Reserves,"Conservative post-haircut, post-reserve net cash flow"

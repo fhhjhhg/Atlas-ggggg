@@ -120,7 +120,9 @@ fun AtlasGodmodeCockpitView(
         "🚀 OZ 2.0 Ramp",
         "🎯 136-Matrix",
         "🧬 BioROI & Tasks",
-        "👁️ BioVLM / BioVAM"
+        "👁️ BioVLM / BioVAM",
+        "⚡ 558 & Battery",
+        "📈 Rollup & Binder"
     )
 
     Column(
@@ -307,6 +309,8 @@ fun AtlasGodmodeCockpitView(
             2 -> OpportunityMatrixSection()
             3 -> BioRoiAndTasksSection()
             4 -> BioVlmMultimodalSection()
+            5 -> Atlas558AndBatterySection()
+            6 -> UnifiedPortfolioAndBinderSection()
         }
     }
 }
